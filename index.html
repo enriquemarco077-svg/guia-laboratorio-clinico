@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("guia-lab-clinico:theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:,">
+<title>Guía de estudio de laboratorio clínico</title>
+<style>
+:root{--bg:#e8ecf3;--win:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.1);--acc:#0071e3;--acc2:#5e5ce6;--ok:#248a3d;--bad:#d70015;--warn:#b25000;--side:rgba(246,246,248,.82);--chip:#e9e9ee;--shadow:0 24px 70px rgba(20,30,60,.28)}
+[data-theme=dark]{--bg:#101014;--win:#1c1c1e;--card:#2c2c2e;--ink:#f5f5f7;--mut:#aeaeb2;--line:rgba(255,255,255,.14);--acc:#0a84ff;--acc2:#7d7aff;--ok:#30d158;--bad:#ff6961;--warn:#ffb340;--side:rgba(38,38,42,.85);--chip:#3a3a3c;--shadow:0 24px 70px rgba(0,0,0,.6)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(94,92,230,.35),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(0,113,227,.30),transparent 60%),var(--bg);color:var(--ink);padding:14px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}button{cursor:pointer;min-height:36px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.win{max-width:1320px;margin:0 auto;background:var(--win);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.toolbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);backdrop-filter:blur(18px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;display:block}.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.toolbar h1{font-size:16px;margin:0;font-weight:650;flex:1;min-width:160px}
+.search{flex:0 1 300px;position:relative}.search input{width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:36px}
+#sresults{position:absolute;top:42px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:320px;overflow:auto;z-index:40}
+#sresults button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 12px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+#progress{height:4px;background:transparent}#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.layout{display:grid;grid-template-columns:272px 1fr;min-height:78vh}
+aside{background:var(--side);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:16px 12px}
+aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:16px 8px 6px}
+.navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:10px;font-size:14.5px}
+.navbtn:hover{background:var(--chip)}.navbtn.on{background:var(--acc);color:#fff}
+.navbtn .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:14px;flex:none}
+main{padding:28px clamp(16px,4vw,48px) 60px;max-width:920px;width:100%;margin:0 auto}
+section.page{display:none}section.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{padding:8px 0 4px}.hero .k{color:var(--acc);font-weight:700;font-size:14px}
+.hero h2,.page>h2{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.02em;margin:6px 0 10px;line-height:1.08}
+.lead{font-size:18px;color:var(--mut);line-height:1.55}
+h3{font-size:21px;margin:30px 0 8px;letter-spacing:-.01em}h4{font-size:16.5px;margin:20px 0 6px}
+p,li{line-height:1.65;font-size:16px}p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.grid .card{margin:0}.grid .card b{display:block;margin-bottom:5px}
+.note{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:13px 16px;margin:16px 0}
+.note.warn{border-color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:14px 0;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+th{background:var(--chip);font-weight:650}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}.tblwrap table{margin:0;border-radius:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.flow em{color:var(--acc);font-style:normal;font-weight:800}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;margin:2px 3px 2px 0}
+.tag{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;vertical-align:2px}
+.tag.vig{background:var(--ok)}.tag.pub{background:var(--warn)}
+a{color:var(--acc)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer;line-height:1.5}
+.check label:hover{background:var(--chip)}.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:36px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:13px;padding:13px 15px;margin:8px 0;line-height:1.5}
+.opt:hover{border-color:var(--acc)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.feedback{border-radius:13px;padding:14px 16px;margin:12px 0;line-height:1.6;background:var(--chip)}
+select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.flash{min-height:230px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--card),var(--chip));border:1px solid var(--line);border-radius:20px;padding:30px;cursor:pointer;width:100%;color:var(--ink)}
+.flash .q{font-size:clamp(20px,3.4vw,27px);font-weight:650;line-height:1.35}
+.flash .a{font-size:18px;line-height:1.6}
+.flash small{color:var(--mut)}
+.mut{color:var(--mut);font-size:14px}
+#menuBtn{display:none}
+@media(max-width:820px){body{padding:0}.win{border-radius:0}.layout{grid-template-columns:1fr}
+aside{display:none;position:fixed;inset:0 auto 0 0;width:min(84vw,320px);z-index:50;overflow:auto;box-shadow:var(--shadow)}
+aside.open{display:block}#menuBtn{display:inline-block}.search{flex:1 1 100%;order:5}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<div class="win">
+<div class="toolbar">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+<button class="btn ghost" id="menuBtn" aria-label="Abrir menú de temas">☰ Temas</button>
+<h1>Laboratorio clínico · Guía de estudio</h1>
+<div class="search"><input id="search" type="search" placeholder="Buscar en la guía…" aria-label="Buscar en la guía"><div id="sresults" hidden></div></div>
+<button class="btn ghost" id="themeBtn" aria-label="Cambiar modo claro u oscuro">◐ Modo</button>
+</div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<div class="layout">
+<aside id="sidebar" aria-label="Temario"></aside>
+<main id="main">
+<section class="page on" id="inicio" data-title="Inicio y ruta de estudio">
+<div class="hero"><div class="k">Estudio propio · México · Fuentes verificadas el 18 de diciembre de 2026</div>
+<h2>Entender el laboratorio, no solo memorizarlo</h2>
+<p class="lead">Diez capítulos que van desde cómo se toma una muestra hasta cómo se interpreta un marcador tumoral, con normas oficiales mexicanas, lecturas confiables, 120 preguntas de razonamiento, casos, cálculos y 100 flashcards. Está pensada para estudiar con calma y volver a ella, no para un examen de mañana.</p></div>
+<div class="note warn"><b>Antes de empezar:</b> esto es material de estudio. No sustituye los procedimientos de tu institución, las instrucciones del fabricante de cada reactivo o equipo, ni el juicio clínico. Los intervalos de referencia dependen del método, la edad, el sexo y la población: aquí los valores se presentan como conceptos generales y siempre debes contrastarlos con el reporte y el método de tu laboratorio.</div>
+<h3>Cómo usar cada sesión (45–70 minutos)</h3>
+<div class="flow"><span>1 · Lee activamente</span><em>→</em><span>2 · Dibuja un mapa</span><em>→</em><span>3 · Resuelve ejercicios</span><em>→</em><span>4 · Flashcards</span><em>→</em><span>5 · Explica en voz alta</span></div>
+<p><b>Lectura activa</b> significa leer con una pregunta en mente («¿qué puede salir mal aquí y cómo lo detecto?») y subrayar solo lo que responde esa pregunta. Al cerrar el capítulo, dibuja un mapa de una página sin mirar el texto: si no puedes dibujarlo, todavía no lo entiendes. Después resuelve las preguntas del tema en el banco de ejercicios y revisa las flashcards. Termina explicando el tema en voz alta como si se lo enseñaras a un compañero de primer semestre (técnica Feynman): cada punto donde te trabes es un hueco real de comprensión, no un fallo de memoria.</p>
+<p>El repaso sigue la curva del olvido: vuelve al tema <b>al día siguiente, a los 3 días, a los 7 y a los 21</b>. En cada repaso no releas todo: intenta primero recordar (recuperación activa) con las flashcards y dos o tres preguntas, y solo consulta el capítulo en lo que fallaste. Releer da sensación de familiaridad; recordar de verdad es lo que consolida.</p>
+<h3>Ruta sugerida de 12 semanas</h3>
+<p>Dos o tres sesiones por semana. El orden no es casual: primero el proceso y la muestra (donde nace la mayoría de los errores), luego las áreas analíticas, y al final lo que exige integrar todo.</p>
+<div class="tblwrap"><table><tr><th>Semanas</th><th>Tema</th><th>Meta al terminar</th></tr>
+<tr><td>1</td><td>Operaciones básicas + NOM</td><td>Explicar las tres fases, el control de calidad y qué regula cada NOM</td></tr>
+<tr><td>2</td><td>Toma de muestras</td><td>Orden de extracción, tubos y criterios de rechazo sin consultar</td></tr>
+<tr><td>3–4</td><td>Bacteriología</td><td>Leer un Gram, elegir medios e interpretar un antibiograma básico</td></tr>
+<tr><td>5</td><td>Parasitología</td><td>Reconocer formas diagnósticas y elegir la técnica según el parásito</td></tr>
+<tr><td>6</td><td>Inmunología</td><td>Distinguir formatos de inmunoensayo y algoritmos de VIH/hepatitis/sífilis</td></tr>
+<tr><td>7</td><td>Hematología</td><td>Interpretar una biometría con índices y un perfil de coagulación</td></tr>
+<tr><td>8</td><td>Citoquímicos</td><td>Leer un EGO completo y comparar líquidos corporales</td></tr>
+<tr><td>9</td><td>Transfusionales</td><td>ABO/Rh, anticuerpos irregulares, componentes y reacciones</td></tr>
+<tr><td>10–11</td><td>Química clínica</td><td>Integrar glucosa, riñón, hígado, electrolitos y ácido-base</td></tr>
+<tr><td>12</td><td>Toxicología y marcadores + repaso mezclado</td><td>Modo mezclado del banco y autoevaluación final</td></tr></table></div>
+<h3>Tu avance</h3>
+<p class="mut">Marca los temas que ya trabajaste. Tu avance se guarda en este navegador y se conserva entre sesiones.</p>
+<div class="card check" id="homeCheck"></div>
+<p class="mut" id="homeProgress"></p>
+</section>
+
+<section class="page" id="nom" data-title="NOM y marco normativo mexicano">
+<h2>NOM y marco normativo mexicano</h2>
+<p class="lead">Verificado el 18 de diciembre de 2026. La clave al leer normas: distinguir <b>publicación</b> en el Diario Oficial de la Federación (DOF) de <b>entrada en vigor</b>. Una norma publicada puede tardar meses en ser aplicable.</p>
+<div class="note"><b>El caso que más se confunde hoy:</b> en medicina transfusional, la norma <b>aplicable en diciembre de 2026 es la NOM-253-SSA1-2012</b>. La nueva <b>NOM-253-SSA1-2025</b> ya se publicó en el DOF el 12 de octubre de 2026, pero <b>entra en vigor el 10 de abril de 2027</b>, y los servicios de sangre tendrán 180 días naturales adicionales (hasta octubre de 2027) para cumplir lo relativo a pruebas de amplificación de ácidos nucleicos (PAAN) para VIH y hepatitis B y C, y al rastreo de anticuerpos irregulares. Estudiar la de 2025 hoy es prepararse; citarla como vigente hoy sería un error.</div>
+<div class="tblwrap"><table><tr><th>Norma</th><th>Qué regula</th><th>Estado al 18 dic 2026</th></tr>
+<tr><td><b>NOM-007-SSA3-2011</b></td><td>Organización y funcionamiento de los laboratorios clínicos: aviso de funcionamiento y de responsable sanitario, manuales (organización, procedimientos, métodos analíticos, toma y manejo de muestras, seguridad e higiene, desechos), control interno en las tres fases, participación en evaluación externa de la calidad, registro cronológico e informes con intervalos de referencia.</td><td><span class="tag vig">Vigente</span> DOF 27 mar 2012</td></tr>
+<tr><td><b>NOM-253-SSA1-2012</b></td><td>Disposición de sangre humana y sus componentes con fines terapéuticos: donación, análisis, conservación, compatibilidad, trazabilidad.</td><td><span class="tag vig">Vigente hoy</span> DOF 26 oct 2012</td></tr>
+<tr><td><b>NOM-253-SSA1-2025</b></td><td>Actualización integral de la anterior: terminología de «servicios de sangre», PAAN obligatorias para VIH/VHB/VHC, hemovigilancia y trazabilidad reforzadas.</td><td><span class="tag pub">Publicada, aún no vigente</span> DOF 12 oct 2026 · vigor 10 abr 2027</td></tr>
+<tr><td><b>NOM-087-SEMARNAT-SSA1-2002</b></td><td>Residuos peligrosos biológico-infecciosos (RPBI): clasificación, envasado por color, almacenamiento temporal, transporte y disposición final.</td><td><span class="tag vig">Vigente</span></td></tr>
+<tr><td><b>NOM-017-SSA2-2012</b></td><td>Vigilancia epidemiológica: padecimientos sujetos a vigilancia, definiciones de caso, notificación y papel del laboratorio en la red (InDRE y laboratorios estatales).</td><td><span class="tag vig">Vigente</span></td></tr>
+<tr><td><b>NOM-004-SSA3-2012</b></td><td>Del expediente clínico: integración, conservación y confidencialidad; el resultado de laboratorio forma parte del expediente.</td><td><span class="tag vig">Vigente</span></td></tr>
+<tr><td><b>NOM-010-SSA-2023</b></td><td>Prevención y control de la infección por el virus de la inmunodeficiencia humana: diagnóstico, consejería y confidencialidad.</td><td><span class="tag vig">Vigente</span> DOF 2 jun 2023</td></tr>
+<tr><td><b>NOM-039-SSA2-2014</b></td><td>Prevención y control de las infecciones de transmisión sexual.</td><td><span class="tag vig">Vigente</span></td></tr>
+<tr><td><b>NOM-045-SSA2-2005</b></td><td>Vigilancia, prevención y control de las infecciones nosocomiales (hoy infecciones asociadas a la atención de la salud, IAAS).</td><td><span class="tag vig">Vigente</span></td></tr>
+</table></div>
+<p>Enlaces oficiales para leer el texto completo: <a href="https://dof.gob.mx/normasOficiales/9582/salud/salud.html" target="_blank" rel="noopener">NOM-253-SSA1-2025 en el DOF</a> · <a href="https://platiica.economia.gob.mx/normalizacion/nom-253-ssa1-2025/" target="_blank" rel="noopener">Ficha oficial PLATIICA de la NOM-253-2025</a> · <a href="https://dof.gob.mx/normasOficiales/4917/salud3a/salud3a.html" target="_blank" rel="noopener">NOM-253-SSA1-2012 en el DOF</a> · <a href="https://www.gob.mx/salud/prensa/318-mexico-actualiza-la-regulacion-para-mejorar-la-seguridad-de-las-transfusiones-sanguineas" target="_blank" rel="noopener">Comunicado de la Secretaría de Salud sobre la actualización</a>.</p>
+<h3>Cómo leer una NOM sin ahogarte</h3>
+<p>Empieza por el <b>objetivo y campo de aplicación</b> (a quién obliga), sigue con las <b>definiciones</b> (la norma usa las palabras en su sentido, no en el coloquial) y luego busca los verbos de obligación: «deberá» obliga, «podrá» permite. Lee los apéndices normativos, porque ahí suele estar el detalle operativo (por ejemplo, el equipamiento por área en la NOM-007). Y verifica siempre en el DOF si hay modificaciones o una norma que la sustituya: la fecha de la norma no es la fecha de su vigencia.</p>
+<p>Como referencia internacional de calidad y competencia —no como obligación legal general en México— está la <b>ISO 15189:2022</b>, cuarta edición, que sustituyó a la de 2012 e incorporó las pruebas en el punto de atención. La NOM-007 es el piso legal mexicano; la ISO 15189 es el referente de acreditación.</p>
+<h3>Tabla RPBI según NOM-087 (resumen de estudio)</h3>
+<div class="tblwrap"><table><tr><th>Tipo de residuo</th><th>Envase</th><th>Color</th></tr>
+<tr><td>Sangre líquida y derivados</td><td>Recipiente hermético</td><td>Rojo</td></tr>
+<tr><td>Cultivos y cepas de agentes infecciosos</td><td>Bolsa de polietileno</td><td>Rojo</td></tr>
+<tr><td>Patológicos (tejidos, órganos)</td><td>Bolsa de polietileno</td><td>Amarillo</td></tr>
+<tr><td>Residuos no anatómicos sólidos (gasas, guantes con sangre)</td><td>Bolsa de polietileno</td><td>Rojo</td></tr>
+<tr><td>Residuos no anatómicos líquidos</td><td>Recipiente hermético</td><td>Rojo</td></tr>
+<tr><td>Objetos punzocortantes (agujas, lancetas, navajas)</td><td>Recipiente rígido de polipropileno</td><td>Rojo</td></tr></table></div>
+<p>Reglas que no se negocian: los envases se llenan máximo al <b>80 %</b>, se etiquetan con el símbolo universal de riesgo biológico, nunca se reencapuchan agujas y el almacenamiento temporal tiene tiempos límite según el nivel de generación del establecimiento. El detalle completo está en el texto de la norma.</p>
+</section>
+
+<section class="page" id="metodos" data-title="Métodos de aprendizaje">
+<h2>Métodos de aprendizaje</h2>
+<p class="lead">El laboratorio se aprende razonando casos y repitiendo técnicas con retroalimentación, no releyendo apuntes. Estos métodos tienen respaldo en la ciencia del aprendizaje y encajan con cada capítulo de la guía.</p>
+<div class="grid">
+<div class="card"><b>Recuperación activa</b>Cierra el texto e intenta recordar: preguntas del banco, flashcards, «¿qué sigue en el algoritmo?». El esfuerzo de recordar es lo que fija.</div>
+<div class="card"><b>Repaso espaciado</b>Revisa a 1, 3, 7 y 21 días. Sesiones cortas y frecuentes vencen a una sesión maratónica.</div>
+<div class="card"><b>Técnica Feynman</b>Explica el tema con palabras simples, como a alguien sin formación. Donde uses jerga para esconder un hueco, ahí estudia.</div>
+<div class="card"><b>Mapas conceptuales</b>Un mapa por capítulo: proceso al centro, errores a un lado, controles al otro. Si el mapa no cabe en una página, aún no lo resumiste.</div>
+<div class="card"><b>Casos antes que definiciones</b>Lee primero el caso, intenta resolverlo, y luego lee la teoría que te faltó. La pregunta crea el hueco que la lectura llena.</div>
+<div class="card"><b>Práctica deliberada</b>En cálculos y técnicas: repite lo que fallas, con retroalimentación inmediata, subiendo la dificultad de a poco.</div>
+</div>
+<h3>Rúbrica de autoevaluación por tema</h3>
+<div class="tblwrap"><table><tr><th>Nivel</th><th>Qué significa</th><th>Cómo comprobarlo</th></tr>
+<tr><td><b>1 · Reconozco</b></td><td>Identifico términos y tubos al verlos</td><td>Flashcards sin fallar el frente</td></tr>
+<tr><td><b>2 · Explico</b></td><td>Describo el fundamento y el porqué de cada paso</td><td>Explicación Feynman de 3 minutos</td></tr>
+<tr><td><b>3 · Aplico</b></td><td>Resuelvo casos y detecto errores en resultados</td><td>Preguntas del tema ≥ 10/12 con explicación</td></tr>
+<tr><td><b>4 · Enseño</b></td><td>Puedo guiar a otro y anticipar sus errores</td><td>Enseñar el tema y responder sus dudas</td></tr></table></div>
+<p>Meta razonable por capítulo: nivel 3 antes de avanzar, nivel 4 en los temas de tu área de rotación. Si un tema se queda en nivel 1 tras dos sesiones, cambia de estrategia: busca el capítulo en el libro de referencia, dibuja el proceso a mano o estudia con un compañero explicándose mutuamente.</p>
+<h3>Cómo leer un artículo o una guía</h3>
+<p>Lee en este orden: resumen, conclusiones, tablas y figuras, y solo después el texto completo si lo necesitas. Pregunta siempre: ¿en qué población?, ¿con qué método?, ¿qué cambia en mi práctica? Una guía de una sociedad científica (ADA, AABB, CLSI) pesa más que un blog; un texto del DOF o de la OMS pesa más que un resumen sin autor. Si una fuente no dice quién la escribió ni cuándo, no la uses para decidir.</p>
+</section>
+<section class="page" id="ejercicios" data-title="Banco de ejercicios">
+<h2>Banco de ejercicios</h2>
+<p class="lead">120 preguntas de razonamiento (12 por tema), 20 casos cortos y 20 ejercicios de cálculo e interpretación. Cada respuesta explica el porqué: el aprendizaje está en la retroalimentación, no en el marcador.</p>
+<h3>Modo práctica</h3>
+<div class="row"><label>Tema <select id="quizTopic"></select></label>
+<button class="btn" id="quizStart">Empezar</button><span class="mut" id="quizScore"></span></div>
+<div id="quizBox"></div>
+<h3>Casos cortos</h3><p class="mut">Piensa tu respuesta antes de abrir la explicación.</p><div id="cases"></div>
+<h3>Cálculos e interpretación</h3><div id="calcs"></div>
+</section>
+
+<section class="page" id="flashcards" data-title="Flashcards">
+<h2>Flashcards</h2>
+<p class="lead">100 tarjetas, 10 por tema. Lee el frente, di la respuesta en voz alta y luego voltea. Si dudaste, cuenta como no sabida: así el repaso espaciado funciona.</p>
+<div class="row"><label>Tema <select id="flashTopic"></select></label>
+<button class="btn ghost" id="flashShuffle">Mezclar</button><span class="mut" id="flashCount"></span></div>
+<button class="flash" id="flashCard" aria-label="Tarjeta de estudio, pulsa para voltear"></button>
+<div class="row"><button class="btn ghost" id="flashPrev">← Anterior</button>
+<button class="btn" id="flashKnow">La supe</button>
+<button class="btn ghost" id="flashDont">Repasar</button>
+<button class="btn ghost" id="flashNext">Siguiente →</button>
+<span class="mut" id="flashScore"></span></div>
+</section>
+
+<section class="page" id="glosario" data-title="Glosario y abreviaturas">
+<h2>Glosario y abreviaturas</h2>
+<p class="lead">Más de 80 términos en lenguaje claro. Usa el buscador superior para saltar a un término.</p>
+<div class="row"><input id="glossFilter" type="search" placeholder="Filtrar glosario…" aria-label="Filtrar glosario" style="flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></div>
+<div id="glossList"></div>
+</section>
+
+<section class="page" id="biblio" data-title="Lecturas y bibliografía">
+<h2>Lecturas y bibliografía</h2>
+<p class="lead">Solo fuentes verificables: normas oficiales, organismos internacionales, sociedades científicas y los libros de referencia del área. Verificadas el 18 de diciembre de 2026.</p>
+<ol style="line-height:1.8">
+<li>Secretaría de Salud. Norma Oficial Mexicana NOM-007-SSA3-2011, Para la organización y funcionamiento de los laboratorios clínicos. Diario Oficial de la Federación; 27 de marzo de 2012.</li>
+<li>Secretaría de Salud. Norma Oficial Mexicana NOM-253-SSA1-2012, Para la disposición de sangre humana y sus componentes con fines terapéuticos. Diario Oficial de la Federación; 26 de octubre de 2012. <a href="https://dof.gob.mx/normasOficiales/4917/salud3a/salud3a.html" target="_blank" rel="noopener">Texto en el DOF</a></li>
+<li>Secretaría de Salud. Norma Oficial Mexicana NOM-253-SSA1-2025, Para la disposición de sangre humana y sus componentes con fines terapéuticos. Diario Oficial de la Federación; 12 de octubre de 2026 (entrada en vigor: 10 de abril de 2027). <a href="https://dof.gob.mx/normasOficiales/9582/salud/salud.html" target="_blank" rel="noopener">Texto en el DOF</a> · <a href="https://platiica.economia.gob.mx/normalizacion/nom-253-ssa1-2025/" target="_blank" rel="noopener">Ficha PLATIICA</a></li>
+<li>Secretaría de Medio Ambiente y Recursos Naturales, Secretaría de Salud. NOM-087-SEMARNAT-SSA1-2002, Protección ambiental – Salud ambiental – Residuos peligrosos biológico-infecciosos: clasificación y especificaciones de manejo.</li>
+<li>Secretaría de Salud. NOM-017-SSA2-2012, Para la vigilancia epidemiológica; NOM-004-SSA3-2012, Del expediente clínico; NOM-010-SSA-2023, Para la prevención y el control de la infección por el virus de la inmunodeficiencia humana (DOF 2 de junio de 2023); NOM-039-SSA2-2014, Para la prevención y control de las infecciones de transmisión sexual; NOM-045-SSA2-2005, Para la vigilancia epidemiológica, prevención y control de las infecciones nosocomiales.</li>
+<li>International Organization for Standardization. ISO 15189:2022. Medical laboratories — Requirements for quality and competence. 4ª ed. Ginebra: ISO; 2022.</li>
+<li>Organización Mundial de la Salud. Laboratory biosafety manual. 4ª ed. Ginebra: OMS; 2020. <a href="https://www.who.int/publications/i/item/9789240011311" target="_blank" rel="noopener">who.int</a></li>
+<li>Clinical and Laboratory Standards Institute. PRE02. Collection of Diagnostic Venous Blood Specimens. 8ª ed. CLSI; 13 de febrero de 2025 (reemplaza a GP41, 7ª ed.). <a href="https://clsi.org/shop/standards/pre02/" target="_blank" rel="noopener">clsi.org</a></li>
+<li>Centers for Disease Control and Prevention. DPDx — Laboratory Identification of Parasites of Public Health Concern. <a href="https://www.cdc.gov/dpdx/" target="_blank" rel="noopener">cdc.gov/dpdx</a> · Procedimientos diagnósticos: <a href="https://www.cdc.gov/dpdx/diagnosticProcedures/index.html" target="_blank" rel="noopener">cdc.gov/dpdx/diagnosticProcedures</a></li>
+<li>McPherson RA, Pincus MR, editores. Henry's Clinical Diagnosis and Management by Laboratory Methods. 24ª ed. Elsevier; 2021/2022. (La 25ª edición está anunciada para 2027; la vigente para estudiar hoy es la 24ª.)</li>
+<li>Rifai N, editor. Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics. 9ª ed. Elsevier; 2024.</li>
+<li>Tille PM. Bailey &amp; Scott's Diagnostic Microbiology. 16ª ed. Elsevier; 3 de febrero de 2025.</li>
+<li>Keohane EM, Otto CN, Walenga JM. Rodak's Hematology: Clinical Principles and Applications. 7ª ed. Elsevier; 2024/2025.</li>
+<li>Association for the Advancement of Blood &amp; Biotherapies. Technical Manual. 22ª ed. AABB; 2026. <a href="https://www.aabb.org/aabb-store/product/technical-manual-22nd-edition-print-21871175" target="_blank" rel="noopener">aabb.org</a></li>
+<li>American Diabetes Association Professional Practice Committee. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026. Diabetes Care. 2026;49(Suppl 1):S27–S49.</li>
+<li>Instituto de Diagnóstico y Referencia Epidemiológicos (InDRE), Secretaría de Salud. Lineamientos para la toma, manejo y envío de muestras para diagnóstico a la Red Nacional de Laboratorios de Salud Pública.</li>
+</ol>
+<div class="note">Nota de actualización: las normas y guías cambian. Antes de aplicar cualquier criterio en tu servicio, confirma la vigencia en el DOF y en el procedimiento institucional. Esta guía se verificó el <b>18 de diciembre de 2026</b>; la transición transfusional de abril de 2027 es el cambio ya anunciado que debes vigilar.</div>
+</section>
+</main></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---------- Datos de capítulos ---------- */
+const CH=[
+{id:"cap1",ic:"⚙",col:"#5e5ce6",t:"Operaciones básicas de laboratorio",sub:"Calidad, bioseguridad y el proceso total del examen",
+obj:["Describir las fases preanalítica, analítica y postanalítica y dónde ocurren la mayoría de los errores","Distinguir calibración, control interno y evaluación externa de la calidad","Aplicar reglas de Westgard básicas e interpretar una gráfica de Levey-Jennings","Calcular diluciones, concentraciones y conversiones de unidades sin error","Manejar RPBI y bioseguridad según la NOM-087 y el manual de la OMS"],
+body:`<h3>El proceso total: tres fases, un solo resultado</h3>
+<p>Todo resultado nace de una cadena. La fase <b>preanalítica</b> va de la solicitud a la muestra lista en el analizador: identificación del paciente, preparación, toma, transporte, recepción y centrifugación. La <b>analítica</b> es la medición misma. La <b>postanalítica</b> cubre la validación, el informe, la comunicación de valores críticos y el archivo. La evidencia acumulada en laboratorios de todo el mundo coincide: la mayoría de los errores que llegan al paciente ocurren <b>antes</b> del análisis —muestra mal identificada, tubo equivocado, hemólisis, ayuno incumplido— y por eso la NOM-007-SSA3-2011 exige manual de toma y manejo de muestras y control de calidad en las tres etapas, no solo en el equipo.</p>
+<div class="flow"><span>Solicitud</span><em>→</em><span>Identificación</span><em>→</em><span>Toma</span><em>→</em><span>Transporte</span><em>→</em><span>Análisis</span><em>→</em><span>Validación</span><em>→</em><span>Informe</span></div>
+<h3>Calidad: calibrar no es controlar</h3>
+<p><b>Calibrar</b> es ajustar la respuesta del método con un material de valor asignado (calibrador) para que la medición sea trazable a un patrón de referencia: esa cadena ininterrumpida de comparaciones es la <b>trazabilidad metrológica</b>. <b>Controlar</b> es verificar, con materiales de control de valor conocido, que el sistema sigue midiendo bien <i>después</i> de calibrar. El <b>control interno</b> se corre en el propio laboratorio, idealmente en dos o tres niveles de concentración, y sus resultados se grafican en una carta de <b>Levey-Jennings</b>: media y desviaciones estándar históricas del propio laboratorio. La <b>evaluación externa de la calidad</b> (ensayo de aptitud) compara tu resultado con el de laboratorios pares que midieron la misma muestra ciega; detecta sesgos que el control interno no ve. La NOM-007 pide ambas cosas: programa interno en las tres fases y participación en al menos un programa externo.</p>
+<h4>Reglas de Westgard en lenguaje simple</h4>
+<div class="tblwrap"><table><tr><th>Regla</th><th>Qué pasó</th><th>Qué sugiere</th></tr>
+<tr><td>1-2s</td><td>Un control pasa de ±2 DE</td><td>Alerta: revisa las demás reglas antes de rechazar</td></tr>
+<tr><td>1-3s</td><td>Un control pasa de ±3 DE</td><td>Rechazo: error aleatorio grande o falla puntual</td></tr>
+<tr><td>2-2s</td><td>Dos controles seguidos del mismo lado de ±2 DE</td><td>Error sistemático (sesgo)</td></tr>
+<tr><td>R-4s</td><td>Entre dos controles hay 4 DE de diferencia</td><td>Error aleatorio / imprecisión</td></tr>
+<tr><td>4-1s</td><td>Cuatro seguidos del mismo lado de ±1 DE</td><td>Desplazamiento sistemático</td></tr>
+<tr><td>10x</td><td>Diez seguidos del mismo lado de la media</td><td>Sesgo pequeño pero persistente</td></tr></table></div>
+<p>La lógica: las reglas con «s» detectan dispersión (imprecisión) y las de repetición del mismo lado detectan desplazamiento (inexactitud). Ante un rechazo no se «repite hasta que pase»: se detiene, se busca causa (reactivo, calibración, temperatura, control vencido), se documenta y se reevalúan las muestras de pacientes procesadas desde el último control aceptable.</p>
+<h3>Exactitud, precisión e incertidumbre</h3>
+<p><b>Precisión</b> es qué tan parecidas salen mediciones repetidas; <b>exactitud</b> (veracidad) es qué tan cerca del valor verdadero. Un método puede ser preciso y sesgado: da siempre 110 cuando el valor es 100. La <b>incertidumbre de medición</b> resume, con un intervalo, la duda razonable sobre el resultado; la ISO 15189:2022 la pide como parte de la competencia técnica. En la práctica diaria basta entender que ningún resultado es un número perfecto y que cambios pequeños entre dos mediciones pueden ser ruido analítico y biológico, no evolución del paciente.</p>
+<h3>Bioseguridad y RPBI</h3>
+<p>El principio rector del <i>Laboratory Biosafety Manual</i> de la OMS (4ª ed., 2020) es la evaluación de riesgo por procedimiento, no por costumbre: qué agente, qué volumen, qué genera aerosoles, qué protección corresponde. Reglas universales: bata, guantes y protección ocular según riesgo; <b>nunca reencapuchar agujas</b>; punzocortantes directo al contenedor rígido rojo sin llenarlo más del 80 %; derrames se contienen, se desinfectan con el producto y tiempo de contacto del procedimiento institucional y se reportan; toda exposición ocupacional (pinchazo, salpicadura a mucosas) se lava de inmediato y se notifica para valoración según el protocolo institucional. Los RPBI se separan en el punto de generación según la NOM-087: bolsa roja para no anatómicos y cultivos, amarilla para patológicos, contenedor rígido rojo para punzocortantes (tabla completa en la sección NOM).</p>
+<h3>Equipo básico que debes dominar</h3>
+<p><b>Microscopio:</b> limpia óptica con papel lente, empieza en 10x, usa aceite solo en 100x y ajusta el condensador; la mayoría de los «no veo nada» son iluminación, no la muestra. <b>Centrifugación:</b> equilibra tubos opuestos por peso, respeta velocidad y tiempo del procedimiento (la fuerza centrífuga relativa importa más que las rpm, porque depende del rotor) y nunca abras antes de que pare. <b>Pipeteo:</b> verifica volumen, usa punta adecuada, aspira sin burbujas y dispensa contra la pared; el pipeteo es la fuente silenciosa de error en diluciones y controles.</p>
+<h3>Diluciones y unidades</h3>
+<p>La relación madre es <b>C1·V1 = C2·V2</b>: concentración inicial por volumen inicial igual a concentración final por volumen final. Una dilución 1:10 significa 1 parte de muestra en 10 partes totales (1 + 9 de diluyente), no 1 + 10. En unidades, el Sistema Internacional convive con las convencionales: glucosa mg/dL ÷ 18 ≈ mmol/L; creatinina mg/dL × 88.4 ≈ µmol/L; urea y BUN no son lo mismo (BUN mide solo el nitrógeno). Convertir mal es un error clásico y evitable: escribe siempre la unidad junto al número.</p>
+<h3>Sistema de información y valores críticos</h3>
+<p>El LIS (sistema de información de laboratorio) registra trazabilidad: quién tomó, quién procesó, quién validó. Un <b>valor crítico</b> es un resultado que puede implicar riesgo inmediato y exige comunicación activa y documentada al equipo tratante, no solo imprimirlo. Cada institución define su lista y tiempos; tu trabajo es reconocerlo, verificar que no sea error preanalítico (¿muestra hemolizada? ¿paciente correcto?) y comunicarlo sin demora.</p>`,
+err:["Confundir calibración con control: calibrar ajusta, controlar verifica","Repetir el control hasta que «pase» sin buscar causa","Llenar el contenedor de punzocortantes más del 80 % o reencapuchar agujas","Dilución 1:10 interpretada como 1 parte + 10 de diluyente","Reportar sin unidades o convertir mg/dL a mmol/L de memoria sin verificar el factor"],
+read:"NOM-007-SSA3-2011; ISO 15189:2022 (cláusulas 6 y 7); OMS, Laboratory Biosafety Manual 4ª ed.; Henry's, capítulos de gestión de calidad y seguridad."},
+{id:"cap2",ic:"🩸",col:"#d70015",t:"Toma de muestras",sub:"La fase donde nace la mayoría de los errores",
+obj:["Identificar al paciente y la muestra sin margen de error","Aplicar el orden de extracción CLSI y elegir el tubo correcto","Reconocer hemólisis, lipemia e ictericia y su efecto en resultados","Tomar hemocultivos y muestras de orina, heces, esputo y LCR con técnica correcta","Aplicar criterios de rechazo y condiciones de transporte y conservación"],
+body:`<h3>Identificación: el error que no se puede corregir después</h3>
+<p>Antes de tocar la aguja: verifica identidad con al menos dos datos (nombre completo y fecha de nacimiento o expediente), coteja la solicitud, pregunta alergias al látex o antisépticos si aplica y explica el procedimiento. La etiqueta se coloca <b>junto al paciente, después de la toma</b>, nunca antes en serie en el escritorio: una etiqueta preimpresa pegada al tubo equivocado convierte un resultado perfecto en un resultado de otra persona. La guía de referencia actual es la <b>CLSI PRE02, 8ª edición (13 de febrero de 2025)</b>, que reemplaza a la GP41.</p>
+<h3>Ayuno y preparación</h3>
+<p>El ayuno importa sobre todo para glucosa, triglicéridos y algunos estudios hormonales; el tiempo lo define cada procedimiento (con frecuencia 8 horas para glucosa en ayuno, según el criterio diagnóstico de la ADA). Pregunta también por medicamentos, ejercicio intenso reciente, alcohol y hora de la última dosis en fármacos monitoreados: la fase preanalítica incluye la historia de la muestra, no solo su extracción. El torniquete no debe pasar de un minuto: prolongarlo concentra proteínas y células y altera calcio, potasio y hematocrito.</p>
+<h3>Orden de extracción y tubos</h3>
+<p>El orden evita que el aditivo de un tubo contamine el siguiente a través de la aguja. El ejemplo clásico: arrastre de EDTA a un tubo de química quela el calcio (falsamente bajo) y aporta potasio (falsamente alto). Orden CLSI vigente:</p>
+<div class="flow"><span>1 Hemocultivos</span><em>→</em><span>2 Citrato (azul)</span><em>→</em><span>3 Suero (rojo/dorado)</span><em>→</em><span>4 Heparina (verde)</span><em>→</em><span>5 EDTA (lila)</span><em>→</em><span>6 Fluoruro (gris)</span></div>
+<div class="tblwrap"><table><tr><th>Tapa</th><th>Aditivo</th><th>Uso típico</th><th>Cuidado clave</th></tr>
+<tr><td>Azul claro</td><td>Citrato de sodio 3.2 %</td><td>Coagulación (TP, TTP)</td><td>Proporción sangre:anticoagulante 9:1; llenado exacto</td></tr>
+<tr><td>Roja / dorada</td><td>Activador de coágulo ± gel separador</td><td>Química y serología en suero</td><td>Dejar coagular antes de centrifugar</td></tr>
+<tr><td>Verde</td><td>Heparina</td><td>Química en plasma, gasometría según presentación</td><td>No sirve para algunos iones según la sal de heparina</td></tr>
+<tr><td>Lila</td><td>EDTA</td><td>Biometría hemática, HbA1c, grupo sanguíneo</td><td>Mezclar por inversión suave; exceso de EDTA encoge células</td></tr>
+<tr><td>Gris</td><td>Fluoruro de sodio / oxalato</td><td>Glucosa y lactato</td><td>El fluoruro inhibe la glucólisis; sin él la glucosa cae con el tiempo</td></tr>
+<tr><td>Rosa</td><td>EDTA (banco de sangre)</td><td>Pruebas de compatibilidad</td><td>Identificación reforzada del receptor</td></tr></table></div>
+<p>Los colores pueden variar por fabricante: manda la etiqueta del tubo y el manual de toma de tu laboratorio, no la memoria del color. Invierte suavemente los tubos con aditivo las veces que indique el fabricante; agitar hemoliza.</p>
+<h3>Hemólisis, lipemia, ictericia</h3>
+<p>La <b>hemólisis</b> libera potasio, LDH y hemoglobina de los eritrocitos: sube falsamente el potasio y tiñe el suero de rosa a rojo. Causas típicas: aguja muy fina, aspiración forzada con jeringa, agitar el tubo, alcohol sin secar, extraer de una vía con infusión. La <b>lipemia</b> (suero lechoso por triglicéridos) interfiere con métodos fotométricos y puede falsear sodio según la técnica. La <b>ictericia</b> (bilirrubina alta) interfiere en reacciones colorimétricas. Los analizadores reportan índices séricos de las tres; tu criterio es saber qué analitos se afectan y cuándo pedir nueva muestra en vez de reportar un número dudoso.</p>
+<h3>Hemocultivos</h3>
+<p>Son la muestra donde la técnica decide el diagnóstico. Antisepsia rigurosa de la piel y de los tapones de los frascos, volumen adecuado de sangre por frasco según el fabricante (el volumen es el factor que más aumenta el rendimiento), antes de iniciar antibiótico cuando sea posible y sin retrasar el tratamiento en sepsis. Un solo set positivo con flora cutánea típica sugiere contaminación; por eso se toman sets de sitios o tiempos distintos según el protocolo. Nunca refrigeres hemocultivos: van a incubación a temperatura corporal lo antes posible.</p>
+<h3>Orina, heces, esputo y líquidos</h3>
+<p><b>Orina:</b> chorro medio tras higiene, recipiente estéril para urocultivo, análisis pronto o refrigeración si se demora, porque bacterias y cristales cambian con el tiempo. <b>Heces:</b> muestra fresca, sin contaminar con orina ni agua del inodoro; para parásitos, varias muestras en días distintos aumentan el rendimiento porque la excreción es intermitente. <b>Esputo:</b> expectoración profunda matutina, no saliva; para tuberculosis se siguen los lineamientos de la red de laboratorios (InDRE). <b>LCR y líquidos estériles:</b> transporte inmediato, sin refrigerar el destinado a cultivo bacteriano salvo indicación del procedimiento, y aviso directo al laboratorio: son muestras prioritarias e irrepetibles.</p>
+<h3>Transporte, conservación y rechazo</h3>
+<p>Cada analito tiene su ventana de estabilidad: la glucosa sin fluoruro cae por glucólisis, el amonio exige hielo y rapidez, las gasometrías se analizan de inmediato. Criterios de rechazo habituales: muestra sin identificar o mal identificada, tubo equivocado, volumen insuficiente, coágulo en tubo con anticoagulante, hemólisis marcada para analitos sensibles, muestra derramada o en recipiente inadecuado. Rechazar no es castigar: es proteger al paciente de un resultado falso, y siempre se comunica el motivo y se solicita nueva toma.</p>`,
+err:["Etiquetar tubos antes de la toma o lejos del paciente","Torniquete prolongado y «bombear» el puño: altera potasio y calcio","Orden de extracción invertido con arrastre de EDTA","Refrigerar hemocultivos o tardar en enviar LCR","Aceptar una muestra mal identificada «porque urge»"],
+read:"CLSI PRE02, 8ª ed. (2025); NOM-007-SSA3-2011 (manual de toma y manejo de muestras); lineamientos InDRE de toma, manejo y envío de muestras a la Red Nacional de Laboratorios de Salud Pública."},
+{id:"cap3",ic:"🦠",col:"#248a3d",t:"Bacteriología",sub:"Del Gram al antibiograma, con criterio",
+obj:["Interpretar una tinción de Gram y relacionarla con la calidad de la muestra","Elegir medios de cultivo según la muestra y el patógeno buscado","Describir la identificación bioquímica y los métodos automatizados/MALDI-TOF","Interpretar un antibiograma (S/I/R, CIM) y reconocer mecanismos de resistencia","Relacionar el laboratorio con IAAS, vigilancia epidemiológica y resistencia antimicrobiana"],
+body:`<h3>La tinción de Gram: la primera respuesta</h3>
+<p>El Gram clasifica por la pared celular: las <b>grampositivas</b> retienen el cristal violeta (moradas) por su gruesa capa de peptidoglicano; las <b>gramnegativas</b> lo pierden al decolorar y toman la safranina (rosas) por su membrana externa. Forma y agrupación orientan el género: cocos en racimos sugieren estafilococos, en cadenas estreptococos, diplococos gramnegativos intracelulares en LCR obligan a pensar en meningococo. Pero el Gram también juzga la <b>calidad de la muestra</b>: muchos leucocitos polimorfonucleares y un morfotipo predominante apoyan infección; muchas células epiteliales escamosas en esputo indican saliva, no secreción bronquial. Un Gram bien leído orienta el tratamiento empírico horas antes del cultivo.</p>
+<h3>Medios de cultivo: qué crece dónde y por qué</h3>
+<div class="tblwrap"><table><tr><th>Medio</th><th>Tipo</th><th>Uso y lectura</th></tr>
+<tr><td>Agar sangre</td><td>Enriquecido, diferencial por hemólisis</td><td>Casi todo; hemólisis alfa, beta o gamma orienta estreptococos</td></tr>
+<tr><td>Agar chocolate</td><td>Enriquecido (sangre calentada)</td><td>Exigentes: <i>Haemophilus</i>, <i>Neisseria</i></td></tr>
+<tr><td>MacConkey</td><td>Selectivo y diferencial</td><td>Gramnegativos; fermentadores de lactosa rosas (<i>E. coli</i>), no fermentadores pálidos</td></tr>
+<tr><td>Manitol salado</td><td>Selectivo y diferencial</td><td>Estafilococos; <i>S. aureus</i> fermenta manitol (amarillo)</td></tr>
+<tr><td>CLED</td><td>Diferencial</td><td>Urocultivo: cuenta colonias e inhibe el velo de <i>Proteus</i></td></tr>
+<tr><td>Thayer-Martin</td><td>Selectivo con antibióticos</td><td><i>N. gonorrhoeae</i> en muestras con flora acompañante</td></tr></table></div>
+<p>La siembra por estría cruzada busca colonias aisladas: sin colonia pura no hay identificación ni antibiograma confiables. Atmósfera y tiempo importan: CO<sub>2</sub> para exigentes, anaerobiosis para anaerobios estrictos, incubación prolongada para crecimiento lento. Cada muestra tiene su protocolo de medios: no se siembra igual una orina que un LCR o una herida.</p>
+<h3>Identificación</h3>
+<p>Las pruebas bioquímicas clásicas explotan el metabolismo: catalasa separa estafilococos (positiva) de estreptococos (negativa); coagulasa identifica <i>S. aureus</i>; oxidasa orienta en gramnegativos; fermentación de azúcares, indol, ureasa y citrato arman el perfil de enterobacterias. Los sistemas automatizados miniaturizan estas reacciones y los comparan con bases de datos; la <b>espectrometría de masas MALDI-TOF</b> identifica en minutos por la huella de proteínas ribosomales. La biología molecular (PCR y paneles sindrómicos) detecta patógeno y algunos genes de resistencia directo de la muestra, pero no reemplaza al cultivo cuando se necesita el antibiograma completo o el aislado para vigilancia.</p>
+<h3>Antibiograma: S, I, R y CIM</h3>
+<p>La <b>concentración inhibitoria mínima (CIM)</b> es la menor concentración de antibiótico que inhibe el crecimiento visible. Comparada con los puntos de corte de organismos como CLSI o EUCAST, se traduce en <b>sensible, intermedio</b> (en la terminología actual de EUCAST, «sensible con exposición aumentada») o <b>resistente</b>. En difusión en disco (Kirby-Bauer) se mide el halo de inhibición y se interpreta con las mismas tablas. Lo que debes razonar: el resultado depende de inoculo estandarizado, medio, incubación y lectura correctos; un antibiograma de una muestra contaminada o de un colonizante puede dañar más que ayudar.</p>
+<h4>Mecanismos de resistencia que debes reconocer</h4>
+<ul><li><b>MRSA:</b> <i>S. aureus</i> resistente a meticilina por la proteína PBP2a (gen <i>mecA</i>); se detecta con cefoxitina como marcador.</li>
+<li><b>BLEE:</b> betalactamasas de espectro extendido en enterobacterias; hidrolizan cefalosporinas de tercera generación.</li>
+<li><b>Carbapenemasas:</b> enzimas que destruyen carbapenémicos; su detección activa alertas de control de infecciones.</li>
+<li><b>VRE:</b> enterococo resistente a vancomicina.</li>
+<li><b>Resistencia inducible</b> a clindamicina en estafilococos/estreptococos: se busca con la prueba de difusión en D.</li></ul>
+<h3>Patógenos por muestra (mapa mental)</h3>
+<p><b>Orina:</b> <i>E. coli</i> domina; la cuenta de colonias y el contexto (síntomas, embarazo, catéter) distinguen infección de bacteriuria asintomática. <b>Sangre:</b> <i>S. aureus</i>, enterobacterias y levaduras son patógenos verdaderos casi siempre; estafilococos coagulasa negativos exigen correlación. <b>LCR:</b> meningococo, neumococo y <i>Haemophilus</i> en el escenario clásico. <b>Heridas y dispositivos:</b> estafilococos y gramnegativos hospitalarios. <b>Heces:</b> <i>Salmonella</i>, <i>Shigella</i>, <i>Campylobacter</i> y <i>C. difficile</i> (toxina/PCR) según el cuadro.</p>
+<h3>IAAS y vigilancia</h3>
+<p>El laboratorio es el sensor de las infecciones asociadas a la atención de la salud: detecta brotes, fenotipos de resistencia inusuales y patógenos sujetos a vigilancia epidemiológica (NOM-017-SSA2-2012; NOM-045-SSA2-2005 para infecciones nosocomiales/IAAS). Un aislado con carbapenemasa o un aumento de hemocultivos positivos por el mismo organismo no es solo un resultado: es una alerta para epidemiología hospitalaria y para la red de laboratorios de salud pública encabezada por el InDRE.</p>`,
+err:["Reportar flora mixta de una muestra mal tomada como si fuera infección","Antibiograma sobre cultivo no puro o inoculo sin estandarizar","Olvidar que un Gram con muchas células epiteliales habla de mala muestra","No avisar fenotipos de resistencia críticos a control de infecciones","Tratar colonización (p. ej., bacteriuria asintomática) como infección por presión del resultado"],
+read:"Bailey & Scott's Diagnostic Microbiology, 16ª ed. (2025); NOM-017-SSA2-2012; NOM-045-SSA2-2005; lineamientos InDRE de la Red Nacional de Laboratorios de Salud Pública."},
+{id:"cap4",ic:"🪱",col:"#b25000",t:"Parasitología",sub:"Protozoos, helmintos y la técnica correcta para cada uno",
+obj:["Clasificar parásitos en protozoos y helmintos y ubicar su forma diagnóstica","Elegir entre examen directo, concentración, tinciones especiales y serología","Describir gota gruesa y frotis para malaria y su lectura","Relacionar ciclos de vida con la muestra donde se busca cada estadio","Usar recursos de referencia como CDC DPDx para confirmar morfología"],
+body:`<h3>El mapa general</h3>
+<p>Los <b>protozoos</b> son unicelulares: amebas, flagelados, ciliados y apicomplejos. Los <b>helmintos</b> son gusanos: nematodos (cilíndricos), cestodos (planos segmentados, tenias) y trematodos (planos no segmentados, duelas). La pregunta que ordena todo el capítulo: <b>¿qué estadio sale del cuerpo y por dónde?</b> Quistes y huevos en heces, trofozoítos en heces líquidas o secreciones, microfilarias y plasmodios en sangre, huevos de <i>Enterobius</i> en la región perianal. La muestra correcta nace del ciclo de vida.</p>
+<div class="tblwrap"><table><tr><th>Parásito</th><th>Forma diagnóstica</th><th>Muestra / técnica</th></tr>
+<tr><td><i>Entamoeba histolytica</i></td><td>Quistes; trofozoítos con eritrocitos ingeridos</td><td>Heces: directo y concentración; antígeno/PCR distingue de <i>E. dispar</i></td></tr>
+<tr><td><i>Giardia duodenalis</i></td><td>Quistes y trofozoítos «en pera»</td><td>Heces seriadas; antígeno fecal</td></tr>
+<tr><td><i>Cryptosporidium</i></td><td>Ooquistes ácido-alcohol resistentes</td><td>Heces: tinción de Ziehl-Neelsen modificada o antígeno</td></tr>
+<tr><td><i>Ascaris</i>, <i>Trichuris</i>, uncinarias</td><td>Huevos característicos</td><td>Coproparasitoscópico con concentración (Kato-Katz cuantifica)</td></tr>
+<tr><td><i>Enterobius vermicularis</i></td><td>Huevos perianales</td><td>Prueba de Graham (cinta adhesiva matutina), no heces</td></tr>
+<tr><td><i>Taenia</i> spp.</td><td>Huevos y proglótides</td><td>Heces; la especie se define por proglótide/escólex</td></tr>
+<tr><td><i>Plasmodium</i> spp.</td><td>Estadios intraeritrocitarios</td><td>Gota gruesa (sensibilidad) + frotis fino (especie)</td></tr>
+<tr><td><i>Trypanosoma cruzi</i> (Chagas)</td><td>Tripomastigotes en fase aguda; anticuerpos en crónica</td><td>Sangre en aguda; serología con dos técnicas en crónica</td></tr></table></div>
+<h3>Coproparasitoscópico bien hecho</h3>
+<p>El examen directo con solución salina y lugol detecta trofozoítos móviles y quistes; las técnicas de <b>concentración</b> (sedimentación tipo Ritchie o flotación) aumentan el rendimiento para huevos y quistes escasos. Como la excreción es intermitente, el estudio seriado de tres muestras en días distintos detecta mucho más que una sola. Detalles que arruinan el resultado: heces mezcladas con orina o agua, muestra vieja donde los trofozoítos se destruyen, y confundir artefactos (polen, fibras, leucocitos) con parásitos. Ante la duda morfológica, la referencia abierta de los CDC, <b>DPDx</b>, ofrece imágenes y claves de identificación por parásito.</p>
+<h3>Malaria: gota gruesa y frotis fino</h3>
+<p>La <b>gota gruesa</b> concentra más sangre por campo y se tiñe sin fijar, de modo que los eritrocitos se lisan y los parásitos se ven con mayor sensibilidad: sirve para <i>detectar</i>. El <b>frotis fino</b>, fijado con metanol, conserva la morfología del eritrocito y del parásito: sirve para <i>identificar la especie</i> y estimar la parasitemia. En México la malaria es de vigilancia epidemiológica estrecha y el diagnóstico se apoya en la red de laboratorios con referencia al InDRE. Las pruebas rápidas de antígeno complementan, pero no sustituyen la microscopía cuando se necesita especie y densidad parasitaria.</p>
+<h3>Serología y molecular: cuándo la morfología no alcanza</h3>
+<p>En parasitosis tisulares o crónicas (Chagas crónico, toxoplasmosis, cisticercosis, hidatidosis) el parásito no está en la muestra accesible y el diagnóstico descansa en anticuerpos, antígenos o PCR. La regla de Chagas crónico es ejemplar: se requieren <b>dos pruebas serológicas de principio distinto</b> concordantes, porque una sola puede dar falsos positivos. En toxoplasmosis, IgG e IgM con avidez ayudan a fechar la infección, algo crítico en embarazo. Ninguna serología se interpreta sin el contexto clínico y epidemiológico: anticuerpo positivo puede ser memoria inmunológica, no enfermedad activa.</p>
+<h3>Ciclos de vida en esquema</h3>
+<div class="flow"><span>Huevo/quiste en ambiente</span><em>→</em><span>Ingestión</span><em>→</em><span>Desarrollo en intestino/tejidos</span><em>→</em><span>Forma diagnóstica que sale</span><em>→</em><span>Muestra correcta</span></div>
+<p>Aprende cada ciclo preguntando: ¿quién es el hospedero definitivo e intermediario?, ¿hay vector?, ¿qué estadio infecta y cuál se diagnostica? Con esas tres respuestas deduces la muestra, la técnica y la medida de prevención sin memorizar listas.</p>`,
+err:["Buscar <i>Enterobius</i> en heces en vez de la prueba de Graham","Una sola muestra de heces negativa para descartar parasitosis","Confundir <i>E. histolytica</i> con <i>E. dispar</i> solo por quistes","Reportar malaria sin especie ni parasitemia cuando el frotis lo permite","Interpretar serología positiva como enfermedad activa sin contexto"],
+read:"CDC DPDx y sus procedimientos diagnósticos; NOM-017-SSA2-2012 y NOM-032-SSA2 para enfermedades transmitidas por vector; Henry's, capítulo de parasitología."},
+{id:"cap5",ic:"🛡",col:"#0071e3",t:"Inmunología",sub:"Anticuerpos como herramienta diagnóstica",
+obj:["Explicar inmunidad innata y adaptativa, humoral y celular","Describir la reacción antígeno-anticuerpo y los formatos de inmunoensayo","Interpretar algoritmos generales de VIH, hepatitis y sífilis","Reconocer patrones de autoinmunidad, alergia e inmunodeficiencia en el laboratorio","Distinguir tamizaje de confirmación y el efecto de la prevalencia"],
+body:`<h3>Dos líneas de defensa</h3>
+<p>La <b>inmunidad innata</b> responde en minutos a horas, sin memoria: barreras, fagocitos, complemento, inflamación. La <b>adaptativa</b> tarda días, es específica y deja memoria: linfocitos B que producen anticuerpos (humoral) y linfocitos T que coordinan y destruyen células infectadas (celular). El laboratorio explota sobre todo la rama humoral: si el cuerpo fabricó un anticuerpo contra algo, podemos detectarlo; y si fabricamos anticuerpos monoclonales en el laboratorio, podemos detectar casi cualquier antígeno.</p>
+<h3>La reacción antígeno-anticuerpo y sus formatos</h3>
+<div class="tblwrap"><table><tr><th>Formato</th><th>Principio</th><th>Ejemplo de uso</th></tr>
+<tr><td>Aglutinación</td><td>Anticuerpos puentean partículas/células visibles</td><td>Grupo sanguíneo, pruebas rápidas en látex</td></tr>
+<tr><td>ELISA</td><td>Enzima sobre fase sólida genera color proporcional</td><td>Tamizaje de VIH, hepatitis</td></tr>
+<tr><td>CLIA / quimioluminiscencia</td><td>La señal es luz; alta sensibilidad y automatización</td><td>Hormonas, marcadores, infecciosas en analizador</td></tr>
+<tr><td>Inmunofluorescencia</td><td>Fluorocromo leído al microscopio o por citometría</td><td>ANA en células HEp-2, citometría de flujo</td></tr>
+<tr><td>Inmunocromatografía</td><td>Flujo lateral en tira, lectura visual</td><td>Pruebas rápidas en punto de atención</td></tr>
+<tr><td>Nefelometría/turbidimetría</td><td>La turbidez de complejos Ag-Ac se mide ópticamente</td><td>Inmunoglobulinas, complemento, proteínas</td></tr></table></div>
+<p>Conceptos que gobiernan todo inmunoensayo: <b>sensibilidad</b> (detecta lo que está), <b>especificidad</b> (no reacciona con lo que no es), <b>reacción cruzada</b> y el <b>efecto prozona/hook</b>, donde un exceso de antígeno o anticuerpo paradójicamente debilita la señal. Y la lección epidemiológica: el valor predictivo de un positivo depende de la <b>prevalencia</b>; en población de bajo riesgo, un tamizaje positivo tiene más probabilidad de ser falso, y por eso existen algoritmos con pruebas confirmatorias.</p>
+<h3>Algoritmos diagnósticos generales</h3>
+<p><b>VIH:</b> tamizaje con inmunoensayo de cuarta generación (antígeno p24 + anticuerpos); si es reactivo, se sigue el algoritmo vigente con pruebas diferenciales de anticuerpos VIH-1/VIH-2 y, según el caso, pruebas de ácidos nucleicos. En México lo regula la <b>NOM-010-SSA-2023</b>, con consejería y confidencialidad. Un resultado reactivo de tamizaje <b>no</b> se entrega como diagnóstico definitivo sin completar el algoritmo. <b>Hepatitis B:</b> HBsAg marca infección actual, anti-HBs inmunidad, anti-HBc contacto con el virus; el patrón completo distingue infección aguda, crónica, resuelta y vacunación. <b>Hepatitis C:</b> anticuerpos indican exposición; la carga viral (ARN) confirma infección activa. <b>Sífilis:</b> pruebas treponémicas (anticuerpos específicos, quedan positivas de por vida) combinadas con no treponémicas cuantitativas (VDRL/RPR, títulos que siguen actividad y respuesta al tratamiento), en el marco de la NOM-039-SSA2-2014.</p>
+<h3>Autoinmunidad, alergia e inmunodeficiencias</h3>
+<p>En autoinmunidad el laboratorio busca autoanticuerpos: ANA por inmunofluorescencia con patrón y título, anti-DNA de doble cadena y ENA en lupus, factor reumatoide y anti-CCP en artritis reumatoide, ANCA en vasculitis. Ningún autoanticuerpo diagnostica solo: títulos bajos aparecen en personas sanas y el patrón clínico manda. En alergia, la IgE total es inespecífica; la IgE específica frente a alérgenos orienta, siempre con la historia. En inmunodeficiencias se cuantifican inmunoglobulinas, complemento y subpoblaciones linfocitarias por citometría de flujo (CD4 en VIH es el ejemplo clásico de monitoreo).</p>
+<h3>Ventana inmunológica</h3>
+<p>Entre la infección y la aparición detectable de anticuerpos hay una <b>ventana</b> donde la serología puede ser negativa pese a infección real. Los inmunoensayos de cuarta generación y las pruebas de ácidos nucleicos acortan esa ventana, pero no la eliminan. Por eso una exposición reciente con serología negativa se repite según el algoritmo, y por eso en banco de sangre la nueva NOM-253-2025 incorpora PAAN: detectar el genoma antes de que aparezcan anticuerpos.</p>`,
+err:["Entregar un tamizaje reactivo como diagnóstico sin algoritmo confirmatorio","Interpretar anti-HCV positivo como infección activa sin carga viral","Diagnosticar lupus solo por ANA positivo a título bajo","Ignorar la ventana inmunológica tras una exposición reciente","Olvidar el efecto de la prevalencia en el valor predictivo"],
+read:"NOM-010-SSA-2023; NOM-039-SSA2-2014; Henry's, capítulos de inmunología y serología infecciosa."},
+{id:"cap6",ic:"🔬",col:"#bf5af2",t:"Hematología",sub:"Biometría, frotis, anemias y hemostasia",
+obj:["Explicar la hematopoyesis y la vida de cada línea celular","Interpretar la biometría hemática con sus índices eritrocitarios","Clasificar anemias por tamaño y mecanismo","Leer un frotis y reconocer hallazgos que exigen aviso","Interpretar TP/INR, TTP, fibrinógeno y dímero D en contexto"],
+body:`<h3>Hematopoyesis en una imagen</h3>
+<p>En la médula ósea, una célula madre pluripotente genera dos grandes ramas: la <b>mieloide</b> (eritrocitos, granulocitos, monocitos, plaquetas) y la <b>linfoide</b> (linfocitos B, T y NK). El eritrocito vive unos 120 días y su producción la regula la eritropoyetina renal según la oxigenación; los neutrófilos viven horas a días y son la respuesta rápida antibacteriana; las plaquetas, fragmentos de megacariocitos, viven alrededor de una semana y sellan vasos. Cuando una línea falla, pregúntate: ¿no se produce, se destruye o se pierde? Esa triple pregunta clasifica casi toda la hematología.</p>
+<h3>Biometría hemática e índices</h3>
+<div class="tblwrap"><table><tr><th>Parámetro</th><th>Qué dice</th><th>Lectura práctica</th></tr>
+<tr><td>Hemoglobina / hematocrito</td><td>Masa eritrocitaria</td><td>Define anemia; interpreta según edad, sexo, embarazo y altitud</td></tr>
+<tr><td>VCM</td><td>Tamaño promedio del eritrocito</td><td>Bajo: microcítica (hierro, talasemia). Alto: macrocítica (B12, folato, alcohol)</td></tr>
+<tr><td>HCM / CHCM</td><td>Hemoglobina por célula y su concentración</td><td>Hipocromía acompaña a la deficiencia de hierro</td></tr>
+<tr><td>RDW / ADE</td><td>Variación de tamaños</td><td>Alto en deficiencia de hierro; normal en talasemia menor clásica</td></tr>
+<tr><td>Reticulocitos</td><td>Eritrocitos jóvenes recién liberados</td><td>Altos: médula responde (hemólisis, sangrado). Bajos: falla de producción</td></tr>
+<tr><td>Leucocitos y diferencial</td><td>Defensa e inflamación</td><td>Neutrofilia bacteriana, linfocitosis viral, eosinofilia parasitaria/alérgica</td></tr>
+<tr><td>Plaquetas</td><td>Hemostasia primaria</td><td>Bajas: producción, destrucción inmune, consumo o secuestro</td></tr></table></div>
+<p>Los analizadores cuentan por impedancia u óptica y marcan alarmas (<i>flags</i>) cuando algo no encaja: blastos, agregados plaquetarios, eritrocitos nucleados. La alarma no es diagnóstico; es la orden de mirar el frotis. Y un clásico preanalítico: la <b>pseudotrombocitopenia por EDTA</b>, donde las plaquetas se agregan en el tubo y el equipo cuenta pocas; el frotis muestra los agregados y la repetición en citrato lo confirma.</p>
+<h3>Anemias: clasificar antes de tratar</h3>
+<p>Por tamaño: <b>microcítica</b> (deficiencia de hierro la más frecuente; talasemias; anemia de enfermedad crónica puede serlo), <b>normocítica</b> (sangrado agudo, hemólisis, enfermedad crónica, falla renal) y <b>macrocítica</b> (B12, folato, hipotiroidismo, alcohol, fármacos). Por mecanismo: producción insuficiente, destrucción aumentada (hemólisis: reticulocitos altos, LDH alta, bilirrubina indirecta alta, haptoglobina baja) o pérdida. El estudio de hierro (ferritina como reserva, hierro sérico, transferrina y saturación) distingue deficiencia verdadera de la anemia inflamatoria, donde la ferritina —reactante de fase aguda— puede estar normal o alta pese a hierro disponible bajo.</p>
+<h3>El frotis: lo que el equipo no ve</h3>
+<p>En el frotis buscas morfología: esferocitos (hemólisis inmune o esferocitosis hereditaria), esquistocitos (fragmentación por microangiopatía, urgencia), dacriocitos, cuerpos de Howell-Jolly (asplenia), parásitos intraeritrocitarios, blastos con bastones de Auer (leucemia aguda: aviso inmediato), plaquetas gigantes o agregadas. Un frotis bien hecho —cabeza, cuerpo y cola con zona de lectura donde los eritrocitos apenas se tocan— es una técnica que se aprende con práctica deliberada.</p>
+<h3>Hemostasia y coagulación</h3>
+<p>La hemostasia tiene dos actos: el tapón plaquetario (primaria) y la red de fibrina (secundaria, cascada de coagulación). El <b>TP/INR</b> explora la vía extrínseca y común y vigila la anticoagulación con warfarina; el <b>TTP</b> explora la intrínseca y común y vigila heparina no fraccionada. El <b>fibrinógeno</b> es el sustrato final y reactante de fase aguda; el <b>dímero D</b> es producto de degradación de fibrina entrecruzada: muy sensible para trombosis, poco específico (sube en infección, cirugía, embarazo, cáncer), así que su valor es sobre todo para <i>descartar</i> en probabilidad clínica baja-intermedia. Muestra clave: tubo de citrato con llenado exacto 9:1 y hematocrito extremo que obliga a ajustar el citrato.</p>
+<p>La <b>VSG</b> (velocidad de sedimentación globular) es inespecífica y lenta; la proteína C reactiva responde más rápido. Ambas dicen «hay inflamación», ninguna dice dónde.</p>`,
+err:["Tratar anemia sin clasificarla ni buscar la causa (hierro sin investigar pérdida)","Ignorar las alarmas del analizador sin revisar frotis","Reportar trombocitopenia por agregados de EDTA sin verificar","Usar dímero D positivo como diagnóstico de trombosis","Tubo de citrato mal llenado para coagulación"],
+read:"Rodak's Hematology, 7ª ed.; Henry's, capítulos de hematología y hemostasia."},
+{id:"cap7",ic:"🧪",col:"#64d2ff",t:"Citoquímicos",sub:"Orina y líquidos corporales que hablan",
+obj:["Interpretar el examen general de orina completo: físico, químico y sedimento","Distinguir patrones de infección urinaria, daño glomerular y tubular","Comparar LCR normal, bacteriano y viral en esquema general","Clasificar líquidos pleural/peritoneal como trasudado o exudado (concepto Light)","Describir el espermograma básico y sus límites"],
+body:`<h3>Examen general de orina: tres miradas</h3>
+<p>El EGO combina examen <b>físico</b> (color, aspecto, densidad), <b>químico</b> con tira reactiva (pH, proteínas, glucosa, cetonas, sangre, leucocito esterasa, nitritos, bilirrubina, urobilinógeno) y <b>sedimento</b> al microscopio (células, cilindros, cristales, bacterias). Cada tira tiene interferencias: vitamina C puede falsear sangre y glucosa a negativo; orina muy alcalina o diluida altera proteínas; la tira detecta hemoglobina y mioglobina como «sangre», y el sedimento dice si hay eritrocitos de verdad.</p>
+<div class="tblwrap"><table><tr><th>Patrón</th><th>Hallazgos que lo apoyan</th><th>Qué sugiere</th></tr>
+<tr><td>Infección urinaria</td><td>Leucocito esterasa +, nitritos +, piuria, bacteriuria</td><td>Nitritos: bacterias que reducen nitratos; su ausencia no descarta</td></tr>
+<tr><td>Daño glomerular</td><td>Proteinuria importante, eritrocitos dismórficos, cilindros eritrocitarios</td><td>Glomerulonefritis: aviso y estudio renal</td></tr>
+<tr><td>Daño tubular / intersticial</td><td>Cilindros leucocitarios, eosinofiluria según método</td><td>Nefritis intersticial, pielonefritis</td></tr>
+<tr><td>Contaminación</td><td>Muchas células epiteliales escamosas, flora mixta</td><td>Repetir con técnica de chorro medio</td></tr>
+<tr><td>Cetoacidosis / ayuno</td><td>Glucosuria + cetonuria</td><td>Correlacionar con glucosa y gasometría</td></tr></table></div>
+<p>Los <b>cilindros</b> son moldes de los túbulos renales: por eso localizan el problema en el riñón. Cilindro eritrocitario = sangrado glomerular hasta demostrar lo contrario; cilindro céreo = estasis y enfermedad renal crónica. Los cristales dependen del pH urinario y muchos son hallazgo sin enfermedad; importan cuando son patológicos (cistina, leucina, tirosina) o en contexto de litiasis.</p>
+<h3>Líquido cefalorraquídeo</h3>
+<p>El citoquímico de LCR compara aspecto, células con diferencial, proteínas y glucosa (siempre junto a glucosa sérica simultánea), además de Gram y cultivo. En esquema general: el patrón <b>bacteriano</b> tiende a turbidez, neutrofilia marcada, proteínas altas y glucosa baja respecto al suero; el <b>viral</b>, a líquido claro, predominio linfocitario y glucosa conservada. Son tendencias, no reglas absolutas: tratamientos previos y fases tempranas mezclan los patrones, y el LCR es muestra prioritaria que no espera.</p>
+<h3>Líquidos pleural, peritoneal y sinovial</h3>
+<p>La primera pregunta en un derrame es si es <b>trasudado</b> (desequilibrio de presiones, p. ej., insuficiencia cardiaca) o <b>exudado</b> (inflamación o infección local). Los <b>criterios de Light</b> comparan proteínas y LDH del líquido con los del suero para clasificar el derrame pleural; úsalos como concepto general y con cautela, porque la clasificación depende de los puntos de corte del método y del contexto (diuréticos, por ejemplo, pueden «convertir» un trasudado). En líquido peritoneal de paciente con cirrosis, el conteo de neutrófilos orienta peritonitis bacteriana espontánea. En líquido sinovial: aspecto, viscosidad, conteo celular y búsqueda de cristales con luz polarizada (urato monosódico en gota, pirofosfato en pseudogota) y Gram/cultivo si se sospecha artritis séptica.</p>
+<h3>Espermograma básico</h3>
+<p>Evalúa volumen, concentración, movilidad y morfología espermática con criterios estandarizados de la OMS, tras abstinencia y recolección completa registradas. Una sola muestra no define fertilidad: la variabilidad biológica es alta y los estudios se repiten. El laboratorio reporta parámetros; la interpretación es de la pareja y del especialista.</p>`,
+err:["Reportar «sangre» en tira sin revisar eritrocitos en sedimento","EGO de muestra vieja a temperatura ambiente: bacterias y cristales ya cambiaron","Interpretar glucosa de LCR sin glucosa sérica simultánea","Clasificar derrames sin comparar con suero ni contexto clínico","Diagnosticar infertilidad con un solo espermograma"],
+read:"Henry's, capítulos de uroanálisis y líquidos corporales; manual de métodos de tu laboratorio para puntos de corte locales."},
+{id:"cap8",ic:"❤",col:"#ff375f",t:"Transfusionales",sub:"Medicina transfusional y seguridad del receptor",
+obj:["Explicar los sistemas ABO y Rh y la compatibilidad por componente","Describir rastreo e identificación de anticuerpos irregulares y pruebas cruzadas","Comparar componentes sanguíneos, conservación y vigencia general","Reconocer reacciones transfusionales y la conducta inmediata de aviso","Explicar donación, tamizaje infeccioso y hemovigilancia; transición NOM-253"],
+body:`<h3>ABO y Rh: la gramática de la compatibilidad</h3>
+<p>En el sistema ABO, el grupo se define por antígenos en el eritrocito y anticuerpos «naturales» en el plasma contra los antígenos que no tienes: el grupo O no tiene antígenos A ni B y tiene anti-A y anti-B; el AB tiene ambos antígenos y ningún anticuerpo. De ahí la regla para <b>concentrado eritrocitario</b>: O es donador universal y AB receptor universal. Para <b>plasma</b> la lógica se invierte, porque lo que se transfiunde son anticuerpos: el plasma AB es el universal. Confundir ambas reglas es un error conceptual grave. El antígeno D del sistema Rh define positivo/negativo; una persona Rh negativa expuesta a eritrocitos D positivos (transfusión o embarazo) puede inmunizarse y formar anti-D, con riesgo en transfusiones y embarazos posteriores: por eso la profilaxis con inmunoglobulina anti-D en obstetricia.</p>
+<div class="tblwrap"><table><tr><th>Componente</th><th>Conservación general</th><th>Uso principal</th></tr>
+<tr><td>Concentrado eritrocitario</td><td>Refrigerado 1–6 °C</td><td>Anemia sintomática / sangrado</td></tr>
+<tr><td>Plaquetas</td><td>20–24 °C con agitación continua</td><td>Trombocitopenia o disfunción plaquetaria con sangrado/riesgo</td></tr>
+<tr><td>Plasma fresco congelado</td><td>Congelado ≤ −18 °C</td><td>Coagulopatía con sangrado o procedimiento</td></tr>
+<tr><td>Crioprecipitado</td><td>Congelado; rico en fibrinógeno</td><td>Hipofibrinogenemia</td></tr></table></div>
+<p>Las vigencias exactas dependen del anticoagulante-conservador y de la norma aplicable; estúdialas en el texto vigente, no de memoria de una tabla genérica.</p>
+<h3>Anticuerpos irregulares y pruebas cruzadas</h3>
+<p>Además de anti-A/anti-B, un receptor puede tener <b>anticuerpos irregulares</b> contra otros antígenos eritrocitarios (Kell, Duffy, Kidd…) formados por transfusiones o embarazos previos. El <b>rastreo</b> con células reactivas conocidas los detecta; el <b>panel de identificación</b> dice cuál es; la <b>prueba de antiglobulina</b> (Coombs indirecto) es la herramienta serológica central. La <b>prueba cruzada</b> enfrenta plasma del receptor con eritrocitos del donador para verificar compatibilidad antes de transfundir. El Coombs <b>directo</b>, en cambio, detecta anticuerpos ya adheridos al eritrocito del paciente (hemólisis inmune, reacción transfusional, enfermedad hemolítica del recién nacido).</p>
+<h3>Donación y tamizaje</h3>
+<p>La donación debe ser voluntaria, altruista y no remunerada, con selección del donador por cuestionario y examen, y análisis de cada unidad para agentes transmisibles (VIH, hepatitis B y C, sífilis, Chagas y otros según la norma). Hoy, diciembre de 2026, rige la <b>NOM-253-SSA1-2012</b>; la <b>NOM-253-SSA1-2025</b> entra en vigor el <b>10 de abril de 2027</b> e incorpora PAAN obligatorias para VIH/VHB/VHC y rastreo de anticuerpos irregulares, con 180 días adicionales de transición para esos puntos. La trazabilidad completa —de la donación al receptor y de vuelta— es obligación en ambas normas.</p>
+<h3>Reacciones adversas y hemovigilancia</h3>
+<ul><li><b>Hemolítica aguda:</b> incompatibilidad ABO, la más temida; fiebre, dolor lumbar, hipotensión, hemoglobinuria. Casi siempre error de identificación en algún eslabón.</li>
+<li><b>Febril no hemolítica y alérgica:</b> las más frecuentes; de urticaria a anafilaxia en casos raros.</li>
+<li><b>TRALI:</b> lesión pulmonar aguda asociada a transfusión, con hipoxemia en horas.</li>
+<li><b>TACO:</b> sobrecarga circulatoria, sobre todo en pacientes con reserva cardiaca limitada.</li>
+<li><b>Hemolítica tardía:</b> días después, por anticuerpo que reaparece (respuesta anamnésica).</li></ul>
+<p>Ante cualquier sospecha: <b>detener la transfusión</b>, mantener vía venosa con solución compatible según protocolo, avisar de inmediato al servicio de transfusión, verificar identidad paciente-unidad y enviar muestras y la unidad para estudio. La <b>hemovigilancia</b> registra y analiza estos eventos para que el sistema aprenda; la norma de 2025 la refuerza expresamente.</p>`,
+err:["Aplicar la regla ABO de eritrocitos al plasma (es inversa)","Citar la NOM-253-2025 como vigente en 2026","Transfundir sin verificar identidad paciente-unidad a pie de cama","Reanudar una transfusión tras reacción sin estudio","Olvidar que el error ABO suele ser de identificación, no de serología"],
+read:"NOM-253-SSA1-2012 (vigente) y NOM-253-SSA1-2025 (DOF 12 oct 2026, vigor 10 abr 2027); AABB Technical Manual, 22ª ed. (2026)."},
+{id:"cap9",ic:"⚗",col:"#30b0c7",t:"Química clínica",sub:"Del analito al órgano, del número al paciente",
+obj:["Aplicar criterios diagnósticos de diabetes (ADA) y el papel de la HbA1c","Interpretar perfil de lípidos y su preparación preanalítica","Integrar función renal y hepática por patrones","Razonar electrolitos y equilibrio ácido-base con la brecha aniónica","Explicar enzimas, proteínas y pruebas tiroideas con sus interferencias"],
+body:`<h3>Glucosa y HbA1c</h3>
+<p>Según los <i>Standards of Care</i> de la ADA, la diabetes en adultos no embarazados se diagnostica con cualquiera de estos criterios: <b>HbA1c ≥ 6.5 %</b> (método certificado y estandarizado), <b>glucosa plasmática en ayuno ≥ 126 mg/dL</b> (ayuno de al menos 8 h), <b>glucosa a las 2 h ≥ 200 mg/dL</b> en curva con 75 g, o <b>glucosa al azar ≥ 200 mg/dL</b> con síntomas clásicos o crisis hiperglucémica. Sin hiperglucemia inequívoca se requieren <b>dos resultados anormales</b> (dos pruebas distintas o la misma repetida). Prediabetes: HbA1c 5.7–6.4 %, ayuno 100–125 mg/dL o 2 h 140–199 mg/dL. La HbA1c refleja la glucemia promedio de unos tres meses, ponderada a las semanas recientes, pero se falsea cuando cambia la vida del eritrocito: anemia, hemólisis, transfusión reciente, embarazo, algunas hemoglobinopatías. Ahí manda la glucosa plasmática. Y recuerda la preanalítica: sin inhibidor de glucólisis ni separación pronta, la glucosa de la muestra cae y «mejora» sola.</p>
+<h3>Lípidos</h3>
+<p>El perfil incluye colesterol total, HDL, LDL y triglicéridos. El LDL suele calcularse (Friedewald) y el cálculo falla con triglicéridos muy altos; existen métodos directos. El ayuno afecta sobre todo triglicéridos; muchos consensos aceptan perfil sin ayuno para tamizaje, confirmando con ayuno si los triglicéridos salen altos, según el protocolo local. La lipemia, además, interfiere con otros analitos fotométricos.</p>
+<h3>Función renal</h3>
+<p>La <b>creatinina</b> depende de masa muscular, dieta y secreción tubular: un valor «normal» puede esconder filtrado bajo en una persona mayor con poca masa muscular. Por eso se reporta la <b>tasa de filtrado glomerular estimada</b> con ecuaciones validadas, y la <b>albuminuria</b> (relación albúmina/creatinina en orina) detecta daño renal temprano aunque el filtrado sea normal. La urea sube también por deshidratación, sangrado digestivo y dieta proteica: la relación urea/creatinina orienta causas prerrenales. Electrolitos, calcio, fósforo y hemoglobina completan el retrato de la enfermedad renal crónica.</p>
+<h3>Función hepática por patrones</h3>
+<div class="tblwrap"><table><tr><th>Patrón</th><th>Predomina</th><th>Piensa en</th></tr>
+<tr><td>Hepatocelular</td><td>ALT/AST muy elevadas</td><td>Hepatitis viral, tóxica, isquémica</td></tr>
+<tr><td>Colestásico</td><td>Fosfatasa alcalina y GGT elevadas, bilirrubina directa</td><td>Obstrucción biliar, colestasis intrahepática</td></tr>
+<tr><td>Función sintética</td><td>Albúmina baja, TP prolongado que no corrige</td><td>Insuficiencia hepática crónica</td></tr>
+<tr><td>Hemólisis / Gilbert</td><td>Bilirrubina indirecta predominante</td><td>Destrucción eritrocitaria o conjugación reducida</td></tr></table></div>
+<p>AST también está en músculo y corazón: una AST alta con ALT normal obliga a mirar creatina cinasa y contexto. La albúmina baja no siempre es hígado: inflamación, pérdidas renales o intestinales y desnutrición la bajan.</p>
+<h3>Electrolitos y ácido-base</h3>
+<p>Sodio es, sobre todo, un problema de agua: hiponatremia suele ser exceso de agua respecto al sodio, y la pseudohiponatremia aparece con hiperlipidemia o hiperproteinemia según la técnica de medición. Potasio es el ion que más se falsea por hemólisis y por trombocitosis/leucocitosis marcadas. En gasometría, el razonamiento ordenado es: pH (¿acidemia o alcalemia?), PaCO<sub>2</sub> (componente respiratorio), bicarbonato (metabólico), ¿compensa como se espera?, y <b>brecha aniónica</b> (Na − [Cl + HCO<sub>3</sub>]) para clasificar la acidosis metabólica: brecha alta sugiere ácidos añadidos (cetoacidosis, lactato, falla renal, tóxicos); brecha normal, pérdida de bicarbonato o exceso de cloruro.</p>
+<h3>Enzimas, proteínas y tiroides</h3>
+<p>Las enzimas se interpretan por tejido y cinética: troponina cardiaca de alta sensibilidad para daño miocárdico con algoritmos de cambio delta; CK para músculo; amilasa/lipasa en pancreatitis (la lipasa, más específica y duradera). En proteínas, la electroforesis separa albúmina y globulinas y detecta el pico monoclonal del mieloma. En tiroides, la <b>TSH</b> es la prueba inicial en la mayoría de los escenarios por su relación inversa y amplificada con T4 libre: TSH alta con T4 libre baja = hipotiroidismo primario; TSH suprimida con T4/T3 altas = hipertiroidismo. Biotina en suplementos interfiere con muchos inmunoensayos tiroideos y de troponina: pregunta por suplementos ante resultados que no encajan.</p>
+<p>Las <b>pruebas dinámicas</b> (supresión con dexametasona, estimulación con ACTH, curva de glucosa) se basan en la retroalimentación hormonal: se provoca o se frena el eje y se observa si responde como debería. Su interpretación exige protocolos estrictos de tiempos y fármacos suspendidos.</p>`,
+err:["Diagnosticar diabetes con una sola glucosa sin confirmar ni síntomas","HbA1c interpretada tras transfusión o con hemólisis sin advertirlo","Creatinina «normal» tomada como riñón normal sin estimar filtrado","Potasio alto reportado sin revisar hemólisis","TSH interpretada sin preguntar por biotina ni enfermedad aguda"],
+read:"Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 9ª ed.; ADA Standards of Care in Diabetes—2026, sección de diagnóstico."},
+{id:"cap10",ic:"☠",col:"#8e8e93",t:"Toxicología y marcadores tumorales",sub:"Detectar no es diagnosticar: contexto y cinética",
+obj:["Distinguir tamizaje por inmunoensayo de confirmación cromatográfica/MS","Explicar ventana de detección y falsos positivos/negativos en drogas de abuso","Describir el monitoreo terapéutico de fármacos y su momento de toma","Usar marcadores tumorales para seguimiento, no como diagnóstico único","Interpretar la cinética (subida/bajada) por encima del valor aislado"],
+body:`<h3>Toxicología: dos niveles de certeza</h3>
+<p>El <b>tamizaje</b> por inmunoensayo (en orina o suero) es rápido y sensible, pero reacciona con sustancias parecidas: ciertos medicamentos y alimentos pueden dar positivos que no son la droga buscada, y algunas drogas sintéticas no se detectan porque el anticuerpo no las reconoce. La <b>confirmación</b> por cromatografía acoplada a espectrometría de masas (GC-MS o LC-MS/MS) identifica la molécula exacta y la cuantifica; es el estándar cuando el resultado tiene consecuencias clínicas, laborales o legales. Regla de oro: un tamizaje positivo es <i>presuntivo</i> hasta confirmarse, y un negativo no descarta exposición fuera de la ventana o a sustancias no incluidas en el panel.</p>
+<h3>Ventana de detección</h3>
+<p>Cada sustancia y cada matriz tienen su ventana: la sangre refleja exposición reciente y se relaciona mejor con efecto; la orina concentra metabolitos y amplía la ventana a días (el cannabis en consumo crónico puede persistir semanas); el cabello guarda meses pero no dice el momento exacto ni la dosis. Interpretar sin saber matriz, tiempo desde la exposición, dosis, metabolismo y fármacos concomitantes es adivinar. En intoxicación aguda, además, algunos niveles guían conducta (paracetamol con nomograma según horas desde la ingesta, salicilatos, litio, digoxina, alcoholes), siempre junto a la clínica y al centro toxicológico.</p>
+<h3>Monitoreo terapéutico de fármacos</h3>
+<p>Se monitorean fármacos con margen terapéutico estrecho: digoxina, litio, valproato, carbamazepina, fenitoína, vancomicina, aminoglucósidos, entre otros. La clave preanalítica es el <b>momento de la toma</b>: en general, nivel valle justo antes de la siguiente dosis, en estado estacionario, registrando hora de última dosis y de extracción. Un nivel «tóxico» tomado en el pico puede ser solo un mal horario; un nivel «bajo» tras dosis omitidas no es falla del fármaco. La fenitoína además se une a albúmina: con albúmina baja, el nivel total engaña y puede requerirse fracción libre o corrección.</p>
+<h3>Marcadores tumorales: sus límites, primero</h3>
+<p>Ningún marcador tumoral diagnostica cáncer por sí solo: se elevan en procesos benignos, inflamación, embarazo o falla de órganos que los eliminan, y pueden ser normales con cáncer presente. Su uso fuerte es el <b>seguimiento</b>: tras el diagnóstico y tratamiento, la tendencia (cinética) ayuda a valorar respuesta, persistencia o recaída, comparando siempre con el mismo método. Ejemplos clásicos:</p>
+<div class="tblwrap"><table><tr><th>Marcador</th><th>Asociación principal</th><th>Trampas frecuentes</th></tr>
+<tr><td>PSA</td><td>Próstata</td><td>Hiperplasia, prostatitis, manipulación prostática</td></tr>
+<tr><td>CEA</td><td>Colorrectal y otros adenocarcinomas</td><td>Tabaquismo, enfermedad hepática/inflamatoria</td></tr>
+<tr><td>CA 125</td><td>Ovario</td><td>Endometriosis, embarazo, ascitis de cualquier causa</td></tr>
+<tr><td>CA 19-9</td><td>Páncreas y vía biliar</td><td>Colestasis e ictericia lo elevan mucho</td></tr>
+<tr><td>AFP</td><td>Hígado y tumores germinales</td><td>Embarazo, hepatitis en regeneración</td></tr>
+<tr><td>β-hCG</td><td>Tumores germinales / trofoblasto</td><td>Embarazo: siempre descartarlo primero</td></tr></table></div>
+<p>La vida media del marcador explica la cinética esperada: tras extirpar el tumor, el nivel debe caer según su vida media; si no cae, puede quedar enfermedad residual. Cambios pequeños dentro de la variación analítica y biológica no son recaída: se confirma con repetición y clínica e imagen. Y en tamizaje poblacional, solo se usan donde la evidencia y las guías lo respaldan, porque falsos positivos generan estudios invasivos y ansiedad.</p>`,
+err:["Reportar un tamizaje de drogas como definitivo sin confirmación","Nivel de fármaco sin registrar hora de dosis y de extracción","Pedir marcadores tumorales como «chequeo de cáncer» en asintomáticos","Comparar marcadores medidos con métodos distintos como si fueran el mismo","Reaccionar a un cambio mínimo sin considerar variación analítica"],
+read:"Tietz Fundamentals, 9ª ed. (toxicología y marcadores); Henry's, capítulos de toxicología y oncología de laboratorio."}
+];
+const Q={
+cap1:[
+["¿En qué fase ocurre la mayoría de los errores que afectan al paciente?",["Analítica","Preanalítica","Postanalítica","En el informe impreso"],1,"Identificación, tubo, ayuno, hemólisis y transporte concentran la mayoría de los errores; por eso la NOM-007 exige control en las tres fases."],
+["Calibrar un método significa…",["Verificar con controles que mide bien","Ajustar su respuesta con un material de valor asignado","Compararlo con otros laboratorios","Repetir la muestra del paciente"],1,"Calibrar ajusta y da trazabilidad; controlar verifica después. Son acciones distintas."],
+["Un control supera +3 DE (regla 1-3s). ¿Qué procede?",["Reportar y repetir mañana","Rechazar la corrida, buscar causa y reevaluar muestras desde el último control válido","Cambiar el control por otro lote sin documentar","Recalibrar sin investigar"],1,"1-3s es regla de rechazo: se detiene, se busca causa y se revisa lo procesado."],
+["Cuatro controles seguidos del mismo lado de +1 DE (4-1s) sugieren…",["Error aleatorio","Desplazamiento sistemático (sesgo)","Control vencido siempre","Nada, es normal"],1,"La repetición del mismo lado detecta sesgo, no dispersión."],
+["La evaluación externa de la calidad sirve para…",["Sustituir al control interno","Detectar sesgos comparando con laboratorios pares","Calibrar el equipo","Acreditar al personal"],1,"La muestra ciega compartida revela sesgos que el control interno no ve."],
+["Una dilución 1:10 se prepara con…",["1 parte de muestra + 10 de diluyente","1 parte de muestra + 9 de diluyente","10 partes de muestra + 1 de diluyente","1 parte de muestra sin diluyente"],1,"1:10 es 1 parte en 10 totales: 1 + 9."],
+["¿Dónde va una aguja usada inmediatamente después de la toma?",["Se reencapucha y se guarda","Contenedor rígido rojo de punzocortantes","Bolsa amarilla de patológicos","Basura municipal"],1,"Nunca reencapuchar; punzocortantes al contenedor rígido rojo, máximo 80 % de llenado."],
+["Según la NOM-087, los residuos patológicos se envasan en bolsa…",["Roja","Amarilla","Negra","Transparente"],1,"Patológicos: bolsa amarilla. No anatómicos y cultivos: roja."],
+["Un método preciso pero sesgado…",["Da valores dispersos alrededor del verdadero","Da valores repetibles pero alejados del verdadero","Es exacto por definición","No necesita control"],1,"Precisión es repetibilidad; exactitud es cercanía al valor verdadero."],
+["La trazabilidad metrológica es…",["Que el LIS registre quién validó","La cadena ininterrumpida de comparaciones hasta un patrón de referencia","Que el reactivo sea de marca reconocida","Guardar los controles un año"],1,"Es la cadena documentada que conecta tu medición con el patrón."],
+["Glucosa de 180 mg/dL equivale aproximadamente a…",["18 mmol/L","10 mmol/L","3.2 mmol/L","180 mmol/L"],1,"mg/dL ÷ 18 ≈ mmol/L: 180/18 = 10."],
+["Un valor crítico debe…",["Imprimirse y esperar la ronda","Comunicarse activamente y documentarse tras verificar que no es error preanalítico","Repetirse al día siguiente","Guardarse en el LIS sin aviso"],1,"Valor crítico = comunicación activa y documentada, previa verificación básica."]],
+cap2:[
+["El orden de extracción CLSI vigente empieza con…",["EDTA","Hemocultivos, luego citrato","Suero, luego citrato","Fluoruro"],1,"Primero lo estéril (hemocultivos), después citrato, suero, heparina, EDTA y fluoruro."],
+["Arrastre de EDTA a un tubo de química produce típicamente…",["Calcio alto y potasio bajo","Calcio bajo y potasio alto","Sodio alto","Glucosa alta"],1,"El EDTA quela calcio y su sal aporta potasio: patrón clásico de contaminación."],
+["El tubo de citrato para coagulación exige…",["Llenado a la mitad","Proporción sangre:anticoagulante 9:1 con llenado exacto","Agitar fuerte","Refrigeración inmediata"],1,"Si la proporción cambia, el TP/TTP se falsean."],
+["La hemólisis eleva falsamente sobre todo…",["Sodio","Potasio","Calcio total","Albúmina"],1,"El potasio intracelular se libera al romperse eritrocitos."],
+["El torniquete prolongado más de un minuto puede…",["Diluir la muestra","Concentrar proteínas y células, alterando calcio y potasio","Mejorar el llenado sin efectos","Evitar hemólisis"],1,"La estasis venosa concentra componentes y falsea varios analitos."],
+["Las etiquetas de los tubos se colocan…",["Antes, en serie en el escritorio","Junto al paciente, después de la toma","Al llegar al laboratorio","Solo en el tubo de suero"],1,"Etiquetar junto al paciente evita el error de identidad, el más grave."],
+["Un hemocultivo tomado debe…",["Refrigerarse hasta mañana","Incubarse a temperatura corporal lo antes posible","Congelarse","Dejarse a temperatura ambiente un día"],1,"Nunca refrigerar hemocultivos: la incubación pronta da el rendimiento."],
+["El factor que más aumenta el rendimiento del hemocultivo es…",["El color del frasco","El volumen de sangre adecuado","Tomarlo después del antibiótico","Un solo frasco"],1,"Volumen adecuado según fabricante, antes de antibiótico si es posible."],
+["Para glucosa, el tubo gris con fluoruro sirve porque…",["Acelera la coagulación","Inhibe la glucólisis que consume glucosa en la muestra","Tiñe el suero","Evita la hemólisis"],1,"Sin inhibidor, las células consumen glucosa y el valor cae con el tiempo."],
+["Muestra de orina con muchas células epiteliales escamosas sugiere…",["Infección grave","Contaminación por mala técnica de recolección","Daño glomerular","Cristaluria"],1,"Epitelio escamoso abundante = muestra contaminada; repetir chorro medio."],
+["¿Cuál es criterio de rechazo válido?",["Muestra sin identificar","Paciente con fiebre","Tubo de tapa lila para biometría","Muestra tomada en ayuno"],0,"Sin identificación no hay resultado seguro: se rechaza y se comunica el motivo."],
+["El LCR para cultivo bacteriano debe…",["Refrigerarse siempre","Transportarse de inmediato y avisarse al laboratorio","Esperar al siguiente turno","Mezclarse con anticoagulante"],1,"Es muestra prioritaria e irrepetible; el aviso directo acelera su proceso."]],
+cap3:[
+["Cocos grampositivos en racimos, catalasa positiva, orientan a…",["Estreptococos","Estafilococos","Neisseria","Bacilos gramnegativos"],1,"Racimos + catalasa positiva = estafilococos; coagulasa define S. aureus."],
+["En MacConkey, colonias rosas indican…",["No fermentador de lactosa","Fermentador de lactosa, como E. coli","Grampositivo","Anaerobio"],1,"MacConkey es selectivo para gramnegativos y diferencial por lactosa."],
+["Un esputo con muchas células epiteliales y pocos leucocitos es…",["Muestra excelente","Probablemente saliva: mala muestra","Tuberculosis confirmada","Neumonía bacteriana segura"],1,"El Gram también juzga la calidad de la muestra."],
+["La CIM es…",["La dosis máxima tolerada","La menor concentración que inhibe el crecimiento visible","El halo en milímetros","La concentración en sangre del paciente"],1,"Comparada con puntos de corte da S, I o R."],
+["MRSA se detecta en el laboratorio usando como marcador…",["Vancomicina","Cefoxitina","Penicilina","Eritromicina"],1,"La resistencia a cefoxitina predice el mecanismo mecA/PBP2a."],
+["BLEE significa que la bacteria…",["Es resistente a todo","Produce betalactamasas que hidrolizan cefalosporinas de 3ª generación","Solo crece en anaerobiosis","Es un virus"],1,"BLEE = betalactamasa de espectro extendido en enterobacterias."],
+["MALDI-TOF identifica bacterias por…",["Su ADN completo","La huella de proteínas ribosomales","El color de la colonia","Su motilidad"],1,"Espectrometría de masas de proteínas: identificación en minutos."],
+["Un solo hemocultivo positivo con estafilococo coagulasa negativo sugiere primero…",["Endocarditis segura","Posible contaminación cutánea: correlacionar","Sepsis por hongos","Error del equipo"],1,"Flora cutánea en un solo set obliga a pensar contaminación."],
+["La prueba de difusión en D busca…",["Resistencia inducible a clindamicina","Producción de toxina","Motilidad","Formación de esporas"],0,"Aplanamiento del halo de clindamicina junto a eritromicina = inducible."],
+["Agar chocolate se usa para…",["Urocultivo de rutina","Organismos exigentes como Haemophilus y Neisseria","Anaerobios estrictos","Hongos"],1,"La sangre calentada libera factores que exigen esos géneros."],
+["Un aislado con carbapenemasa obliga a…",["Solo reportarlo en papel","Avisar a control de infecciones y vigilancia epidemiológica","Repetirlo en un mes","Descartarlo como contaminante"],1,"Es alerta de IAAS y de resistencia: el laboratorio es el sensor."],
+["El antibiograma confiable requiere…",["Cultivo mixto","Colonia pura e inóculo estandarizado","Muestra refrigerada una semana","Leerlo a las 2 horas"],1,"Sin pureza ni estandarización, S/I/R no significa nada."]],
+cap4:[
+["La forma diagnóstica de Enterobius se busca con…",["Coproparasitoscópico","Prueba de Graham (cinta perianal matutina)","Gota gruesa","Serología"],1,"Los huevos se depositan en la región perianal, no en heces."],
+["La gota gruesa sirve principalmente para…",["Identificar la especie de Plasmodium","Detectar parásitos con mayor sensibilidad","Medir anticuerpos","Ver huevos de helmintos"],1,"Concentra sangre y lisa eritrocitos: sensibilidad. El frotis fino da la especie."],
+["Quistes de Entamoeba al microscopio no distinguen…",["Giardia de ameba","E. histolytica de E. dispar","Huevo de quiste","Trofozoíto de leucocito"],1,"Se requiere antígeno o PCR para separar la patógena de la comensal."],
+["Ooquistes de Cryptosporidium se tiñen con…",["Gram","Ziehl-Neelsen modificado (ácido-alcohol resistentes)","Lugol solamente","Azul de metileno"],1,"Su pared ácido-alcohol resistente es la clave diagnóstica."],
+["Tres muestras de heces en días distintos aumentan el rendimiento porque…",["El laboratorio se equivoca","La excreción de quistes y huevos es intermitente","Los parásitos se multiplican en el frasco","Es requisito administrativo"],1,"Excreción intermitente: una sola muestra negativa no descarta."],
+["Chagas crónico se confirma serológicamente con…",["Una sola prueba positiva","Dos pruebas de principio distinto concordantes","Gota gruesa","Coproparasitoscópico"],1,"Dos técnicas distintas reducen falsos positivos."],
+["Trofozoítos de Giardia se describen como…",["En forma de pera con flagelos","Huevos con opérculo","Quistes con 8 núcleos siempre","Larvas rabditoides"],0,"Forma de pera, dos núcleos y flagelos: imagen clásica."],
+["Kato-Katz se usa para…",["Cultivar amebas","Cuantificar huevos de helmintos en heces","Detectar malaria","Teñir bacilos"],1,"Técnica cuantitativa de huevos, útil en geohelmintiasis."],
+["La referencia abierta de los CDC para morfología parasitaria es…",["DPDx","PubMed","Wikipedia","El inserto del reactivo"],0,"DPDx ofrece imágenes y claves de identificación verificables."],
+["En toxoplasmosis en embarazo, la avidez de IgG ayuda a…",["Confirmar el sexo fetal","Fechar la infección (reciente o antigua)","Medir parasitemia","Sustituir la ecografía"],1,"Avidez alta sugiere infección antigua; baja, reciente."],
+["El estadio que infecta y el que se diagnostica…",["Siempre son el mismo","Pueden ser distintos según el ciclo de vida","Nunca salen del cuerpo","Solo existen en sangre"],1,"Del ciclo se deduce la muestra correcta."],
+["Huevos de Ascaris se buscan en…",["Sangre","Heces con concentración","Orina","Esputo siempre"],1,"Geohelminto intestinal: huevos en heces."]],
+cap5:[
+["La inmunidad innata se caracteriza por…",["Memoria de años","Respuesta rápida sin memoria específica","Solo anticuerpos","Solo linfocitos T"],1,"Innata: minutos-horas, inespecífica. Adaptativa: específica con memoria."],
+["Un inmunoensayo de 4ª generación para VIH detecta…",["Solo anticuerpos","Antígeno p24 y anticuerpos","Solo ARN viral","CD4"],1,"p24 + anticuerpos acorta la ventana inmunológica."],
+["Un tamizaje de VIH reactivo significa…",["Diagnóstico definitivo","Resultado presuntivo que exige completar el algoritmo","Falso positivo seguro","Inmunidad"],1,"Nunca se entrega como diagnóstico sin el algoritmo confirmatorio."],
+["Anti-HCV positivo con ARN negativo indica…",["Infección activa","Exposición previa sin infección activa detectable","Vacunación","Hepatitis B"],1,"Anticuerpo = exposición; ARN = infección activa."],
+["HBsAg positivo, anti-HBs negativo, anti-HBc positivo sugiere…",["Vacunación","Infección actual por VHB","Nunca expuesto","Inmunidad natural resuelta"],1,"HBsAg marca infección actual; el patrón completo clasifica."],
+["En sífilis, las pruebas no treponémicas (VDRL/RPR) sirven para…",["Confirmar especie","Seguir actividad y respuesta con títulos","Detectar anticuerpos de por vida","Sustituir la clínica"],1,"Los títulos bajan con tratamiento eficaz; las treponémicas quedan positivas."],
+["El efecto prozona/hook es…",["Exceso de analito que debilita paradójicamente la señal","Falta de reactivo","Error de pipeteo","Reacción cruzada con alimentos"],0,"Demasiado antígeno/anticuerpo impide formar la red detectable."],
+["El valor predictivo positivo de un tamizaje baja cuando…",["La prevalencia es baja","La sensibilidad es alta","Hay confirmación","La muestra es suero"],0,"En baja prevalencia, más positivos son falsos: por eso hay algoritmos."],
+["ANA positivo a título bajo en persona sana…",["Diagnostica lupus","Puede ser hallazgo sin enfermedad; manda la clínica","Exige inmunosupresión","Es error de laboratorio siempre"],1,"Ningún autoanticuerpo diagnostica solo."],
+["La ventana inmunológica es…",["El tiempo entre infección y anticuerpos detectables","La vida media de IgG","El tiempo de incubación del ELISA","La duración de la fiebre"],0,"En la ventana la serología puede ser negativa con infección real."],
+["La citometría de flujo en VIH monitorea…",["Carga viral","Linfocitos CD4","Anticuerpos","Plaquetas"],1,"CD4 mide el estado inmunológico; la carga viral es molecular."],
+["IgE específica frente a un alérgeno…",["Diagnostica alergia sin historia clínica","Orienta junto con la historia; no sustituye la clínica","Mide inmunodeficiencia","Detecta parásitos siempre"],1,"Sensibilización no es igual a alergia clínica."]]
+};
+Object.assign(Q,{
+cap6:[
+["VCM bajo con RDW alto orienta primero a…",["Talasemia menor","Deficiencia de hierro","Déficit de B12","Hemólisis aguda"],1,"Microcitosis con anisocitosis marcada: hierro. Talasemia suele tener RDW normal."],
+["Reticulocitos altos en anemia indican…",["Médula que no produce","Médula que responde: hemólisis o pérdida","Deficiencia de hierro segura","Error de conteo"],1,"Reticulocitos = producción joven; altos, la médula compensa."],
+["Esquistocitos en el frotis obligan a pensar en…",["Deficiencia de folato","Microangiopatía trombótica: urgencia","Infección viral","Talasemia"],1,"Fragmentación eritrocitaria por microtrombos: aviso inmediato."],
+["Pseudotrombocitopenia por EDTA se confirma…",["Repitiendo en el mismo tubo","Viendo agregados en frotis y repitiendo en citrato","Con dímero D","Con VSG"],1,"Las plaquetas se agregan en EDTA y el equipo cuenta pocas."],
+["El TP/INR vigila principalmente…",["Heparina no fraccionada","Warfarina y vía extrínseca/común","Plaquetas","Fibrinólisis"],1,"TP: vía extrínseca y común; INR estandariza warfarina."],
+["El TTP explora…",["Vía intrínseca y común; vigila heparina","Solo plaquetas","Vía extrínseca","Complemento"],0,"TTP: intrínseca/común, monitoreo de heparina no fraccionada."],
+["Dímero D positivo…",["Diagnostica trombosis","Es sensible pero inespecífico; su valor es descartar en probabilidad baja-intermedia","Descarta trombosis","Mide fibrinógeno"],1,"Sube en infección, cirugía, embarazo y cáncer."],
+["Ferritina normal con inflamación activa…",["Descarta deficiencia de hierro","Puede esconder deficiencia: es reactante de fase aguda","Confirma hemocromatosis","Mide hierro sérico"],1,"La inflamación eleva ferritina aunque falte hierro disponible."],
+["Blastos con bastones de Auer sugieren…",["Infección bacteriana","Leucemia aguda: aviso inmediato","Anemia ferropénica","Alergia"],1,"Hallazgo de urgencia hematológica."],
+["Macrocitosis con hipersegmentación de neutrófilos orienta a…",["Hierro bajo","Déficit de B12 o folato","Talasemia","Esferocitosis"],1,"Megaloblastosis clásica."],
+["La vida media del eritrocito es de unos…",["7 días","120 días","24 horas","1 año"],1,"120 días; las plaquetas ~7 días y neutrófilos horas-días."],
+["Eosinofilia marcada orienta a…",["Infección bacteriana típica","Parásitos o alergia","Leucemia mieloide siempre","Deshidratación"],1,"Eosinófilos: helmintos y procesos alérgicos."]],
+cap7:[
+["La tira reactiva marca «sangre» pero el sedimento no muestra eritrocitos. Piensa en…",["Error imposible","Hemoglobina o mioglobina libres (hemólisis/rabdomiólisis)","Infección urinaria","Cristales"],1,"La tira detecta el grupo hemo, no la célula."],
+["Cilindros eritrocitarios indican…",["Contaminación","Sangrado de origen glomerular","Infección baja","Litiasis segura"],1,"El cilindro es molde tubular: localiza en el riñón."],
+["Nitritos positivos en orina sugieren…",["Virus","Bacterias que reducen nitratos","Hongos","Glucosuria"],1,"Su ausencia no descarta infección: no todas las bacterias los producen."],
+["LCR turbio, neutrofilia, proteínas altas y glucosa baja respecto al suero orienta a…",["Meningitis viral típica","Meningitis bacteriana","LCR normal","Migraña"],1,"Patrón clásico bacteriano; siempre con Gram y cultivo."],
+["La glucosa del LCR se interpreta…",["Sola","Junto a glucosa sérica simultánea","Con la de ayer","Sin unidades"],1,"Lo que importa es la relación LCR/suero."],
+["Los criterios de Light sirven para…",["Diagnosticar cáncer pleural","Clasificar derrame pleural en trasudado o exudado comparando con suero","Medir pH pleural","Contar células"],1,"Proteínas y LDH líquido/suero; concepto general con cautela clínica."],
+["Cristales de urato monosódico en líquido sinovial indican…",["Pseudogota","Gota","Artritis séptica","Artrosis"],1,"Pirofosfato cálcico sería pseudogota."],
+["Proteinuria importante con eritrocitos dismórficos sugiere…",["Contaminación","Daño glomerular","Deshidratación simple","Infección baja"],1,"Patrón glomerular: estudio renal."],
+["Un espermograma alterado único…",["Define infertilidad","Debe repetirse: alta variabilidad biológica","Exige tratamiento inmediato","Es error siempre"],1,"Nunca se concluye con una sola muestra."],
+["EGO procesado muchas horas a temperatura ambiente puede mostrar…",["Bacterias y cristales que no estaban al inicio","Resultados idénticos","Menos bacterias siempre","pH invariable"],0,"La muestra cambia: procesar pronto o refrigerar según procedimiento."],
+["Cilindros céreos se asocian a…",["Riñón sano","Estasis tubular y enfermedad renal crónica","Infección urinaria baja","Embarazo"],1,"Cilindros anchos y céreos: cronicidad."],
+["Leucocito esterasa positiva con cultivo negativo puede deberse a…",["Inflamación sin bacteriuria cultivable o antibiótico previo","Imposible","Solo a error de tira","Glucosuria"],0,"Piuria estéril tiene varias causas; correlacionar."]],
+cap8:[
+["Para concentrado eritrocitario, el donador universal es…",["AB","O","A","B"],1,"O sin antígenos A/B; AB es receptor universal de eritrocitos."],
+["Para plasma, el donador universal es…",["O","AB","A","Rh negativo"],1,"En plasma mandan los anticuerpos: AB no tiene anti-A ni anti-B."],
+["El Coombs directo detecta…",["Anticuerpos libres en plasma","Anticuerpos/complemento ya adheridos al eritrocito","Antígenos ABO","Plaquetas"],1,"Directo: sobre la célula. Indirecto: en el suero/plasma."],
+["Los anticuerpos irregulares aparecen típicamente por…",["Dieta","Transfusiones o embarazos previos","Ejercicio","Vacunas comunes"],1,"Aloinmunización contra antígenos como Kell, Duffy, Kidd."],
+["Las plaquetas se conservan…",["Congeladas","A 20–24 °C con agitación continua","A 1–6 °C sin mover","A temperatura ambiente sin agitación una semana"],1,"Agitación y temperatura ambiente controlada mantienen su función."],
+["Ante sospecha de reacción transfusional, lo primero es…",["Terminar la unidad rápido","Detener la transfusión y avisar al servicio de transfusión","Dar antihistamínico y seguir","Cambiar de vena y continuar"],1,"Detener, verificar identidad, avisar y enviar muestras y unidad."],
+["La reacción hemolítica aguda por ABO suele deberse a…",["Falla del reactivo","Error de identificación en algún eslabón","Alergia al látex","Exceso de velocidad solamente"],1,"La serología rara vez falla; la identificación sí."],
+["TRALI es…",["Sobrecarga circulatoria","Lesión pulmonar aguda asociada a transfusión","Reacción alérgica leve","Hemólisis tardía"],1,"Hipoxemia en horas tras transfundir; TACO es sobrecarga."],
+["En diciembre de 2026, la norma transfusional aplicable en México es…",["NOM-253-SSA1-2025","NOM-253-SSA1-2012","NOM-007-SSA3-2011","ISO 15189"],1,"La de 2025 se publicó el 12 oct 2026 pero entra en vigor el 10 abr 2027."],
+["La NOM-253-2025 incorpora como novedad central…",["Donación pagada","PAAN obligatorias para VIH/VHB/VHC y hemovigilancia reforzada","Eliminar pruebas cruzadas","Transfusión sin identificación"],1,"Con 180 días adicionales de transición para PAAN y rastreo de anticuerpos."],
+["La inmunoglobulina anti-D en obstetricia previene…",["Infección neonatal","Aloinmunización de la madre Rh negativa","Anemia materna","Preeclampsia"],1,"Evita que forme anti-D contra eritrocitos fetales D positivos."],
+["La trazabilidad transfusional significa poder seguir la unidad…",["Solo del banco al piso","De la donación al receptor y de vuelta","Solo en papel un mes","Solo si hay reacción"],1,"Ida y vuelta, siempre, según la norma."]],
+cap9:[
+["Criterio diagnóstico de diabetes (ADA): HbA1c…",["≥ 5.7 %","≥ 6.5 % con método estandarizado","≥ 7.5 %","Cualquiera con síntomas"],1,"5.7–6.4 % es prediabetes. Sin hiperglucemia inequívoca se confirma con dos resultados."],
+["Glucosa en ayuno diagnóstica de diabetes:…",["≥ 100 mg/dL","≥ 126 mg/dL con ayuno ≥ 8 h","≥ 140 mg/dL","≥ 200 mg/dL siempre"],1,"100–125 es glucosa alterada en ayuno (prediabetes)."],
+["La HbA1c se falsea cuando…",["Hay ayuno prolongado","Cambia la vida del eritrocito: hemólisis, transfusión, embarazo","Se toma de mañana","Hay lipemia leve siempre"],1,"Ahí manda la glucosa plasmática."],
+["Creatinina normal en adulto mayor con poca masa muscular…",["Garantiza riñón sano","Puede esconder filtrado bajo: estima TFG y mide albuminuria","Indica deshidratación","Es error de laboratorio"],1,"La creatinina depende de la masa muscular."],
+["Patrón colestásico: predominan…",["ALT/AST","Fosfatasa alcalina y GGT con bilirrubina directa","Albúmina alta","CK"],1,"Hepatocelular: transaminasas. Colestásico: FA/GGT."],
+["Brecha aniónica alta en acidosis metabólica sugiere…",["Pérdida de bicarbonato digestiva","Ácidos añadidos: cetoacidosis, lactato, falla renal, tóxicos","Exceso de cloruro","Alcalosis"],1,"Brecha normal: pérdida de bicarbonato o cloruro en exceso."],
+["Potasio alto con suero hemolizado…",["Se reporta sin comentario","Probable falso: repetir muestra sin hemólisis","Indica falla renal segura","Se corrige con fórmula"],1,"La hemólisis libera potasio intracelular."],
+["TSH alta con T4 libre baja indica…",["Hipertiroidismo primario","Hipotiroidismo primario","Tiroides normal","Exceso de biotina siempre"],1,"Relación inversa TSH–T4 libre. La biotina interfiere en inmunoensayos."],
+["El cálculo de LDL por Friedewald falla con…",["Colesterol total bajo","Triglicéridos muy altos","Ayuno correcto","HDL alto"],1,"Con hipertrigliceridemia marcada se usa método directo."],
+["AST alta con ALT normal obliga a mirar…",["Solo hígado","Músculo y corazón (CK y contexto)","Riñón","Páncreas"],1,"AST no es específica de hígado."],
+["Albuminuria con filtrado normal…",["Es normal siempre","Puede ser daño renal temprano","Indica infección urinaria segura","No se reporta"],1,"La relación albúmina/creatinina detecta daño precoz."],
+["Glucosa que «mejora» en una muestra que tardó horas sin fluoruro se explica por…",["Efecto del ayuno","Glucólisis celular en el tubo","Error del analizador seguro","Dilución"],1,"Las células consumen glucosa: separación pronta o fluoruro."]],
+cap10:[
+["Un tamizaje de drogas positivo por inmunoensayo es…",["Definitivo","Presuntivo hasta confirmación por cromatografía/MS","Falso siempre","Cuantitativo exacto"],1,"Reacciones cruzadas exigen confirmación cuando importa."],
+["La confirmación toxicológica estándar es…",["Otra tira reactiva","Cromatografía acoplada a espectrometría de masas","Olor de la muestra","Preguntar al paciente solamente"],1,"GC-MS o LC-MS/MS identifica la molécula exacta."],
+["La ventana de detección en orina frente a sangre suele ser…",["Más corta","Más larga por concentración de metabolitos","Idéntica","Inexistente"],1,"Sangre: efecto reciente. Orina: días. Cabello: meses."],
+["El nivel valle de un fármaco se toma…",["En el pico tras la dosis","Justo antes de la siguiente dosis, en estado estacionario","Al azar","Tras suspenderlo una semana"],1,"Registrando hora de última dosis y de extracción."],
+["Fenitoína total con albúmina muy baja puede…",["Ser falsamente tranquilizadora: importa la fracción libre","No medirse","Subir por hemólisis siempre","Equivaler a valproato"],0,"La fenitoína se une a albúmina; total engaña con albúmina baja."],
+["Un marcador tumoral elevado por sí solo…",["Diagnostica cáncer","No diagnostica: se eleva en procesos benignos","Descarta cáncer si es normal","Sustituye biopsia"],1,"Su fuerza es el seguimiento con cinética, no el diagnóstico único."],
+["CA 19-9 muy alto con ictericia obstructiva…",["Confirma cáncer de páncreas","Puede elevarse mucho por colestasis","Descarta enfermedad biliar","Es error siempre"],1,"La colestasis eleva CA 19-9 sin cáncer."],
+["β-hCG elevada en mujer en edad fértil obliga primero a…",["Buscar tumor germinal","Descartar embarazo","Repetir en un año","Pedir CEA"],1,"Embarazo es la causa fisiológica principal."],
+["Tras extirpar un tumor, el marcador debe…",["Subir","Caer según su vida media; si no, sospechar residual","Quedar igual","Desaparecer en una hora siempre"],1,"La cinética esperada valida la respuesta."],
+["Comparar marcadores de métodos distintos…",["Es válido si son la misma marca","Puede falsear la tendencia: usar el mismo método","Mejora la precisión","Es obligatorio"],1,"La tendencia exige método constante."],
+["PSA elevado puede deberse a…",["Solo cáncer","Hiperplasia, prostatitis o manipulación prostática","Ejercicio de piernas solamente","Ayuno"],1,"PSA es órgano-específico, no cáncer-específico."],
+["Un cambio mínimo de marcador entre dos mediciones…",["Es recaída segura","Puede ser variación analítica y biológica: confirmar","Exige quimioterapia","Se ignora siempre"],1,"Se confirma con repetición, clínica e imagen."]]
+});
+const CASES=[
+["Operaciones básicas","El control de glucosa lleva 5 días del mismo lado de la media, alejándose. El equipo «pasa» cada día porque no supera 2 DE. ¿Qué está pasando?","Un desplazamiento sistemático en desarrollo (reglas 4-1s/10x). No esperes al rechazo franco: revisa reactivo, calibración y temperatura, y documenta la tendencia."],
+["Operaciones básicas","Un resultado de potasio crítico llega de una muestra visiblemente hemolizada. ¿Reportas el valor crítico tal cual?","No sin verificar: la hemólisis eleva el potasio. Avisa al equipo tratante de la sospecha de falso, solicita nueva muestra urgente sin hemólisis y documenta. Si el paciente tiene síntomas/ECG compatible, la clínica manda mientras se repite."],
+["Toma de muestras","Química con calcio muy bajo y potasio muy alto en paciente sin síntomas, con biometría normal tomada en la misma punción. ¿Sospecha?","Arrastre de EDTA del tubo lila al de química por orden de extracción incorrecto. Repetir respetando el orden CLSI."],
+["Toma de muestras","Hemocultivo único positivo a estafilococo coagulasa negativo a las 72 h, paciente afebril sin catéter. ¿Interpretación?","Probable contaminación cutánea. Correlacionar clínica, repetir sets si hay sospecha real y no iniciar antibiótico solo por ese resultado sin valoración."],
+["Bacteriología","Urocultivo con tres morfotipos y muchas células epiteliales en mujer asintomática. ¿Qué reportas?","Muestra probablemente contaminada. No es infección demostrada: repetir chorro medio con higiene si hay indicación clínica."],
+["Bacteriología","Herida quirúrgica con S. aureus resistente a cefoxitina. ¿Qué significa y qué avisas?","MRSA. Reportar con su antibiograma y avisar a control de infecciones por implicaciones de aislamiento y vigilancia de IAAS."],
+["Parasitología","Niño con prurito anal nocturno y coproparasitoscópico negativo dos veces. ¿Siguiente paso?","Prueba de Graham con cinta adhesiva al despertar, antes del baño: Enterobius pone huevos perianales, no en heces."],
+["Parasitología","Viajero febril de zona endémica: gota gruesa positiva, frotis fino con formas en anillo y eritrocitos no agrandados. ¿Qué falta en el reporte?","Especie probable y parasitemia estimada, además de aviso urgente: la malaria es de vigilancia epidemiológica y el manejo depende de especie y densidad."],
+["Inmunología","Tamizaje VIH 4ª generación reactivo en donador de bajo riesgo. ¿Qué se le comunica?","Nada definitivo hasta completar el algoritmo confirmatorio según NOM-010-SSA-2023, con consejería y confidencialidad. En baja prevalencia, parte de los reactivos son falsos."],
+["Inmunología","Anti-HCV positivo, ARN de VHC negativo, transaminasas normales. ¿Infección activa?","No detectable: exposición previa resuelta o falso positivo serológico. No hay viremia; correlacionar historia y, si aplica, repetir según algoritmo."],
+["Hematología","Anemia microcítica, RDW alto, ferritina baja en mujer con menstruaciones abundantes. ¿Mecanismo y siguiente paso?","Deficiencia de hierro por pérdida. Tratar la causa y el hierro; no quedarse en «anemia» sin investigar la pérdida."],
+["Hematología","Plaquetas de 40 000 sin sangrado, frotis con agregados plaquetarios en la cola. ¿Diagnóstico?","Pseudotrombocitopenia por EDTA hasta demostrar lo contrario: repetir en citrato y revisar frotis antes de alarmar o transfundir."],
+["Citoquímicos","EGO con proteinuria importante, eritrocitos dismórficos y un cilindro eritrocitario. ¿Localización?","Glomerular. Es patrón de glomerulonefritis: aviso y estudio renal prioritario."],
+["Citoquímicos","LCR claro, linfocitos predominantes, glucosa conservada respecto al suero, Gram negativo. ¿Patrón?","Compatible con proceso viral en esquema general, sin descartar otras causas: cultivo, estudios moleculares según clínica y evolución."],
+["Transfusionales","A los 10 minutos de iniciar un concentrado eritrocitario: fiebre, dolor lumbar e hipotensión. ¿Conducta?","Detener la transfusión, mantener vía según protocolo, avisar de inmediato al servicio de transfusión, verificar identidad paciente-unidad y enviar muestras y unidad. Sospecha de hemólisis aguda."],
+["Transfusionales","Se necesita plasma urgente y solo hay AB y O. ¿Cuál es el universal?","AB: en plasma mandan los anticuerpos y el AB no tiene anti-A ni anti-B. La regla es inversa a la de eritrocitos."],
+["Química clínica","HbA1c 6.8 % en paciente con transfusión hace 3 semanas y anemia. ¿Diagnóstico de diabetes?","No con esa HbA1c: la transfusión y la anemia alteran la vida eritrocitaria. Usar glucosa plasmática con criterios ADA y confirmación."],
+["Química clínica","Acidosis metabólica con brecha aniónica alta, glucosa 480 mg/dL y cetonas positivas. ¿Cuadro?","Cetoacidosis diabética hasta demostrar lo contrario: el laboratorio apoya, la clínica y gasometría completan. Es urgencia."],
+["Toxicología","Tamizaje de orina positivo a anfetaminas en paciente que toma un descongestionante con pseudoefedrina. ¿Conclusión?","Presuntivo: posible reacción cruzada. Confirmar por cromatografía/MS si el resultado tiene consecuencias."],
+["Marcadores","CA 125 elevado en mujer con ascitis por cirrosis, sin masa ovárica. ¿Cáncer de ovario?","No se puede concluir: la ascitis de cualquier causa eleva CA 125. El marcador no diagnostica solo; manda imagen y clínica."]];
+const CALCS=[
+["Dilución","Preparar 50 mL de solución al 2 % desde una al 10 %. ¿Cuánto stock y cuánto diluyente?","C1V1=C2V2 → 10·V1=2·50 → V1=10 mL de stock + 40 mL de diluyente."],
+["Dilución seriada","Tres diluciones 1:10 seriadas desde suero puro. ¿Dilución final?","1:10 × 1:10 × 1:10 = 1:1000."],
+["Conversión","Glucosa 126 mg/dL en mmol/L.","126 ÷ 18 = 7.0 mmol/L, el umbral diagnóstico en ayuno de la ADA."],
+["Conversión","Creatinina 1.2 mg/dL en µmol/L.","1.2 × 88.4 ≈ 106 µmol/L."],
+["Índices","Hematocrito 36 %, eritrocitos 4.0 millones/µL. VCM aproximado.","VCM = (Hto × 10) / eritrocitos = 360/4.0 = 90 fL: normocítico."],
+["Índices","Hemoglobina 9 g/dL, hematocrito 30 %. CHCM.","CHCM = Hb/Hto × 100 = 9/30 × 100 = 30 g/dL: hipocromía."],
+["Reticulocitos","Reticulocitos 6 % con hematocrito 25 % (normal ~45 %). Índice reticulocitario corregido.","6 × (25/45) ≈ 3.3 %: respuesta medular adecuada, piensa hemólisis o pérdida."],
+["Brecha aniónica","Na 140, Cl 104, HCO3 12. Brecha y lectura.","140 − (104+12) = 24: brecha alta, acidosis por ácidos añadidos."],
+["Brecha aniónica","Na 138, Cl 112, HCO3 16. Brecha y lectura.","138 − 128 = 10: brecha normal, pérdida de bicarbonato o exceso de cloruro."],
+["Osmolaridad","Na 140, glucosa 90 mg/dL, BUN 14 mg/dL. Osmolaridad calculada.","2·140 + 90/18 + 14/2.8 = 280 + 5 + 5 = 290 mOsm/kg aprox."],
+["Urocultivo","10 colonias en placa sembrada con asa de 0.001 mL. UFC/mL.","10 / 0.001 = 10 000 UFC/mL. Interpreta con síntomas y tipo de muestra, no solo el número."],
+["Urocultivo","100 colonias con asa de 0.01 mL. UFC/mL.","100 / 0.01 = 10 000 UFC/mL. El volumen del asa cambia la cuenta: verifica cuál usó tu laboratorio."],
+["Control de calidad","Media de control 100, DE 2. Resultado 107. ¿Cuántas DE y qué regla?","(107−100)/2 = +3.5 DE: viola 1-3s, rechazo."],
+["Control de calidad","Media 50, DE 1.5. Resultado 47. ¿DE?","(47−50)/1.5 = −2 DE: alerta 1-2s, revisar demás reglas antes de rechazar."],
+["Dilución de anticuerpo","Título de VDRL 1:64 que baja a 1:16 tras tratamiento. ¿Cambio significativo?","Dos diluciones (cuatro veces): cambio significativo, compatible con respuesta. Una sola dilución puede ser variación técnica."],
+["Cinética de marcador","Marcador con vida media de 5 días: 800 al operar, ¿esperado a los 15 días si se extirpó todo?","Tres vidas medias: 800 → 400 → 200 → 100. Si se mantiene en 700, sospecha residual."],
+["Glucosa promedio","HbA1c 7 % ≈ glucosa promedio estimada.","eAG ≈ 28.7×7 − 46.7 ≈ 154 mg/dL. Es estimación poblacional, no medición directa."],
+["LDL calculado","Colesterol total 200, HDL 50, triglicéridos 150 mg/dL. LDL por Friedewald.","200 − 50 − 150/5 = 120 mg/dL. No válido con triglicéridos muy altos."],
+["Relación albúmina/creatinina","Albúmina urinaria 60 mg/L, creatinina urinaria 1 g/L. Relación.","60 mg/g: albuminuria moderadamente aumentada (≥30 mg/g), daño renal temprano si persiste."],
+["Proporción citrato","Tubo de citrato para 4.5 mL de sangre con 0.5 mL de citrato. ¿Proporción?","9:1, la correcta para coagulación. Si solo entran 2 mL de sangre, el exceso de citrato falsea TP/TTP."]];
+const FLASH={
+cap1:[["¿Tres fases del examen?","Preanalítica, analítica y postanalítica. La mayoría de errores: preanalítica."],["Calibrar vs controlar","Calibrar ajusta con valor asignado; controlar verifica después con controles."],["Regla 1-3s","Un control >±3 DE: rechazo, buscar causa."],["Reglas de sesgo","2-2s, 4-1s, 10x: repetición del mismo lado."],["Dilución 1:10","1 parte de muestra + 9 de diluyente."],["RPBI patológicos","Bolsa amarilla. No anatómicos y cultivos: roja."],["Punzocortantes","Contenedor rígido rojo, máximo 80 %, nunca reencapuchar."],["Precisión vs exactitud","Repetibilidad vs cercanía al valor verdadero."],["Glucosa mg/dL → mmol/L","Dividir entre 18."],["NOM de laboratorios clínicos","NOM-007-SSA3-2011 (DOF 27 mar 2012)."]],
+cap2:[["Orden de extracción","Hemocultivos → citrato → suero → heparina → EDTA → fluoruro."],["Arrastre de EDTA","Calcio falsamente bajo, potasio falsamente alto."],["Tubo azul (citrato)","Coagulación; proporción 9:1, llenado exacto."],["Tubo gris (fluoruro)","Glucosa/lactato: inhibe la glucólisis."],["Hemólisis eleva","Potasio (y LDH); tiñe el suero rosa-rojo."],["Torniquete","Máximo 1 minuto; prolongado concentra y falsea."],["Etiquetado","Junto al paciente, después de la toma."],["Hemocultivos","Nunca refrigerar; incubar pronto; el volumen manda."],["Guía de venopunción actual","CLSI PRE02, 8ª ed. (2025), reemplaza GP41."],["Muestra sin identificar","Se rechaza y se comunica el motivo."]],
+cap3:[["Cocos en racimos, catalasa +","Estafilococos; coagulasa + = S. aureus."],["Cadenas, catalasa −","Estreptococos."],["MacConkey rosa","Fermentador de lactosa (p. ej., E. coli)."],["Agar chocolate","Exigentes: Haemophilus, Neisseria."],["CIM","Menor concentración que inhibe crecimiento visible."],["MRSA marcador","Resistencia a cefoxitina (mecA/PBP2a)."],["BLEE","Betalactamasa de espectro extendido."],["MALDI-TOF","Identificación por huella de proteínas ribosomales."],["Gram con mucho epitelio","Mala muestra (saliva en esputo)."],["Carbapenemasa","Avisar a control de infecciones y vigilancia."]],
+cap4:[["Enterobius se busca con","Prueba de Graham perianal matutina."],["Gota gruesa","Sensibilidad para malaria; frotis fino da especie."],["E. histolytica vs dispar","Quistes no distinguen: antígeno o PCR."],["Cryptosporidium","Ooquistes ácido-alcohol resistentes."],["Muestras de heces","Seriadas: excreción intermitente."],["Chagas crónico","Dos serologías de principio distinto."],["Giardia trofozoíto","Forma de pera, flagelos, dos núcleos."],["Kato-Katz","Cuantifica huevos de helmintos."],["Referencia morfológica","CDC DPDx."],["Avidez IgG toxoplasma","Ayuda a fechar la infección."]],
+cap5:[["Innata vs adaptativa","Rápida sin memoria vs específica con memoria."],["VIH 4ª generación","Antígeno p24 + anticuerpos."],["Tamizaje reactivo","Presuntivo: completar algoritmo."],["Anti-HCV + / ARN −","Exposición sin infección activa detectable."],["HBsAg +","Infección actual por VHB."],["VDRL/RPR","Títulos siguen actividad y respuesta."],["Efecto hook","Exceso de analito debilita la señal."],["Valor predictivo","Depende de la prevalencia."],["ANA título bajo","Puede ser normal; manda la clínica."],["Ventana inmunológica","Infección presente, anticuerpos aún no detectables."]],
+cap6:[["VCM bajo + RDW alto","Deficiencia de hierro (primero)."],["Reticulocitos altos","Médula responde: hemólisis o pérdida."],["Esquistocitos","Microangiopatía: urgencia."],["Pseudotrombocitopenia","Agregados por EDTA; repetir en citrato."],["TP/INR","Vía extrínseca/común; warfarina."],["TTP","Vía intrínseca/común; heparina."],["Dímero D","Sensible, inespecífico: sirve para descartar."],["Ferritina e inflamación","Reactante de fase aguda: puede esconder deficiencia."],["Bastones de Auer","Leucemia aguda: aviso inmediato."],["Vida del eritrocito","~120 días."]],
+cap7:[["Tira «sangre» sin eritrocitos","Hemoglobina/mioglobina libres."],["Cilindro eritrocitario","Sangrado glomerular."],["Nitritos +","Bacterias reductoras de nitratos."],["LCR bacteriano","Turbio, neutrófilos, proteínas altas, glucosa baja vs suero."],["Glucosa LCR","Siempre con glucosa sérica simultánea."],["Criterios de Light","Trasudado vs exudado pleural comparando con suero."],["Urat o monosódico","Gota. Pirofosfato: pseudogota."],["Proteinuria + dismórficos","Daño glomerular."],["Espermograma","Repetir: alta variabilidad."],["Cilindros céreos","Enfermedad renal crónica."]],
+cap8:[["Donador universal eritrocitos","Grupo O. Receptor universal: AB."],["Plasma universal","AB (regla inversa)."],["Coombs directo","Anticuerpos ya adheridos al eritrocito."],["Coombs indirecto","Anticuerpos libres en suero/plasma."],["Plaquetas","20–24 °C con agitación."],["Reacción transfusional","Detener, verificar, avisar; no reanudar sin estudio."],["TRALI vs TACO","Lesión pulmonar vs sobrecarga circulatoria."],["NOM vigente dic 2026","NOM-253-SSA1-2012; la 2025 rige desde 10 abr 2027."],["Novedad NOM-253-2025","PAAN VIH/VHB/VHC y hemovigilancia."],["Anti-D obstétrico","Previene aloinmunización Rh."]],
+cap9:[["Diabetes HbA1c","≥6.5 % estandarizada; confirmar si no hay hiperglucemia inequívoca."],["Ayuno diagnóstico","≥126 mg/dL tras ≥8 h."],["Prediabetes ayuno","100–125 mg/dL."],["HbA1c falseada por","Hemólisis, transfusión, embarazo, hemoglobinopatías."],["Creatinina engaña si","Poca masa muscular: estima TFG + albuminuria."],["Patrón colestásico","FA y GGT predominantes."],["Brecha aniónica alta","Ácidos añadidos: cetoacidosis, lactato, renal, tóxicos."],["Potasio + hemólisis","Probable falso: repetir."],["TSH alta + T4 libre baja","Hipotiroidismo primario."],["Biotina","Interfiere inmunoensayos tiroideos y troponina."]],
+cap10:[["Tamizaje de drogas +","Presuntivo: confirmar por cromatografía/MS."],["Confirmación estándar","GC-MS o LC-MS/MS."],["Ventana: sangre vs orina","Sangre reciente; orina días; cabello meses."],["Nivel valle","Antes de la siguiente dosis, estado estacionario."],["Fenitoína + albúmina baja","Importa fracción libre."],["Marcador tumoral solo","No diagnostica cáncer."],["CA 19-9 + ictericia","Colestasis lo eleva sin cáncer."],["β-hCG elevada","Descartar embarazo primero."],["Cinética esperada","Caída según vida media tras extirpar."],["Comparar marcadores","Mismo método siempre."]]};
+const GLOSS=[["Aglutinación","Agrupamiento visible de células o partículas puenteadas por anticuerpos; base de grupos sanguíneos."],
+["Albuminuria","Albúmina en orina; marcador temprano de daño renal y cardiovascular."],
+["Analito","Sustancia o componente que se mide en una muestra."],
+["Anticuerpo irregular","Anticuerpo contra antígenos eritrocitarios distinto de anti-A/anti-B, por transfusión o embarazo."],
+["Antígeno","Molécula reconocida por un anticuerpo o receptor inmune."],
+["Antibiograma","Prueba de sensibilidad de un aislado bacteriano a antimicrobianos (S/I/R, CIM)."],
+["Aseguramiento de la calidad","Conjunto de actividades que garantizan resultados confiables en las tres fases."],
+["Avidez","Fuerza global de unión anticuerpo-antígeno; ayuda a fechar infecciones."],
+["Bacteriuria asintomática","Bacterias en orina sin síntomas; no siempre requiere antibiótico."],
+["Bioseguridad","Prácticas y barreras para proteger personal, paciente y ambiente de agentes biológicos."],
+["Brecha aniónica","Na − (Cl + HCO3); clasifica la acidosis metabólica."],
+["Calibración","Ajuste de la respuesta del método con material de valor asignado."],
+["Cilindro urinario","Molde tubular renal en el sedimento; localiza el daño en el riñón."],
+["CIM","Concentración inhibitoria mínima de un antimicrobiano."],
+["Citometría de flujo","Análisis célula por célula con láser y anticuerpos fluorescentes."],
+["CLSI","Clinical and Laboratory Standards Institute: guías y puntos de corte de laboratorio."],
+["Coagulación (TP/TTP)","Pruebas de vías extrínseca/intrínseca y común de la hemostasia secundaria."],
+["Coombs directo","Detecta anticuerpos/complemento adheridos al eritrocito del paciente."],
+["Coombs indirecto","Detecta anticuerpos libres en suero/plasma contra eritrocitos."],
+["Control interno","Material de valor conocido procesado en el propio laboratorio para verificar el sistema."],
+["Coproparasitoscópico","Examen de heces para huevos, quistes, trofozoítos y larvas."],
+["Delta check","Comparación con resultados previos del paciente para detectar errores o cambios bruscos."],
+["Dímero D","Producto de degradación de fibrina entrecruzada; sensible, poco específico."],
+["EDTA","Anticoagulante que quela calcio; tubo lila para biometría."],
+["ELISA","Inmunoensayo enzimático en fase sólida con lectura colorimétrica."],
+["Esquistocito","Fragmento eritrocitario por microangiopatía."],
+["Evaluación externa de la calidad","Comparación ciega con laboratorios pares (ensayo de aptitud)."],
+["Fase preanalítica","De la solicitud a la muestra lista para analizar; concentra la mayoría de errores."],
+["Ferritina","Proteína de reserva de hierro y reactante de fase aguda."],
+["Frotis sanguíneo","Extendido de sangre teñido para morfología celular."],
+["Gasometría","Medición de pH, gases y bicarbonato en sangre."],
+["Gota gruesa","Preparación concentrada para detectar parásitos de malaria con sensibilidad."],
+["HbA1c","Hemoglobina glucosilada; refleja glucemia promedio de ~3 meses."],
+["Hemólisis","Ruptura de eritrocitos que libera su contenido y falsea analitos."],
+["Hemostasia","Proceso que detiene el sangrado: tapón plaquetario y fibrina."],
+["Hemovigilancia","Registro y análisis de eventos adversos transfusionales para aprender del sistema."],
+["IAAS","Infecciones asociadas a la atención de la salud."],
+["Ictericia (índice sérico)","Coloración por bilirrubina que puede interferir métodos fotométricos."],
+["Incertidumbre de medición","Intervalo que expresa la duda razonable sobre un resultado."],
+["InDRE","Instituto de Diagnóstico y Referencia Epidemiológicos, laboratorio nacional de referencia."],
+["Índices eritrocitarios","VCM, HCM, CHCM y RDW: tamaño y hemoglobina del eritrocito."],
+["Inmunoensayo","Método que usa anticuerpos/antígenos para detectar un analito."],
+["Intervalo de referencia","Rango esperado en población definida con un método; no es universal."],
+["ISO 15189:2022","Norma internacional de calidad y competencia para laboratorios médicos."],
+["Levey-Jennings","Gráfica de control interno con media y desviaciones estándar."],
+["Lipemia","Suero lechoso por triglicéridos; interfiere métodos fotométricos."],
+["LIS","Sistema de información de laboratorio."],
+["MALDI-TOF","Espectrometría de masas para identificar microorganismos por proteínas."],
+["Marcador tumoral","Sustancia asociada a tumores, útil sobre todo en seguimiento, no diagnóstico único."],
+["Medio selectivo","Medio que inhibe unos microorganismos y permite otros."],
+["MRSA","Staphylococcus aureus resistente a meticilina."],
+["NOM","Norma Oficial Mexicana, de observancia obligatoria."],
+["PAAN","Pruebas de amplificación de ácidos nucleicos (p. ej., PCR)."],
+["Panel de identificación","Células reactivas conocidas para identificar anticuerpos irregulares."],
+["Pipeteo","Medición y transferencia precisa de volúmenes líquidos."],
+["Plasma","Parte líquida de sangre anticoagulada, con factores de coagulación."],
+["Prozona / hook","Exceso de analito que debilita paradójicamente la señal del inmunoensayo."],
+["Prueba cruzada","Enfrentar plasma del receptor con eritrocitos del donador antes de transfundir."],
+["Rastreo de anticuerpos","Tamizaje de anticuerpos irregulares con células reactivas."],
+["Reticulocito","Eritrocito joven recién liberado de médula."],
+["RPBI","Residuos peligrosos biológico-infecciosos (NOM-087)."],
+["Sensibilidad analítica","Capacidad de detectar cantidades pequeñas del analito."],
+["Serología","Detección de anticuerpos o antígenos en suero."],
+["Suero","Parte líquida tras coagular la sangre, sin fibrinógeno."],
+["Tamizaje","Prueba inicial sensible para detectar posibles casos que luego se confirman."],
+["Tinción de Gram","Clasifica bacterias por pared celular: grampositivas moradas, gramnegativas rosas."],
+["Tira reactiva","Tira con zonas químicas para examen químico de orina."],
+["Toxicología confirmatoria","Identificación molecular por cromatografía/espectrometría de masas."],
+["Transudado / exudado","Derrame por presiones vs por inflamación/infección local."],
+["Trazabilidad","Capacidad de seguir muestra, unidad o medición en toda la cadena."],
+["Trofozoíto","Estadio activo y móvil de muchos protozoos."],
+["UFC/mL","Unidades formadoras de colonias por mililitro en urocultivo."],
+["Valor crítico","Resultado de riesgo inmediato que exige comunicación activa documentada."],
+["Ventana de detección","Tiempo en que una sustancia o infección es detectable en una matriz."],
+["Ventana inmunológica","Entre infección y anticuerpos detectables."],
+["VSG","Velocidad de sedimentación globular; inflamación inespecífica."],
+["Westgard (reglas de)","Reglas estadísticas para aceptar o rechazar corridas de control."],
+["BLEE","Betalactamasas de espectro extendido."],
+["Cetoacidosis","Acidosis metabólica con brecha alta por cuerpos cetónicos."],
+["Colestasis","Flujo biliar reducido; patrón FA/GGT."],
+["Crioprecipitado","Componente rico en fibrinógeno obtenido del plasma."],
+["Delta (cambio)","Diferencia entre mediciones seriadas; base de algoritmos de troponina."],
+["Eosinofilia","Eosinófilos elevados: parásitos, alergia, fármacos."],
+["Esferocito","Eritrocito esférico sin palidez central; hemólisis."],
+["Filtrado glomerular estimado","Estimación de función renal desde creatinina y variables del paciente."],
+["Quiste parasitario","Estadio de resistencia/transmisión de protozoos."]];
+/* ================= SIMULADORES ================= */
+const simStyle=document.createElement("style");simStyle.textContent=`
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+.sim h4{margin-top:0;font-size:18px}.sim .stage{font-size:13px;color:var(--mut);font-weight:700}
+.sim .bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:8px 0 14px}.sim .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.sim .visual{background:var(--chip);border-radius:14px;padding:16px;text-align:center;margin:12px 0;overflow:hidden}
+.sim input[type=number],.sim input[type=text]{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--win);color:var(--ink);width:150px}
+.sim input[type=range]{width:min(320px,80%);accent-color:var(--acc);min-height:36px}
+.tubes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tube{width:54px;text-align:center;background:none;border:0;color:var(--ink);font-size:12px;padding:4px}
+.tube .cap{height:16px;border-radius:5px 5px 0 0}.tube .body{height:86px;border:2px solid var(--mut);border-top:0;border-radius:0 0 14px 14px;background:linear-gradient(#b3122e 0 62%,transparent 62%);margin:0 auto;width:34px}
+.tube.done{opacity:.35}.tube.sel{outline:3px solid var(--acc);border-radius:12px}
+.wells{display:grid;grid-template-columns:repeat(6,44px);gap:8px;justify-content:center}
+.well{width:44px;height:44px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:11px;font-weight:700;color:#1d1d1f;background:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,64px);gap:10px;justify-content:center}
+.slot{width:64px;height:64px;border-radius:50%;border:2px dashed var(--mut);background:var(--win);color:var(--ink);font-size:22px}
+.slot.full{border-style:solid;background:#ffd60a;color:#1d1d1f}
+.micro{width:min(320px,86vw);aspect-ratio:1;border-radius:50%;margin:0 auto;background:#fdf6e3;border:10px solid #3a3a3c;overflow:hidden;position:relative}
+.micro svg{width:100%;height:100%;transition:transform .3s,filter .2s}
+.plate{width:min(300px,84vw);aspect-ratio:1;border-radius:50%;margin:0 auto;background:#fff8e7;border:8px solid #d8d8de;position:relative;overflow:hidden}
+.quad{position:absolute;width:50%;height:50%;background:none;border:0;font-weight:800;color:#8e8e93;font-size:20px}
+.quad.done{background:rgba(0,113,227,.18);color:var(--acc)}
+.strip{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.pad{width:34px;height:44px;border-radius:6px;border:1px solid var(--line);font-size:10px;display:grid;place-items:end center;padding-bottom:3px;color:#1d1d1f;font-weight:700}
+.legend{font-size:13px;color:var(--mut)}`;
+document.head.appendChild(simStyle);
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function simShell(el,title,intro){
+ el.innerHTML=`<div class="sim"><h4>🎮 Simulador · ${title}</h4><p class="mut">${intro} Esquemas de estudio dibujados para practicar, no imágenes diagnósticas reales. Tu avance vive en esta sesión.</p><div class="simBody"></div></div>`;
+ return el.querySelector(".simBody");
+}
+/* Motor de etapas: choice | order | calc | custom */
+function runStages(body,stages,onDone){
+ let i=0,score=0;
+ function draw(){
+  if(i>=stages.length){body.innerHTML=`<div class="feedback"><b>Simulador completado.</b> Puntaje: ${score} de ${stages.length} etapas a la primera. ${score===stages.length?"Dominio total: explícalo en voz alta para fijarlo.":"Repite el simulador fijándote en las retroalimentaciones que fallaste."}</div><button class="btn" id="simRestart">Reiniciar simulador</button>`;
+   body.querySelector("#simRestart").onclick=()=>{i=0;score=0;draw()};if(onDone)onDone(score);return;}
+  const st=stages[i];let answered=false;
+  body.innerHTML=`<div class="stage">Etapa ${i+1} de ${stages.length} · Puntaje ${score}</div><div class="bar"><i style="width:${i/stages.length*100}%"></i></div>
+  ${st.v?`<div class="visual">${st.v}</div>`:""}<p><b>${st.p}</b></p><div class="simOpts"></div><div class="simFeed"></div>`;
+  const opts=body.querySelector(".simOpts"),feed=body.querySelector(".simFeed");
+  function finish(ok){
+   if(answered)return;answered=true;if(ok)score++;
+   feed.innerHTML=`<div class="feedback">${ok?"✅ <b>Correcto.</b>":"❌ <b>No exactamente.</b>"} ${st.why}</div><button class="btn" id="simNext">${i===stages.length-1?"Ver resultado":"Siguiente etapa →"}</button>`;
+   feed.querySelector("#simNext").onclick=()=>{i++;draw()};
+  }
+  if(st.type==="custom"){st.render(opts,finish);}
+  else if(st.type==="order"){
+   const picked=[];const wrap=document.createElement("div");wrap.className="tubes";opts.appendChild(wrap);
+   st.items.forEach((it,idx)=>{const b=document.createElement("button");b.className="tube";b.innerHTML=it.html;b.setAttribute("aria-label",it.label);
+    b.onclick=()=>{if(answered||b.classList.contains("done"))return;b.classList.add("done");picked.push(idx);
+     if(picked.length===st.items.length){finish(picked.every((v,k)=>v===st.correct[k]));}};wrap.appendChild(b);});
+   const note=document.createElement("p");note.className="legend";note.textContent="Toca los elementos en el orden correcto.";opts.appendChild(note);
+  }
+  else if(st.type==="calc"){
+   opts.innerHTML=`<div class="row"><input type="number" step="any" aria-label="Tu respuesta numérica" placeholder="Tu cálculo"><span>${st.unit||""}</span><button class="btn">Comprobar</button></div>`;
+   opts.querySelector("button").onclick=()=>{const v=parseFloat(opts.querySelector("input").value);finish(isFinite(v)&&Math.abs(v-st.answer)<=st.tol);};
+  }
+  else{st.opts.forEach((o,idx)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+   b.onclick=()=>{if(answered)return;[...opts.children].forEach((c,k)=>{c.classList.toggle("right",k===st.correct);c.classList.toggle("wrong",k===idx&&idx!==st.correct)});finish(idx===st.correct);};
+   opts.appendChild(b);});}
+ }
+ draw();
+}
+const tubeHTML=(color,label)=>({label,html:`<div class="cap" style="background:${color}"></div><div class="body"></div>${label}`});
+const svgWrap=inner=>`<svg viewBox="0 0 300 220" width="min(420px,90vw)" role="img" aria-label="Esquema de estudio">${inner}</svg>`;
+const SIMS={};
+SIMS.cap1=el=>{const b=simShell(el,"Operaciones básicas: pipeteo, centrífuga, RPBI y control de calidad","Cuatro prácticas encadenadas como en un turno de laboratorio de un HGZ.");
+runStages(b,[
+{type:"calc",p:"Pipeteo y dilución: necesitas 10 mL de una dilución 1:5 de suero. ¿Cuántos mL de suero pipeteas?",answer:2,tol:.01,unit:"mL de suero",why:"1:5 = 1 parte en 5 totales: 10/5 = 2 mL de suero + 8 mL de diluyente. Pipetea sin burbujas y dispensa contra la pared.",
+ v:svgWrap(`<rect x="120" y="20" width="14" height="90" fill="#8e8e93"/><polygon points="118,110 136,110 127,140" fill="#0071e3"/><rect x="90" y="150" width="120" height="50" rx="8" fill="#fff" stroke="#8e8e93"/><rect x="90" y="180" width="120" height="20" fill="#64d2ff"/><text x="150" y="145" text-anchor="middle" font-size="13">diluyente + suero</text>`)},
+{type:"custom",p:"Balancea la centrífuga: toca 4 posiciones para colocar 4 tubos iguales de forma equilibrada (posiciones opuestas). Rotor de 8 lugares numerados en círculo.",why:"El equilibrio se logra con tubos opuestos por peso: pares 1-5, 2-6, 3-7, 4-8. Un rotor desbalanceado vibra, daña el equipo y puede romper tubos.",
+ render(opts,done){const sel=new Set();const g=document.createElement("div");g.className="slots";opts.appendChild(g);
+  for(let k=1;k<=8;k++){const s=document.createElement("button");s.className="slot";s.textContent=k;s.setAttribute("aria-label","Posición "+k);
+   s.onclick=()=>{if(sel.has(k)){sel.delete(k);s.classList.remove("full");s.textContent=k}else if(sel.size<4){sel.add(k);s.classList.add("full");s.textContent="🧪"}
+    if(sel.size===4){const ok=[...sel].every(x=>sel.has(x<=4?x+4:x-4));done(ok);}};g.appendChild(s);}}},
+{type:"choice",p:"RPBI: terminas una toma en la UMF y tienes la aguja usada. ¿Dónde va, sin reencapuchar?",opts:["Bolsa amarilla","Contenedor rígido rojo de punzocortantes","Bolsa roja de no anatómicos","Basura común"],correct:1,why:"Punzocortantes: contenedor rígido rojo según NOM-087, máximo 80 % de llenado."},
+{type:"choice",p:"RPBI: gasa empapada de sangre (residuo no anatómico sólido). ¿Envase?",opts:["Bolsa amarilla","Bolsa roja","Contenedor rígido","Drenaje"],correct:1,why:"No anatómicos: bolsa roja. Amarilla es para patológicos (tejidos/órganos)."},
+{type:"choice",p:"Levey-Jennings: los últimos 6 controles de glucosa suben poco a poco, todos del mismo lado de la media, sin pasar 2 DE. ¿Qué ves?",
+ opts:["Nada, todo normal","Tendencia/desplazamiento sistemático en desarrollo (4-1s/10x)","Error aleatorio R-4s","Control perfecto"],correct:1,why:"La repetición del mismo lado detecta sesgo antes del rechazo franco: revisa reactivo, calibración y temperatura.",
+ v:svgWrap(`<line x1="40" y1="60" x2="270" y2="60" stroke="#d70015" stroke-dasharray="5"/><line x1="40" y1="110" x2="270" y2="110" stroke="#248a3d"/><line x1="40" y1="160" x2="270" y2="160" stroke="#d70015" stroke-dasharray="5"/><text x="8" y="64" font-size="12">+2DE</text><text x="8" y="114" font-size="12">media</text><polyline points="60,112 95,104 130,98 165,90 200,82 235,74" fill="none" stroke="#0071e3" stroke-width="3"/>${[60,95,130,165,200,235].map((x,k)=>`<circle cx="${x}" cy="${112-k*7.6}" r="6" fill="#0071e3"/>`).join("")}`)},
+{type:"choice",p:"Un control cae a −3.4 DE (1-3s) en plena corrida de químicas. ¿Acción correcta en tu unidad?",opts:["Reportar pacientes y repetir mañana","Detener, buscar causa, documentar y reevaluar muestras desde el último control válido","Repetir el control hasta que pase","Cambiar la media del programa"],correct:1,why:"1-3s es rechazo. Nunca «repetir hasta que pase»: eso esconde el error."}
+]);};
+SIMS.cap2=el=>{const b=simShell(el,"Toma de muestras: orden, venopunción y aceptar/rechazar","Como en el área de toma de una UMF: identifica, extrae en orden y decide qué muestras no pueden procesarse.");
+runStages(b,[
+{type:"order",p:"Ordena la extracción tocando los tubos en el orden CLSI correcto (hay hemocultivo solicitado).",
+ items:[tubeHTML("#8e8e93","Gris · fluoruro"),tubeHTML("#5e5ce6","Lila · EDTA"),tubeHTML("#64d2ff","Azul · citrato"),tubeHTML("#30b0c7","Frasco hemocultivo"),tubeHTML("#248a3d","Verde · heparina"),tubeHTML("#d70015","Rojo/dorado · suero")],
+ correct:[3,2,5,4,1,0],why:"Hemocultivos → citrato → suero → heparina → EDTA → fluoruro. El orden evita arrastre de aditivos (el EDTA falsea calcio y potasio)."},
+{type:"choice",p:"Venopunción paso 1: paciente en el sillón de toma. ¿Primera acción?",opts:["Colocar torniquete y buscar vena","Verificar identidad con dos datos y cotejar la solicitud de estudios","Etiquetar todos los tubos","Desinfectar con alcohol"],correct:1,why:"Identificación primero: un resultado perfecto de otra persona es un daño. Etiqueta junto al paciente, después de la toma."},
+{type:"choice",p:"Ya desinfectaste con alcohol al 70 %. ¿Cuándo puncionas?",opts:["De inmediato, mojado","Cuando seque por completo al aire","Tras soplar la zona","Tras palpar de nuevo con el guante"],correct:1,why:"El alcohol húmedo arde y hemoliza; palpar después de desinfectar recontamina, crítico en hemocultivos."},
+{type:"choice",p:"Hemocultivo: ¿qué factor aumenta más el rendimiento?",opts:["Refrigerar el frasco","Volumen de sangre adecuado y antisepsia rigurosa, antes de antibiótico si es posible","Un solo frasco pequeño","Tomarlo de la vía con infusión"],correct:1,why:"Volumen y antisepsia mandan. Nunca refrigeres hemocultivos: incubación pronta."},
+{type:"choice",p:"Aceptar o rechazar: tubo lila para biometría con coágulo visible.",opts:["Aceptar y procesar","Rechazar, comunicar motivo y solicitar nueva toma","Quitar el coágulo y procesar","Centrifugar más fuerte"],correct:1,why:"Coágulo en anticoagulado falsea conteos, sobre todo plaquetas. Rechazar protege al paciente."},
+{type:"choice",p:"Aceptar o rechazar: muestra de química sin etiqueta, «es del paciente de la cama 4, urge».",opts:["Aceptar por urgencia","Rechazar: sin identificación no hay resultado seguro","Etiquetarla tú en recepción","Procesar y guardar el resultado"],correct:1,why:"La identificación no se negocia ni con urgencia; se comunica y se retoma de inmediato."},
+{type:"choice",p:"Aceptar o rechazar: suero muy hemolizado para potasio en paciente estable.",opts:["Reportar el potasio tal cual","Solicitar nueva muestra sin hemólisis y avisar el motivo","Corregir con una fórmula","Diluir la muestra"],correct:1,why:"La hemólisis eleva falsamente el potasio. Si hubiera síntomas o ECG alterado, la clínica se atiende mientras se repite."}
+]);};
+SIMS.cap3=el=>{const b=simShell(el,"Bacteriología: proceso completo, del medio al antibiograma","Simula el flujo real: medio, siembra por cuadrantes, Gram, microscopio, bioquímicas y halo. Caso: herida quirúrgica en un hospital general.");
+runStages(b,[
+{type:"choice",p:"Muestra de herida purulenta. ¿Siembra inicial más completa?",opts:["Solo MacConkey","Agar sangre + MacConkey (y chocolate si el procedimiento lo indica)","Solo agar manitol","Caldo sin placas"],correct:1,why:"Sangre recupera casi todo y muestra hemólisis; MacConkey selecciona gramnegativos y diferencia lactosa. El detalle lo define el procedimiento de tu unidad."},
+{type:"custom",p:"Siembra por estría: toca los cuadrantes en orden 1→2→3→4. Entre cuadrante y cuadrante debes esterilizar el asa: toca «Esterilizar asa» antes de pasar al siguiente.",why:"Esterilizar entre cuadrantes diluye el inóculo hasta colonias aisladas; sin eso no hay colonia pura ni antibiograma confiable.",
+ render(opts,done){let next=1,needSter=false,ok=true;const plate=document.createElement("div");plate.className="plate";
+  const pos=[["0","0"],["50%","0"],["50%","50%"],["0","50%"]];
+  for(let k=1;k<=4;k++){const q=document.createElement("button");q.className="quad";q.textContent=k;q.style.left=pos[k-1][0];q.style.top=pos[k-1][1];
+   q.setAttribute("aria-label","Cuadrante "+k);
+   q.onclick=()=>{if(needSter){ok=false;return}if(k!==next){ok=false;return}q.classList.add("done");q.textContent="≋ "+k;next++;if(next<=4)needSter=true;else done(ok);};
+   plate.appendChild(q);}
+  opts.appendChild(plate);
+  const s=document.createElement("button");s.className="btn ghost";s.textContent="🔥 Esterilizar asa";s.style.marginTop="12px";
+  s.onclick=()=>{needSter=false;s.textContent="🔥 Asa estéril ✓ (toca el siguiente cuadrante)"};opts.appendChild(s);}},
+{type:"choice",p:"Tras incubar: colonias doradas, beta-hemolíticas en agar sangre. Siguiente paso del proceso:",opts:["Antibiograma directo del cultivo mixto","Gram de colonia pura y pruebas de identificación","Reportar S. aureus sin pruebas","Descartar la placa"],correct:1,why:"Colonia pura → Gram → bioquímicas. El antibiograma exige aislado puro e inóculo estandarizado."},
+{type:"order",p:"Tinción de Gram: toca los reactivos en orden.",
+ items:[{label:"Safranina",html:"<div style='font-size:34px'>🩷</div>Safranina"},{label:"Cristal violeta",html:"<div style='font-size:34px'>🟣</div>Cristal violeta"},{label:"Decolorante",html:"<div style='font-size:34px'>💧</div>Decolorante"},{label:"Lugol",html:"<div style='font-size:34px'>🟤</div>Lugol"}],
+ correct:[1,3,2,0],why:"Cristal violeta → lugol (mordiente) → decolorante → safranina. El paso crítico es la decoloración."},
+{type:"choice",p:"Te pasaste de decolorante (30 segundos de más). ¿Qué verás?",opts:["Grampositivas más moradas","Grampositivas que se ven rosas: falso gramnegativo","Nada cambia","Solo se tiñen los leucocitos"],correct:1,why:"La sobredecoloración arranca el complejo cristal violeta-lugol incluso de grampositivas."},
+{type:"choice",p:"Al microscopio (esquema): cocos morados en racimos. Interpretación:",opts:["Diplococos gramnegativos","Cocos grampositivos en racimos: orienta a estafilococos","Bacilos grampositivos","Levaduras"],correct:1,why:"Morado = grampositivo; racimos = estafilococos. Catalasa y coagulasa lo confirman.",
+ v:`<div class="micro"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf6e3"/>${[[70,70],[92,62],[112,74],[80,92],[102,94],[122,96],[90,114],[112,116],[66,96],[128,78]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="13" fill="#5e2a84"/>`).join("")}</svg></div>`},
+{type:"choice",p:"Bioquímicas: catalasa positiva. ¿Siguiente prueba clásica para S. aureus?",opts:["Oxidasa","Coagulasa","Indol","Ureasa"],correct:1,why:"Catalasa separa estafilococos de estreptococos; coagulasa identifica S. aureus."},
+{type:"choice",p:"Antibiograma por disco: mides el halo y es amplio. ¿Cómo interpretas S/I/R?",opts:["Halo grande = resistente","Comparando el diámetro con los puntos de corte vigentes CLSI/EUCAST de tu laboratorio","De memoria con cifras de internet","Por el color del agar"],correct:1,why:"El halo se interpreta contra tablas vigentes CLSI/EUCAST adoptadas por tu unidad; no se memorizan cifras inventadas. Cefoxitina además marca MRSA."}
+]);};
+SIMS.cap4=el=>{const b=simShell(el,"Parasitología: microscopio virtual y elección de técnica","Enfoca, cambia objetivo, desplaza el campo e identifica estructuras esquemáticas. Caso: coproparasitoscópico en el LESP/ISSEA.");
+runStages(b,[
+{type:"custom",p:"Microscopio: ajusta el enfoque hasta ver nítido, cambia a 40× y desplaza el campo; luego identifica la estructura ovalada con cubierta gruesa y contenido interno.",why:"Huevo de helminto (esquema tipo Ascaris): cubierta gruesa y mamelonada. En el laboratorio real se confirma con claves morfológicas y referencias como CDC DPDx.",
+ render(opts,done){let zoom=1,pan=0;
+  opts.innerHTML=`<div class="micro"><svg id="pf" viewBox="0 0 200 200" style="filter:blur(6px)"><rect width="200" height="200" fill="#fdf6e3"/>
+  <ellipse cx="100" cy="100" rx="42" ry="34" fill="#d9a441" stroke="#8a5a12" stroke-width="7"/><ellipse cx="100" cy="100" rx="26" ry="20" fill="#f2d492"/>
+  <circle cx="40" cy="50" r="7" fill="#c9b48a"/><circle cx="165" cy="150" r="9" fill="#c9b48a"/><circle cx="160" cy="45" r="5" fill="#c9b48a"/></svg></div>
+  <div class="row" style="justify-content:center"><label>Enfoque <input type="range" min="0" max="10" value="0" aria-label="Enfoque"></label>
+  <button class="btn ghost" data-a="obj">Objetivo: 10×</button><button class="btn ghost" data-a="pan">Desplazar campo →</button></div>
+  <div class="simId"></div>`;
+  const svg=opts.querySelector("#pf");
+  opts.querySelector("input").oninput=e=>{svg.style.filter=`blur(${6-e.target.value*0.6}px)`};
+  opts.querySelector("[data-a=obj]").onclick=e=>{zoom=zoom===1?1.7:1;e.target.textContent="Objetivo: "+(zoom===1?"10×":"40×");svg.style.transform=`scale(${zoom}) translateX(${pan}px)`};
+  opts.querySelector("[data-a=pan]").onclick=()=>{pan=pan===0?-18:0;svg.style.transform=`scale(${zoom}) translateX(${pan}px)`};
+  const id=opts.querySelector(".simId");
+  ["Quiste de Giardia","Huevo de helminto (tipo Ascaris)","Trofozoíto de ameba","Larva de Strongyloides"].forEach((o,k)=>{
+   const btn=document.createElement("button");btn.className="opt";btn.textContent=o;btn.onclick=()=>done(k===1);id.appendChild(btn);});}},
+{type:"choice",p:"Estructura en forma de pera, dos núcleos y flagelos en heces diarreicas. ¿Qué es?",opts:["Trofozoíto de Giardia duodenalis","Huevo de Trichuris","Ooquiste de Cryptosporidium","Quiste de Entamoeba"],correct:0,why:"Giardia: pera, dos núcleos «ojos» y flagelos. Quistes en heces formadas; antígeno fecal apoya."},
+{type:"choice",p:"Niño con prurito anal nocturno. Técnica correcta:",opts:["Coproparasitoscópico seriado","Prueba de Graham perianal matutina","Gota gruesa","Serología"],correct:1,why:"Enterobius deposita huevos perianales: Graham al despertar, antes del baño."},
+{type:"choice",p:"Sospecha de malaria en viajero febril. Preparaciones:",opts:["Solo prueba rápida","Gota gruesa para detectar + frotis fino para especie y parasitemia","Coproparasitoscópico","Cultivo de sangre"],correct:1,why:"Gota gruesa = sensibilidad; frotis fino = especie y densidad. Vigilancia epidemiológica con red InDRE/LESP."},
+{type:"order",p:"Ordena el ciclo de un geohelminto tipo Ascaris tocando en secuencia.",
+ items:[{label:"Adulto en intestino",html:"<div style='font-size:30px'>🪱</div>Adulto en intestino"},{label:"Huevo en suelo",html:"<div style='font-size:30px'>🥚</div>Huevo madura en suelo"},{label:"Ingestión",html:"<div style='font-size:30px'>🥬</div>Ingestión con alimentos/agua"},{label:"Huevos en heces",html:"<div style='font-size:30px'>🔬</div>Huevos en heces (diagnóstico)"}],
+ correct:[1,2,0,3],why:"Huevo en suelo → ingestión → adulto intestinal → huevos en heces: por eso el diagnóstico es coproparasitoscópico con concentración."},
+{type:"choice",p:"Diarrea acuosa en paciente inmunocomprometido; sospecha Cryptosporidium. ¿Técnica?",opts:["Gram de heces","Ziehl-Neelsen modificado o antígeno fecal","Graham","Gota gruesa"],correct:1,why:"Ooquistes ácido-alcohol resistentes; el examen directo común los pasa por alto."}
+]);};
+SIMS.cap5=el=>{const b=simShell(el,"Inmunología: placa ELISA y aglutinación","Corre un ELISA completo paso a paso y lee la placa como en un laboratorio de serología.");
+runStages(b,[
+{type:"order",p:"ELISA: toca los pasos en orden de ejecución.",
+ items:[{label:"Sustrato",html:"<div style='font-size:30px'>🎨</div>Sustrato"},{label:"Muestra",html:"<div style='font-size:30px'>🧪</div>Muestra"},{label:"Detener y leer",html:"<div style='font-size:30px'>📟</div>Detener y leer"},{label:"Lavado",html:"<div style='font-size:30px'>💧</div>Lavado"},{label:"Conjugado",html:"<div style='font-size:30px'>🔗</div>Conjugado"}],
+ correct:[1,3,4,0,2],why:"Muestra → lavado → conjugado → (lavado) → sustrato → solución de paro y lectura. Omitir lavados = fondo alto y falsos positivos."},
+{type:"calc",p:"Corte (cut-off): controles negativos con absorbancia media 0.08 y el inserto indica corte = media + 0.10. ¿Valor de corte?",answer:.18,tol:.005,unit:"absorbancia",why:"0.08 + 0.10 = 0.18. El cálculo exacto lo define el inserto de cada reactivo; aquí practicas el concepto.",
+ v:`<div class="wells">${["#fff","#fff","#ffe9a8","#f7b731","#e67e22","#d35400","#fff","#ffe9a8","#f7b731","#e67e22","#c0392b","#922b21"].map((c,k)=>`<div class="well" style="background:${c}">${k+1}</div>`).join("")}</div><p class="legend">Placa esquemática: más color, más señal.</p>`},
+{type:"choice",p:"Muestra con absorbancia 0.95, corte 0.18, controles válidos. Interpretación:",opts:["Negativa","Reactiva/positiva en tamizaje; según el analito puede requerir algoritmo confirmatorio","Equívoca siempre","Inválida"],correct:1,why:"Muy por encima del corte = reactiva. En VIH, por ejemplo, sigue el algoritmo de la NOM-010-SSA-2023 antes de concluir."},
+{type:"choice",p:"Muestra 0.19 con corte 0.18 (zona gris del inserto). ¿Qué haces?",opts:["Reportar positiva definitiva","Reportar negativa","Repetir según inserto y, si persiste equívoca, nueva muestra/algoritmo","Diluir y reportar"],correct:2,why:"La zona equívoca se repite; no se fuerza un positivo o negativo."},
+{type:"choice",p:"Aglutinación en tarjeta: grumos visibles con anti-A, sin aglutinación con anti-B, aglutina anti-D. Grupo:",opts:["B positivo","A positivo","O negativo","AB positivo"],correct:1,why:"Anti-A + y anti-D + = A Rh positivo. La aglutinación es la reacción antígeno-anticuerpo visible."},
+{type:"choice",p:"Reacciones febriles positivas a títulos bajos en paciente febril de Aguascalientes. Conducta correcta:",opts:["Diagnosticar tifoidea/brucelosis solo con eso","Interpretar con cautela: tienen limitaciones y no sustituyen cultivo ni algoritmos vigentes; correlacionar y seguir la guía institucional","Iniciar antibiótico sin más estudios siempre","Repetir hasta que suban"],correct:1,why:"Las reacciones febriles tienen reactividad cruzada y títulos basales en población expuesta; el diagnóstico se apoya en cultivo, clínica y algoritmos actuales."}
+]);};
+SIMS.cap6=el=>{const b=simShell(el,"Hematología: frotis, índices y coagulación","Identifica células en el frotis esquemático, calcula índices y razona una biometría y un TP/TTP.");
+runStages(b,[
+{type:"choice",p:"Célula grande con núcleo en herradura y citoplasma grisáceo (esquema). ¿Cuál es?",opts:["Linfocito","Monocito","Basófilo","Plaqueta"],correct:1,why:"Monocito: el leucocito más grande, núcleo arriñonado/herradura.",
+ v:`<div class="micro"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf0f3"/>${[[35,40],[165,45],[40,160],[165,160],[100,30]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="16" fill="#e5989b"/><circle cx="${c[0]}" cy="${c[1]}" r="7" fill="#f6d5d8"/>`).join("")}<circle cx="100" cy="105" r="42" fill="#cdb4db"/><path d="M78 82 Q125 78 118 112 Q112 138 84 128 Q104 112 92 96 Q84 86 78 82Z" fill="#5e2a84"/></svg></div>`},
+{type:"choice",p:"Célula con gránulos gruesos anaranjados que no tapan el núcleo bilobulado:",opts:["Neutrófilo","Eosinófilo","Monocito","Eritrocito nucleado"],correct:1,why:"Eosinófilo: gránulos eosinofílicos; sube en parásitos y alergia.",
+ v:`<div class="micro"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf0f3"/><circle cx="100" cy="100" r="44" fill="#f4a261"/><circle cx="84" cy="96" r="17" fill="#5e2a84"/><circle cx="117" cy="96" r="17" fill="#5e2a84"/>${[[72,72],[128,70],[70,128],[130,130],[100,62],[100,140]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="7" fill="#d35400"/>`).join("")}</svg></div>`},
+{type:"calc",p:"Calculadora de índices: hematocrito 33 %, eritrocitos 4.4 millones/µL. VCM en fL.",answer:75,tol:1,unit:"fL",why:"VCM = (33×10)/4.4 = 75 fL: microcítico. Piensa hierro o talasemia según RDW y contexto."},
+{type:"choice",p:"Biometría: Hb baja, VCM 68, RDW alto, ferritina baja. Patrón:",opts:["Anemia megaloblástica","Anemia microcítica por deficiencia de hierro","Hemólisis aguda","Anemia de enfermedad crónica típica"],correct:1,why:"Microcitosis + anisocitosis + ferritina baja = deficiencia de hierro; buscar la causa de pérdida."},
+{type:"choice",p:"TP/INR prolongado, TTP normal, en paciente con warfarina. Lectura:",opts:["Error seguro","Efecto esperado de warfarina sobre vía extrínseca/común; correlacionar dosis y rango terapéutico indicado","Falla hepática segura","Falta de plaquetas"],correct:1,why:"El INR vigila warfarina. El rango meta lo define la indicación clínica, no el laboratorio."},
+{type:"choice",p:"TTP prolongado aislado en paciente con heparina no fraccionada en infusión:",opts:["Suspender sin avisar","Efecto farmacológico esperado; verificar rango del protocolo de tu unidad y muestra no contaminada de la vía","Repetir en tubo lila","Diagnosticar hemofilia"],correct:1,why:"El TTP vigila heparina; ojo con muestra tomada de la vía heparinizada, que lo prolonga falsamente."}
+]);};
+SIMS.cap7=el=>{const b=simShell(el,"Citoquímicos: tira reactiva, sedimento y líquidos","Lee una tira de examen general de orina, mira el sedimento y razona un LCR como en urgencias de un hospital general.");
+runStages(b,[
+{type:"choice",p:"Tira reactiva (esquema): leucocito esterasa ++, nitritos +, proteínas trazas, sangre +. Sedimento con piuria y bacterias. Patrón:",opts:["Daño glomerular","Infección urinaria probable: correlacionar síntomas y urocultivo según caso","Contaminación segura","Litiasis"],correct:1,why:"Nitritos + esterasa + piuria apoyan infección; el contexto (síntomas, embarazo, catéter) decide cultivo y tratamiento.",
+ v:`<div class="strip">${[["pH","#f7b731"],["Prot","#a8e063"],["Gluc","#c8f7c5"],["Ceton","#f6d5d8"],["Sangre","#7ac74f"],["LE","#8e44ad"],["Nitrit","#e84393"],["Bili","#f9e79f"]].map(p=>`<div class="pad" style="background:${p[1]}">${p[0]}</div>`).join("")}</div><p class="legend">Tira esquemática: compara cada zona con su escala del fabricante.</p>`},
+{type:"choice",p:"Sedimento (esquema): estructuras cilíndricas con eritrocitos dentro. ¿Qué son y qué implican?",opts:["Cristales de oxalato; sin importancia","Cilindros eritrocitarios: sangrado glomerular","Fibras de contaminación","Cilindros hialinos normales"],correct:1,why:"El cilindro es molde tubular: eritrocitos dentro = origen glomerular. Aviso y estudio renal.",
+ v:`<div class="micro"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fdf6e3"/><rect x="45" y="78" width="115" height="42" rx="20" fill="#f2d492" stroke="#b0893c" stroke-width="3"/>${[[68,99],[92,92],[116,104],[140,94],[80,110],[128,112]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="10" fill="#e5989b"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#f6d5d8"/>`).join("")}</svg></div>`},
+{type:"choice",p:"Cristales en «sobre de carta» (octaédricos) en orina ácida, paciente sin síntomas:",opts:["Oxalato de calcio: hallazgo frecuente, correlacionar","Cistina: siempre patológico","Uratos amorfos en orina alcalina","Cristales de bilirrubina"],correct:0,why:"Oxalato cálcico dihidratado es común; importa con litiasis o intoxicación por etilenglicol en contexto."},
+{type:"choice",p:"LCR: turbio, 1 800 células con 92 % neutrófilos, proteínas altas, glucosa LCR/suero baja, Gram con diplococos gramnegativos. Patrón:",opts:["Viral","Bacteriano, compatible con meningococo: urgencia y aviso inmediato","Normal","Tuberculoso típico"],correct:1,why:"Patrón bacteriano clásico. Muestra prioritaria: cultivo y aviso sin esperar al reporte final."},
+{type:"choice",p:"Derrame pleural: proteínas líquido/suero y LDH líquido/suero altos según criterios de Light. Clasificación:",opts:["Trasudado","Exudado: buscar causa local (infección, inflamación, neoplasia)","No se puede clasificar nunca","Derrame hemático seguro"],correct:1,why:"Light compara líquido con suero; úsalo como concepto con cautela clínica y puntos de corte de tu método."},
+{type:"choice",p:"Líquido sinovial con cristales en aguja, birrefringencia negativa fuerte (urato). Diagnóstico apoyado:",opts:["Pseudogota","Gota","Artritis séptica descartada por eso","Artrosis"],correct:1,why:"Urato monosódico = gota; pirofosfato = pseudogota. Si hay sospecha séptica, Gram y cultivo igual."}
+]);};
+SIMS.cap8=el=>{const b=simShell(el,"Transfusionales: tipificación, compatibilidad y reacción","Trabaja en el servicio de transfusión: tipifica en pocillos, verifica compatibilidad y actúa ante una reacción. Norma aplicable hoy: NOM-253-SSA1-2012; la 2025 rige desde el 10 de abril de 2027.");
+runStages(b,[
+{type:"custom",p:"Tipificación: agrega cada antisuero tocando los pocillos y observa aglutinación. Luego deduce el grupo y Rh.",why:"Aglutina con anti-B y anti-D, no con anti-A: grupo B Rh positivo. La lectura se confirma con la tipificación inversa y el procedimiento de tu servicio.",
+ render(opts,done){const wells=[["Anti-A",false],["Anti-B",true],["Anti-D",true]];let seen=0;
+  const g=document.createElement("div");g.className="wells";g.style.gridTemplateColumns="repeat(3,72px)";opts.appendChild(g);
+  wells.forEach(w=>{const d=document.createElement("button");d.className="well";d.style.width="72px";d.style.height="72px";d.textContent=w[0];
+   d.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;seen++;
+    d.style.background=w[1]?"radial-gradient(circle at 35% 35%,#e74c3c 18%,#922b21 19%,#f5b7b1 60%)":"#f8c9c9";
+    d.textContent=w[0]+(w[1]?" · aglutina":" · liso");
+    if(seen===3){const id=document.createElement("div");opts.appendChild(id);
+     ["A positivo","B positivo","O negativo","AB positivo"].forEach((o,k)=>{const btn=document.createElement("button");btn.className="opt";btn.textContent=o;btn.onclick=()=>done(k===1);id.appendChild(btn);});}};g.appendChild(d);});}},
+{type:"choice",p:"Matriz de compatibilidad: receptor O Rh negativo necesita concentrado eritrocitario. ¿Qué unidad es compatible?",opts:["A positivo","O negativo","AB negativo","B negativo"],correct:1,why:"El O negativo solo puede recibir O negativo: tiene anti-A y anti-B y puede inmunizarse contra D."},
+{type:"choice",p:"Receptor AB positivo, se necesita plasma. ¿Plasma universal y por qué?",opts:["O, porque es donador universal","AB, porque no tiene anti-A ni anti-B","A positivo","Cualquiera Rh negativo"],correct:1,why:"En plasma la regla se invierte: mandan los anticuerpos del donador."},
+{type:"choice",p:"Prueba cruzada mayor incompatible con rastreo de anticuerpos positivo. ¿Qué sigue?",opts:["Transfundir despacio","Identificar el anticuerpo y seleccionar unidad sin el antígeno correspondiente, según procedimiento","Cambiar de receptor","Repetir hasta que salga compatible"],correct:1,why:"Anticuerpo irregular identificado → unidad antígeno-negativa y cruzada compatible."},
+{type:"choice",p:"A los 15 minutos de la transfusión: fiebre, escalofrío, dolor lumbar e hipotensión. Primera acción:",opts:["Bajar la velocidad y observar","Detener la transfusión, mantener vía según protocolo y avisar de inmediato al servicio de transfusión","Dar paracetamol y continuar","Terminar la unidad para no desperdiciarla"],correct:1,why:"Sospecha de hemólisis aguda: detener, verificar identidad paciente-unidad, avisar, enviar muestras y unidad. No reanudar sin evaluación."},
+{type:"choice",p:"Tras la reacción, la verificación a pie de cama muestra que la unidad era para otro paciente. Esto es, sobre todo:",opts:["Falla del reactivo de tipificación","Error de identificación: activar hemovigilancia y análisis del sistema","Reacción alérgica inevitable","Problema del donador"],correct:1,why:"La incompatibilidad ABO casi siempre nace de identificación, no de serología. Hemovigilancia para que el sistema aprenda."}
+]);};
+SIMS.cap9=el=>{const b=simShell(el,"Química clínica: calibración, ácido-base y valores críticos","Construye una curva de calibración, calcula una incógnita y razona una gasometría paso a paso.");
+runStages(b,[
+{type:"calc",p:"Curva de calibración: absorbancias 0.10, 0.30, 0.50, 0.70 para 50, 150, 250, 350 mg/dL. Muestra con absorbancia 0.40. ¿Concentración?",answer:200,tol:5,unit:"mg/dL",why:"La recta pasa por 0.10→50 y 0.30→150: pendiente 500 mg/dL por unidad; 0.40 → 200 mg/dL. En la práctica el analizador ajusta y el control verifica.",
+ v:svgWrap(`<line x1="45" y1="180" x2="270" y2="180" stroke="#8e8e93"/><line x1="45" y1="180" x2="45" y2="25" stroke="#8e8e93"/><polyline points="70,155 125,105 180,55 235,30" fill="none" stroke="#0071e3" stroke-width="3"/>${[[70,155],[125,105],[180,55],[235,30]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#0071e3"/>`).join("")}<line x1="45" y1="80" x2="152" y2="80" stroke="#d70015" stroke-dasharray="5"/><line x1="152" y1="80" x2="152" y2="180" stroke="#d70015" stroke-dasharray="5"/><text x="150" y="200" font-size="12">incógnita</text><text x="8" y="85" font-size="12">0.40</text>`)},
+{type:"calc",p:"Factor de dilución: muestra diluida 1:4, el equipo lee 60 mg/dL. ¿Resultado a reportar?",answer:240,tol:1,unit:"mg/dL",why:"60 × 4 = 240 mg/dL. Olvidar el factor es un error clásico de reporte."},
+{type:"choice",p:"Gasometría paso 1: pH 7.22, PaCO2 28, HCO3 11. ¿Trastorno primario?",opts:["Alcalosis respiratoria","Acidosis metabólica con compensación respiratoria","Acidosis respiratoria","Normal"],correct:1,why:"pH bajo con bicarbonato bajo = acidosis metabólica; la PaCO2 baja es compensación ventilatoria."},
+{type:"calc",p:"Paso 2: Na 140, Cl 102, HCO3 11. Brecha aniónica:",answer:27,tol:1,unit:"mEq/L",why:"140 − (102+11) = 27: brecha alta. Con glucosa alta y cetonas, cetoacidosis hasta demostrar lo contrario."},
+{type:"choice",p:"Delta check: creatinina de hoy 3.8 mg/dL, ayer 0.9, sin cambios clínicos registrados. ¿Acción?",opts:["Reportar sin revisar","Verificar identidad/muestra, revisar hemólisis e interferencias, repetir y comunicar según procedimiento de valores críticos","Corregir al valor de ayer","Esperar a mañana"],correct:1,why:"Un salto así exige descartar error preanalítico o de identificación antes de que alguien actúe sobre el número."},
+{type:"choice",p:"Potasio 6.9 mEq/L en suero hemolizado, paciente asintomático con ECG normal. ¿Conducta?",opts:["Reportar como crítico sin comentario","Avisar la sospecha de falso por hemólisis, solicitar repetición urgente y documentar","Borrar el resultado","Promediar con el anterior"],correct:1,why:"Valor crítico + hemólisis = verificar y repetir de inmediato, comunicando la duda al equipo tratante."}
+]);};
+SIMS.cap10=el=>{const b=simShell(el,"Toxicología y marcadores: ventanas, confirmación y cinética","Línea de tiempo conceptual de detección, reactividad cruzada y tendencia de un marcador tumoral.");
+runStages(b,[
+{type:"choice",p:"Ventana de detección conceptual: ¿qué matriz refleja exposición más reciente y se relaciona mejor con efecto?",opts:["Cabello","Sangre","Orina","Uñas"],correct:1,why:"Sangre: reciente y efecto. Orina: metabolitos por días. Cabello: meses sin momento exacto. Sin cifras universales: depende de sustancia y consumo.",
+ v:svgWrap(`<text x="10" y="45" font-size="13">Sangre</text><rect x="90" y="32" width="55" height="16" rx="8" fill="#d70015"/><text x="10" y="85" font-size="13">Orina</text><rect x="90" y="72" width="140" height="16" rx="8" fill="#f7b731"/><text x="10" y="125" font-size="13">Cabello</text><rect x="90" y="112" width="185" height="16" rx="8" fill="#5e5ce6"/><text x="90" y="160" font-size="12">tiempo desde la exposición → (esquema conceptual)</text>`)},
+{type:"choice",p:"Tamizaje urinario positivo a benzodiacepinas en paciente con fármaco que puede cruzar. El resultado tendrá consecuencia laboral. ¿Qué procede?",opts:["Reportar positivo definitivo","Confirmación por cromatografía/espectrometría de masas antes de concluir","Repetir la misma tira","Preguntar y creer"],correct:1,why:"El inmunoensayo es presuntivo; la confirmación molecular identifica la sustancia exacta."},
+{type:"choice",p:"Nivel de valproato «bajo» tomado 1 hora después de la dosis, sin registrar horarios. Problema principal:",opts:["El fármaco no funciona","Momento de toma inadecuado/sin documentar: se interpreta el valle en estado estacionario","Error del equipo seguro","Ayuno"],correct:1,why:"Sin hora de dosis y de extracción, el nivel de monitoreo no se puede interpretar."},
+{type:"choice",p:"Tendencia de CEA tras cirugía de colon (mismo método): 48 → 20 → 6 → 3 ng/mL en meses. Lectura:",opts:["Recaída segura","Caída compatible con respuesta/resección; seguir vigilancia según oncología","Error de laboratorio","Normalidad garantizada de por vida"],correct:1,why:"La cinética descendente según vida media apoya respuesta. El marcador acompaña, no sustituye clínica e imagen.",
+ v:svgWrap(`<line x1="45" y1="180" x2="270" y2="180" stroke="#8e8e93"/><line x1="45" y1="180" x2="45" y2="25" stroke="#8e8e93"/><polyline points="65,40 125,95 185,145 240,162" fill="none" stroke="#0071e3" stroke-width="3"/>${[[65,40],[125,95],[185,145],[240,162]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#0071e3"/>`).join("")}<text x="55" y="200" font-size="12">meses de seguimiento →</text>`)},
+{type:"choice",p:"Mismo paciente, un año después: CEA 3.1 → 3.4 ng/mL. ¿Recaída?",opts:["Sí, quimioterapia inmediata","Cambio mínimo: puede ser variación analítica/biológica; repetir y correlacionar","Error seguro, borrar","Cambiar de método para comparar"],correct:1,why:"Cambios pequeños se confirman con repetición, mismo método, clínica e imagen."},
+{type:"choice",p:"Paciente asintomático pide «marcadores para descartar cáncer» como chequeo. Respuesta correcta:",opts:["Pedir panel completo","Explicar limitaciones: no diagnostican ni descartan; tamizaje solo donde guías lo respaldan","Pedir solo CA 125 y PSA","Repetir cada mes"],correct:1,why:"Falsos positivos y negativos generan daño: estudios invasivos, ansiedad y falsa tranquilidad."}
+]);};
+/* ---------- Sección Aguascalientes y México ---------- */
+const ags=document.createElement("section");ags.className="page";ags.id="ags";ags.dataset.title="Laboratorio en Aguascalientes y México";
+ags.innerHTML=`<h2>Laboratorio en Aguascalientes y México</h2>
+<p class="lead">Esta guía está aterrizada al sector público mexicano: IMSS, ISSSTE, Secretaría de Salud/ISSEA y laboratorios privados regulados por COFEPRIS. Lo internacional (OMS/OPS, CLSI, ISO, libros) complementa, pero <b>no sustituye la NOM ni el manual de tu unidad</b>.</p>
+<h3>Jerarquía de fuentes para estudiar y trabajar</h3>
+<div class="flow"><span>DOF / NOM</span><em>›</em><span>Secretaría de Salud · CENETEC</span><em>›</em><span>IMSS · ISSSTE · ISSEA</span><em>›</em><span>InDRE · CNTS · COFEPRIS</span><em>›</em><span>OMS/OPS · CLSI · ISO · libros</span></div>
+<p>Cuando una recomendación internacional y una NOM difieran en tu práctica, manda la norma mexicana y el procedimiento institucional. Cuando el detalle dependa del manual local —formatos, claves, catálogo de estudios, tiempos de respuesta— esta guía lo dice explícitamente: <b>esto lo define el procedimiento de tu unidad</b>. No inventamos procedimientos internos de ninguna institución.</p>
+<h3>Mapa del ecosistema</h3>
+<div class="tblwrap"><table><tr><th>Actor</th><th>Papel en el laboratorio</th></tr>
+<tr><td><b>UMF (IMSS) / clínicas ISSSTE</b></td><td>Primer nivel: solicitud de estudios, toma de muestras, biometría hemática, química sanguínea, examen general de orina y referencia de muestras o pacientes.</td></tr>
+<tr><td><b>HGZ / hospital general y regional (IMSS), hospital ISSSTE, Hospital de la Mujer</b></td><td>Laboratorio hospitalario completo, urgencias, banco de sangre o servicio de transfusión, bacteriología y apoyo a áreas críticas.</td></tr>
+<tr><td><b>ISSEA y LESP Aguascalientes</b></td><td>El Laboratorio Estatal de Salud Pública depende del Instituto de Servicios de Salud del Estado de Aguascalientes; es apoyo técnico-científico y de vigilancia epidemiológica en el estado. Está en Av. Siglo XXI No. 105, Cd. Satélite Morelos, Aguascalientes. Sitio oficial: <a href="https://www.lespags.mx/" target="_blank" rel="noopener">lespags.mx</a> · <a href="https://www.issea.gob.mx/lespclinico.html" target="_blank" rel="noopener">Página del ISSEA</a>. Horarios y catálogo vigente se consultan en la fuente oficial, no en esta guía.</td></tr>
+<tr><td><b>InDRE</b></td><td>Laboratorio nacional de referencia y cabeza de la Red Nacional de Laboratorios de Salud Pública: diagnóstico de referencia, control de calidad y lineamientos de toma, manejo y envío de muestras.</td></tr>
+<tr><td><b>Centro Nacional de la Transfusión Sanguínea (CNTS)</b></td><td>Rectoría técnica en sangre y componentes; junto con la NOM-253 ordena la práctica transfusional.</td></tr>
+<tr><td><b>COFEPRIS</b></td><td>Regulación sanitaria: aviso de funcionamiento y de responsable sanitario de laboratorios, conforme a la NOM-007-SSA3-2011.</td></tr>
+<tr><td><b>CENETEC / Guías de Práctica Clínica</b></td><td>Recomendaciones clínicas mexicanas que orientan qué estudios pedir y cómo interpretarlos en contexto.</td></tr></table></div>
+<h3>Dos flujos que debes distinguir</h3>
+<h4>Muestra clínica rutinaria</h4>
+<div class="flow"><span>Solicitud de estudios</span><em>→</em><span>Toma e identificación</span><em>→</em><span>Laboratorio de la unidad</span><em>→</em><span>Validación</span><em>→</em><span>Resultado al expediente clínico</span><em>→</em><span>Valores críticos: aviso activo</span></div>
+<p>El resultado forma parte del expediente clínico (NOM-004-SSA3-2012). Si la unidad no realiza un estudio, la muestra se refiere a otro laboratorio de la red institucional o subrogado, con trazabilidad; el detalle de formatos y rutas lo define tu institución.</p>
+<h4>Muestra de vigilancia epidemiológica</h4>
+<div class="flow"><span>Caso sospechoso</span><em>→</em><span>Notificación NOM-017</span><em>→</em><span>Muestra según lineamiento InDRE</span><em>→</em><span>LESP Aguascalientes</span><em>→</em><span>Referencia al InDRE si aplica</span><em>→</em><span>Contrarreferencia del resultado</span></div>
+<p>Dengue y arbovirosis, tuberculosis, brucelosis, infecciones gastrointestinales, VIH e ITS y hepatitis son ejemplos de padecimientos donde el laboratorio estatal y la red nacional sostienen el diagnóstico y la notificación según la NOM-017-SSA2-2012. La muestra de vigilancia lleva datos epidemiológicos además de la solicitud: sin ellos, el resultado pierde valor de salud pública.</p>
+<h3>Terminología de aquí</h3>
+<p><span class="chip">Biometría hemática</span><span class="chip">Química sanguínea</span><span class="chip">Examen general de orina</span><span class="chip">Coproparasitoscópico</span><span class="chip">Grupo y Rh</span><span class="chip">Pruebas cruzadas</span><span class="chip">Banco de sangre / servicio de transfusión</span><span class="chip">RPBI</span><span class="chip">Valores críticos</span><span class="chip">Solicitud de estudios</span><span class="chip">UMF · HGZ</span><span class="chip">LESP</span></p>
+<p>Unidades habituales en México: mg/dL, g/dL y mEq/L cuando aplica, con equivalencia SI cuando ayuda. Sobre las <b>reacciones febriles</b>: siguen pidiéndose en algunos contextos, pero tienen limitaciones serias —reactividad cruzada y títulos basales en población expuesta— y <b>no sustituyen el cultivo ni los algoritmos diagnósticos vigentes</b> para tifoidea, brucelosis o rickettsiosis. VDRL/RPR, en cambio, sí tienen un papel definido en el algoritmo de sífilis junto a pruebas treponémicas.</p>
+<div class="note"><b>Intervalos de referencia en el altiplano:</b> Aguascalientes está en el altiplano mexicano y la altitud influye, por ejemplo, en hemoglobina. Los intervalos dependen de método, población, edad, sexo, embarazo y altitud: interpreta siempre con el intervalo del laboratorio que emite el resultado, no con tablas universales de internet.</div>
+<p>Epidemiología con pertinencia local, en cualitativo y sin cifras inventadas: diabetes y enfermedad renal hacen de la química sanguínea y la HbA1c estudios centrales; la anemia exige clasificar antes de tratar; dengue, tuberculosis y brucelosis recuerdan que el laboratorio clínico y el de salud pública son un solo sistema.</p>`;
+$("#main").appendChild(ags);
+/* ---------- Simuladores: índice lanzador ---------- */
+const simPage=document.createElement("section");simPage.className="page";simPage.id="simuladores";simPage.dataset.title="Simuladores interactivos";
+simPage.innerHTML=`<h2>Simuladores interactivos</h2><p class="lead">Diez prácticas jugables, una por módulo, situadas en contextos de Aguascalientes y México. Cada simulador vive dentro de su capítulo; desde aquí saltas directo a practicar. Son esquemas de estudio, no imágenes diagnósticas reales.</p><div class="grid" id="simGrid"></div>`;
+$("#main").appendChild(simPage);
+/* ---------- Render de capítulos ---------- */
+const main=$("#main");
+CH.forEach((c,idx)=>{
+ const s=document.createElement("section");s.className="page";s.id=c.id;s.dataset.title=c.t;
+ s.innerHTML=`<div class="hero"><div class="k">Capítulo ${idx+1} de 10</div><h2>${c.t}</h2><p class="lead">${c.sub}</p></div>
+ <div class="card"><b>Objetivos de aprendizaje</b><ul>${c.obj.map(o=>`<li>${o}</li>`).join("")}</ul></div>
+ ${c.body}<div id="sim-${c.id}"></div>
+ <h3>Errores frecuentes</h3><ul>${c.err.map(e=>`<li>${e}</li>`).join("")}</ul>
+ <div class="note"><b>Lecturas recomendadas:</b> ${c.read}</div>
+ <h3>Checklist de dominio</h3><p class="mut">Marca tu nivel en este tema; tu avance se guarda en este navegador y se conserva entre sesiones.</p>
+ <div class="card check">${["Reconozco los términos y el proceso","Puedo explicarlo con mis palabras (Feynman)","Resuelvo los ejercicios del tema explicando el porqué","Podría enseñarlo a un compañero"].map((x,i)=>`<label><input type="checkbox" data-check="${c.id}:${i}"> ${x}</label>`).join("")}</div>
+ <div class="row"><button class="btn" data-quiz="${c.id}">Practicar preguntas de este tema</button><button class="btn ghost" data-flash="${c.id}">Flashcards del tema</button></div>`;
+ main.appendChild(s);
+ SIMS[c.id](s.querySelector("#sim-"+c.id));
+});
+$("#simGrid").innerHTML=CH.map((c,i)=>`<div class="card"><b>${c.ic} ${c.t}</b><p class="mut">${["Pipeteo, centrífuga, RPBI y Levey-Jennings","Orden de tubos, venopunción y rechazo de muestras","Proceso completo: siembra, Gram, bioquímicas y antibiograma","Microscopio virtual con enfoque y objetivos","ELISA paso a paso y aglutinación","Frotis, índices y coagulación","Tira reactiva, sedimento y LCR","Tipificación ABO/Rh, compatibilidad y reacción","Curva de calibración, ácido-base y delta check","Ventanas de detección, confirmación y cinética"][i]}</p><button class="btn" data-gosim="${c.id}">Abrir simulador</button></div>`).join("");
+/* ---------- Navegación ---------- */
+const NAV=[["inicio","⌂","#0071e3","Inicio y ruta"],["ags","📍","#248a3d","Aguascalientes y México"],
+...CH.map((c,i)=>[c.id,c.ic,c.col,(i+1)+". "+c.t]),
+["simuladores","🎮","#ff375f","Simuladores"],["nom","§","#5e5ce6","NOM y marco normativo"],["metodos","🧠","#30b0c7","Métodos de aprendizaje"],
+["ejercicios","✎","#b25000","Banco de ejercicios"],["flashcards","🃏","#bf5af2","Flashcards"],["glosario","Aa","#64d2ff","Glosario"],["biblio","📚","#8e8e93","Lecturas y bibliografía"]];
+const side=$("#sidebar");
+side.innerHTML=`<h2>Guía de estudio</h2>`+NAV.map(n=>`<button class="navbtn" data-go="${n[0]}"><span class="ic" style="background:${n[2]}">${n[1]}</span>${n[3]}</button>`).join("")+
+`<h2>Verificación</h2><p class="mut" style="padding:0 8px">Fuentes verificadas el 18 de diciembre de 2026. NOM-253-2025: publicada, vigente desde el 10 de abril de 2027.</p>`;
+function go(id){$$("section.page").forEach(s=>s.classList.toggle("on",s.id===id));
+ $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ side.classList.remove("open");window.scrollTo({top:0});updateProgress();}
+side.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go);});
+$("#menuBtn").onclick=()=>side.classList.toggle("open");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-gosim]");if(g){go(g.dataset.gosim);setTimeout(()=>{const t=document.getElementById("sim-"+g.dataset.gosim);if(t)t.scrollIntoView({behavior:"smooth"})},60);return;}
+ const q=e.target.closest("[data-quiz]");if(q){$("#quizTopic").value=q.dataset.quiz;go("ejercicios");startQuiz();return;}
+ const f=e.target.closest("[data-flash]");if(f){$("#flashTopic").value=f.dataset.flash;go("flashcards");loadFlash();return;}
+});
+/* ---------- Persistencia local (localStorage) ---------- */
+const LS_THEME="guia-lab-clinico:theme",LS_CHECK="guia-lab-clinico:checklist:v1";
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+/* ---------- Tema claro/oscuro (guardado entre sesiones) ---------- */
+const mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+let savedTheme=lsGet(LS_THEME);
+let dark=savedTheme==="dark"||savedTheme==="light"?savedTheme==="dark":!!(mqDark&&mqDark.matches);
+function applyTheme(){document.documentElement.dataset.theme=dark?"dark":"light";
+ $("#themeBtn").setAttribute("aria-pressed",dark?"true":"false");}
+applyTheme();
+$("#themeBtn").onclick=()=>{dark=!dark;savedTheme=dark?"dark":"light";lsSet(LS_THEME,savedTheme);applyTheme();};
+if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",e=>{if(!savedTheme){dark=e.matches;applyTheme();}});
+/* ---------- Progreso de lectura ---------- */
+function updateProgress(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+ $("#progress i").style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+"%";}
+window.addEventListener("scroll",updateProgress,{passive:true});
+/* ---------- Buscador interno ---------- */
+const searchInput=$("#search"),sres=$("#sresults");
+searchInput.addEventListener("input",()=>{
+ const q=searchInput.value.trim().toLowerCase();
+ if(q.length<2){sres.hidden=true;return;}
+ const hits=[];
+ $$("section.page").forEach(s=>{const txt=s.textContent.toLowerCase();const pos=txt.indexOf(q);
+  if(pos>=0)hits.push({id:s.id,title:s.dataset.title||s.id,snip:s.textContent.slice(Math.max(0,pos-40),pos+80).replace(/\s+/g," ")});});
+ sres.innerHTML=hits.length?hits.slice(0,8).map(h=>`<button data-hit="${h.id}"><b>${h.title}</b><br><span class="mut">…${esc(h.snip)}…</span></button>`).join(""):`<button>Sin resultados para «${esc(q)}»</button>`;
+ sres.hidden=false;
+});
+sres.addEventListener("click",e=>{const b=e.target.closest("[data-hit]");if(b){go(b.dataset.hit);sres.hidden=true;searchInput.value="";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))sres.hidden=true;});
+/* ---------- Checklist por tema (guardado entre sesiones) ---------- */
+const homeCheck=$("#homeCheck");
+homeCheck.innerHTML=CH.map((c,i)=>`<label><input type="checkbox" data-home="${c.id}"> ${i+1}. ${c.t}</label>`).join("");
+let checkState={};
+try{const raw=JSON.parse(lsGet(LS_CHECK)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))checkState=raw;}catch(e){checkState={};}
+function saveCheck(){lsSet(LS_CHECK,JSON.stringify(checkState));}
+function drawHomeProgress(){
+ const n=$$("#homeCheck input:checked").length;
+ $("#homeProgress").textContent=`Avance guardado: ${n} de 10 temas trabajados.`;
+}
+/* Restaurar: avance general por tema y checklist de dominio de cada capítulo */
+$$("#homeCheck input[data-home]").forEach(inp=>{inp.checked=checkState["home:"+inp.dataset.home]===true;});
+$$("input[data-check]").forEach(inp=>{inp.checked=checkState[inp.dataset.check]===true;});
+drawHomeProgress();
+homeCheck.addEventListener("change",e=>{
+ const inp=e.target.closest("input[data-home]");if(!inp)return;
+ if(inp.checked)checkState["home:"+inp.dataset.home]=true;else delete checkState["home:"+inp.dataset.home];
+ saveCheck();drawHomeProgress();
+});
+document.addEventListener("change",e=>{
+ const inp=e.target.closest?e.target.closest("input[data-check]"):null;if(!inp)return;
+ if(inp.checked)checkState[inp.dataset.check]=true;else delete checkState[inp.dataset.check];
+ saveCheck();
+});
+/* ---------- Banco de ejercicios ---------- */
+const quizTopic=$("#quizTopic");
+quizTopic.innerHTML=`<option value="mix">Modo mezclado (120 preguntas)</option>`+CH.map(c=>`<option value="${c.id}">${c.t} (12)</option>`).join("");
+let quizList=[],quizIdx=0,quizScore=0,quizAnswered=false;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){
+ const t=quizTopic.value;
+ quizList=t==="mix"?shuffle(CH.flatMap(c=>Q[c.id].map(q=>({q,cap:c.t})))):Q[t].map(q=>({q,cap:CH.find(c=>c.id===t).t}));
+ quizIdx=0;quizScore=0;drawQuiz();
+}
+function drawQuiz(){
+ const box=$("#quizBox");
+ if(quizIdx>=quizList.length){box.innerHTML=`<div class="feedback"><b>Práctica terminada.</b> Aciertos: ${quizScore} de ${quizList.length}. ${quizScore/quizList.length>=.8?"Nivel «aplico»: sigue con casos y simulador.":"Repasa las explicaciones falladas y vuelve en 1-3 días (repaso espaciado)."}</div>`;
+  $("#quizScore").textContent="";return;}
+ const {q,cap}=quizList[quizIdx];quizAnswered=false;
+ $("#quizScore").textContent=`Pregunta ${quizIdx+1} de ${quizList.length} · Aciertos ${quizScore}`;
+ box.innerHTML=`<div class="card"><div class="mut">${cap}</div><p><b>${q[0]}</b></p><div id="qOpts"></div><div id="qFeed"></div></div>`;
+ const opts=box.querySelector("#qOpts");
+ q[1].forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;const ok=k===q[2];if(ok)quizScore++;
+   [...opts.children].forEach((c,j)=>{c.classList.toggle("right",j===q[2]);c.classList.toggle("wrong",j===k&&!ok);});
+   box.querySelector("#qFeed").innerHTML=`<div class="feedback">${ok?"✅ <b>Correcto.</b>":"❌ <b>No.</b>"} ${q[3]}</div><button class="btn" id="qNext">${quizIdx===quizList.length-1?"Ver resultado":"Siguiente →"}</button>`;
+   box.querySelector("#qNext").onclick=()=>{quizIdx++;drawQuiz();};};
+  opts.appendChild(b);});
+}
+$("#quizStart").onclick=startQuiz;
+$("#cases").innerHTML=CASES.map(c=>`<details><summary>${c[0]} · ${c[1]}</summary><p>${c[2]}</p></details>`).join("");
+$("#calcs").innerHTML=CALCS.map(c=>`<details><summary>${c[0]} · ${c[1]}</summary><p>${c[2]}</p></details>`).join("");
+/* ---------- Flashcards ---------- */
+const flashTopic=$("#flashTopic");
+flashTopic.innerHTML=`<option value="mix">Todas mezcladas (100)</option>`+CH.map(c=>`<option value="${c.id}">${c.t} (10)</option>`).join("");
+let deck=[],fIdx=0,fFlip=false,fKnow=0,fSeen=0;
+function loadFlash(){const t=flashTopic.value;
+ deck=t==="mix"?shuffle(CH.flatMap(c=>FLASH[c.id].map(f=>({f,cap:c.t})))):FLASH[t].map(f=>({f,cap:CH.find(c=>c.id===t).t}));
+ fIdx=0;fFlip=false;fKnow=0;fSeen=0;drawFlash();}
+function drawFlash(){const card=$("#flashCard");if(!deck.length)return;const {f,cap}=deck[fIdx];
+ card.innerHTML=fFlip?`<div><small>${cap} · respuesta</small><div class="a">${f[1]}</div><small>Toca para volver</small></div>`
+ :`<div><small>${cap} · tarjeta ${fIdx+1} de ${deck.length}</small><div class="q">${f[0]}</div><small>Di la respuesta en voz alta y toca para voltear</small></div>`;
+ $("#flashCount").textContent=`${fIdx+1} / ${deck.length}`;
+ $("#flashScore").textContent=fSeen?`Sabidas: ${fKnow} de ${fSeen} revisadas en esta sesión`:"";}
+$("#flashCard").onclick=()=>{fFlip=!fFlip;drawFlash();};
+$("#flashNext").onclick=()=>{fIdx=(fIdx+1)%deck.length;fFlip=false;drawFlash();};
+$("#flashPrev").onclick=()=>{fIdx=(fIdx-1+deck.length)%deck.length;fFlip=false;drawFlash();};
+$("#flashShuffle").onclick=()=>{deck=shuffle(deck);fIdx=0;fFlip=false;drawFlash();};
+$("#flashKnow").onclick=()=>{fSeen++;fKnow++;fIdx=(fIdx+1)%deck.length;fFlip=false;drawFlash();};
+$("#flashDont").onclick=()=>{fSeen++;const cur=deck.splice(fIdx,1)[0];deck.push(cur);fFlip=false;drawFlash();};
+flashTopic.onchange=loadFlash;
+/* ---------- Glosario ---------- */
+function drawGloss(filter=""){const f=filter.toLowerCase();
+ const items=GLOSS.filter(g=>!f||g[0].toLowerCase().includes(f)||g[1].toLowerCase().includes(f));
+ $("#glossList").innerHTML=items.length?`<div class="tblwrap"><table><tr><th>Término</th><th>Significado</th></tr>${items.map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td></tr>`).join("")}</table></div>`:`<p class="mut">Sin términos para ese filtro.</p>`;}
+$("#glossFilter").addEventListener("input",e=>drawGloss(e.target.value));
+drawGloss();loadFlash();go("inicio");
+</script>
+</body>
+</html>
