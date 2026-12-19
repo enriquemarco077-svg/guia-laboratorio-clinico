@@ -1132,7 +1132,7 @@ function drawQuiz(){
   $("#quizScore").textContent="";return;}
  const {q,cap}=quizList[quizIdx];quizAnswered=false;
  $("#quizScore").textContent=`Pregunta ${quizIdx+1} de ${quizList.length} · Aciertos ${quizScore}`;
- box.innerHTML=`<div class="card"><div class="mut">${cap}</div><p><b>${q[0]}</b></p><div id="qOpts"></div><div id="qFeed"></div></div>`;
+ box.innerHTML=`<div class="card"><div class="mut">${cap}</div><p><b>${q[0]}</b></p>${window.quizVisualHTML?window.quizVisualHTML(q,cap):""}<div id="qOpts"></div><div id="qFeed"></div></div>`;
  const opts=box.querySelector("#qOpts");
  q[1].forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
   b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;const ok=k===q[2];if(ok)quizScore++;
@@ -1153,7 +1153,7 @@ function loadFlash(){const t=flashTopic.value;
  fIdx=0;fFlip=false;fKnow=0;fSeen=0;drawFlash();}
 function drawFlash(){const card=$("#flashCard");if(!deck.length)return;const {f,cap}=deck[fIdx];
  card.innerHTML=fFlip?`<div><small>${cap} · respuesta</small><div class="a">${f[1]}</div><small>Toca para volver</small></div>`
- :`<div><small>${cap} · tarjeta ${fIdx+1} de ${deck.length}</small><div class="q">${f[0]}</div><small>Di la respuesta en voz alta y toca para voltear</small></div>`;
+ :`<div><small>${cap} · tarjeta ${fIdx+1} de ${deck.length}</small>${window.flashVisualHTML?window.flashVisualHTML(f):""}<div class="q">${f[0]}</div><small>Di la respuesta en voz alta y toca para voltear</small></div>`;
  $("#flashCount").textContent=`${fIdx+1} / ${deck.length}`;
  $("#flashScore").textContent=fSeen?`Sabidas: ${fKnow} de ${fSeen} revisadas en esta sesión`:"";}
 $("#flashCard").onclick=()=>{fFlip=!fFlip;drawFlash();};
@@ -1169,6 +1169,564 @@ function drawGloss(filter=""){const f=filter.toLowerCase();
  $("#glossList").innerHTML=items.length?`<div class="tblwrap"><table><tr><th>Término</th><th>Significado</th></tr>${items.map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td></tr>`).join("")}</table></div>`:`<p class="mut">Sin términos para ese filtro.</p>`;}
 $("#glossFilter").addEventListener("input",e=>drawGloss(e.target.value));
 drawGloss();loadFlash();go("inicio");
+</script>
+<script>
+/* ===== Capa visual: microscopios, atlas, preguntas visuales y esquemas ===== */
+(function(){
+"use strict";
+const $v=s=>document.querySelector(s), $$v=s=>[...document.querySelectorAll(s)];
+const vStyle=document.createElement("style");
+vStyle.textContent=`
+.vfig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,18px);margin:16px 0;max-width:100%}
+.vfig figcaption{color:var(--mut);font-size:14px;line-height:1.55;margin-top:10px}
+.vfig h3,.vfig h4{margin-top:0}
+.vsvg{width:100%;height:auto;display:block}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:14px 0}
+.vgrid .card{margin:0}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vbtns .btn{min-height:44px}
+.chipbtn{min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:650}
+.chipbtn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mlab{background:linear-gradient(160deg,#2c2c2e,#1c1c1e);border-radius:20px;padding:clamp(12px,3vw,20px);color:#f5f5f7;margin:14px 0}
+.mlab .mut{color:#c7c7cc}
+.mstage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
+.mfield{width:min(360px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;background:#fdf6e3;border:12px solid #48484a;box-shadow:inset 0 0 0 4px #111,0 14px 34px rgba(0,0,0,.35);touch-action:pan-y;cursor:grab}
+.mfield:active{cursor:grabbing}
+.minner{position:absolute;inset:0;will-change:transform,filter}
+.minner svg{width:100%;height:100%;display:block}
+.mreticle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 58%,rgba(0,0,0,.28) 100%)}
+.mreticle:before,.mreticle:after{content:"";position:absolute;background:rgba(60,60,60,.22)}
+.mreticle:before{left:50%;top:8%;bottom:8%;width:1px}
+.mreticle:after{top:50%;left:8%;right:8%;height:1px}
+.mcontrols{width:100%;max-width:560px}
+.mcontrols label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:14.5px;font-weight:600}
+.mcontrols input[type=range]{flex:1 1 160px;min-height:44px;accent-color:#0a84ff}
+.objbtn{min-height:44px;min-width:56px;border-radius:12px;border:1.5px solid #636366;background:#3a3a3c;color:#f5f5f7;font-weight:800;padding:9px 12px}
+.objbtn.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.panbtn{min-height:44px;min-width:48px;border-radius:12px;border:1.5px solid #636366;background:#3a3a3c;color:#f5f5f7;font-size:18px}
+.mread{font-size:13.5px;color:#c7c7cc;text-align:center}
+.atlasGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:12px;margin:14px 0}
+.atlasCard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px;color:var(--ink);text-align:left;min-height:44px}
+.atlasCard:hover,.atlasCard.on{border-color:var(--acc)}
+.atlasCard .thumb{border-radius:50%;overflow:hidden;border:5px solid #48484a;aspect-ratio:1;background:#fdf6e3}
+.atlasCard .thumb svg{width:100%;height:100%;display:block}
+.atlasCard b{display:block;margin-top:9px;font-size:14.5px;line-height:1.3}
+.atlasCard span{color:var(--mut);font-size:12.5px}
+.compGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:12px 0}
+.compCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.compCard .thumb{border-radius:50%;overflow:hidden;border:7px solid #48484a;aspect-ratio:1;max-width:300px;margin:0 auto;background:#fdf6e3}
+.compCard .thumb svg{width:100%;height:100%;display:block}
+.stripMini{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stripMini button{flex:1 1 104px;max-width:150px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px;color:var(--ink);min-height:44px}
+.stripMini .thumb{border-radius:50%;overflow:hidden;border:4px solid #48484a;aspect-ratio:1;background:#fdf6e3}
+.stripMini svg{width:100%;height:100%;display:block}
+.stripMini span{display:block;font-size:12px;font-weight:650;margin-top:6px;line-height:1.3}
+.vqVisual{background:var(--chip);border-radius:16px;padding:clamp(10px,3vw,16px);margin:12px 0}
+.vqVisual .mlab{margin:0}
+.miniFig{max-width:340px;margin:10px auto;text-align:center}
+.miniFig .thumb{border-radius:50%;overflow:hidden;border:7px solid #48484a;aspect-ratio:1;background:#fdf6e3}
+.miniFig svg{width:100%;height:100%;display:block}
+.miniFig figcaption{font-size:13px;color:var(--mut);margin-top:7px}
+.flash .miniFig{max-width:190px;margin:6px auto}
+.keys{background:var(--chip);border-radius:14px;padding:13px 16px;margin:12px 0;line-height:1.6}
+.keys b{color:var(--acc)}
+.vhome{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;align-items:center;margin:16px 0}
+.vhome .mlab{margin:0}
+@media(max-width:820px){.mfield{border-width:9px}.atlasGrid{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}}
+`;
+document.head.appendChild(vStyle);
+
+/* ---------- Láminas esquemáticas ---------- */
+const AREAS={gram:"Gram y bacterias",para:"Parasitología",heme:"Hematología",orina:"Sedimento urinario",hongo:"Hongos y LCR"};
+const SLIDES={
+"gram-racimo":["Cocos grampositivos en racimo","gram","Cocos morados agrupados como racimo de uvas, de tamaños parecidos. Clave: racimo + grampositivo orienta a estafilococos; catalasa y coagulasa confirman."],
+"gram-cadena":["Cocos grampositivos en cadena","gram","Cocos morados en fila, como collar de perlas. Clave: cadena + grampositivo orienta a estreptococos; catalasa negativa."],
+"gram-diplococo":["Diplococos gramnegativos intracelulares","gram","Pares de cocos rosas con forma de grano de café dentro de neutrófilos. En LCR obliga a pensar en meningococo y avisar de inmediato."],
+"gram-bacilo-pos":["Bacilos grampositivos","gram","Bastones morados grandes, algunos con espora clara. Orienta a géneros como Bacillus o Clostridium según el contexto y la anaerobiosis."],
+"gram-bacilo-neg":["Bacilos gramnegativos","gram","Bastones rosas de extremos redondeados. Orienta a enterobacterias y otros gramnegativos; MacConkey y bioquímicas siguen."],
+"ascaris":["Huevo de Ascaris lumbricoides","para","Huevo ovalado grande con cubierta gruesa y mamelonada (rugosa) y contenido interno. La cubierta irregular es la clave."],
+"trichuris":["Huevo de Trichuris trichiura","para","Huevo en forma de barril con un tapón claro en cada polo. Los dos tapones polares son inconfundibles."],
+"enterobius":["Huevo de Enterobius vermicularis","para","Huevo ovalado aplanado de un lado, como letra D, con larva dentro. Se busca con prueba de Graham perianal, no en heces."],
+"giardia-quiste":["Quiste de Giardia duodenalis","para","Quiste ovalado con cuatro núcleos en un polo y fibrillas internas. Cuatro núcleos + forma ovalada = Giardia."],
+"giardia-trofo":["Trofozoíto de Giardia","para","Forma de pera con dos núcleos grandes (como ojos), disco suctor y flagelos. La cara de pera con dos ojos es la clave."],
+"ehistolytica":["Trofozoíto de Entamoeba histolytica","para","Ameba con pseudópodo y eritrocitos ingeridos dentro (círculos rojos). Eritrocitos dentro del trofozoíto apoyan E. histolytica; antígeno/PCR confirma."],
+"ehistolytica-quiste":["Quiste de Entamoeba histolytica / dispar","para","Quiste redondo con hasta cuatro núcleos. Cuatro núcleos lo separan del quiste de E. coli (hasta ocho), pero no de E. dispar: eso lo resuelve antígeno o PCR."],
+"ecoli-quiste":["Quiste de Entamoeba coli","para","Quiste redondo grande con hasta ocho núcleos. Ocho núcleos = E. coli, comensal no patógeno; no lo confundas con E. histolytica."],
+"strongyloides":["Larva de Strongyloides stercoralis","para","Larva filiforme larga y delgada con esófago y cola puntiaguda. En heces frescas suele verse la larva, no el huevo."],
+"plasmodium":["Plasmodium en eritrocito (anillo)","para","Anillo fino con punto de cromatina dentro de un eritrocito. Gota gruesa detecta; frotis fino da especie y parasitemia."],
+"neutrofilo":["Neutrófilo","heme","Núcleo morado multilobulado (3-5 lóbulos unidos por filamentos) y citoplasma pálido con gránulos finos. Es el leucocito antibacteriano."],
+"linfocito":["Linfocito","heme","Célula pequeña con núcleo redondo oscuro que ocupa casi todo y un borde fino de citoplasma azul."],
+"monocito":["Monocito","heme","La célula más grande: núcleo arriñonado o en herradura, citoplasma gris azulado con vacuolas."],
+"eosinofilo":["Eosinófilo","heme","Núcleo bilobulado y gránulos grandes naranja-rojizos que llenan el citoplasma. Sube en parásitos y alergia."],
+"basofilo":["Basófilo","heme","Gránulos morados gruesos que tapan el núcleo. Es el granulocito más escaso."],
+"plaquetas":["Plaquetas (y agregados)","heme","Fragmentos pequeños morados sin núcleo entre eritrocitos. Si se agregan en la cola del frotis, piensa pseudotrombocitopenia por EDTA."],
+"esquistocitos":["Esquistocitos","heme","Fragmentos de eritrocitos con bordes afilados, como cascos. Indican fragmentación por microangiopatía: urgencia."],
+"drepanocitos":["Drepanocitos (células falciformes)","heme","Eritrocitos alargados en forma de hoz o media luna. Propios de la enfermedad de células falciformes."],
+"orina-eritrocitos":["Eritrocitos en sedimento urinario","orina","Discos pálidos sin núcleo, algunos deformados (dismórficos si el origen es glomerular). La tira dice sangre; el sedimento confirma eritrocitos."],
+"orina-leucocitos":["Leucocitos en sedimento urinario","orina","Células redondas con núcleo lobulado, más grandes que los eritrocitos. Piuria + bacteriuria apoyan infección urinaria."],
+"cilindro-hialino":["Cilindro hialino","orina","Molde tubular transparente, casi invisible, de bordes paralelos. Puede verse en orina concentrada o ejercicio; en exceso, enfermedad renal."],
+"cilindro-granuloso":["Cilindro granuloso","orina","Molde tubular lleno de gránulos oscuros. Indica daño tubular y estasis; no es un hallazgo inocente."],
+"cristal-oxalato":["Cristales de oxalato de calcio","orina","Formas de sobre de carta: cuadrados con una X o diagonales cruzadas. Frecuentes en orina ácida."],
+"cristal-urico":["Cristales de ácido úrico","orina","Rombos y formas de barril de color ámbar. En orina ácida; importan en contexto de litiasis."],
+"orina-bacterias":["Bacterias en sedimento urinario","orina","Bastones y cocos pequeños entre leucocitos. Con piuria y síntomas apoya infección; con muchas células epiteliales, contaminación."],
+"orina-levaduras":["Levaduras en orina","orina","Células ovaladas con gemación (una hija brotando). Piensa Candida, sobre todo en diabetes o catéter."],
+"lcr-bacteriano":["LCR de patrón bacteriano","hongo","Muchos neutrófilos y diplococos gramnegativos. Patrón bacteriano: turbio, neutrofilia, proteínas altas y glucosa baja frente al suero."],
+"levaduras":["Levaduras con gemación","hongo","Células ovaladas que se reproducen por gemación: una célula hija brota de la madre."],
+"pseudohifas":["Pseudohifas de Candida","hongo","Cadenas de células alargadas con constricciones en las uniones, como salchichas. Apoya Candida invasora según la muestra."],
+"hifas":["Hifas septadas ramificadas","hongo","Filamentos largos con tabiques (septos) y ramificación. En tejido o esputo orienta a hongos filamentosos como Aspergillus según el contexto."]
+};
+function rng(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function pos(n,seed,pad){const r=rng(seed),out=[];pad=pad||24;for(let i=0;i<n;i++)out.push([pad+r()*(200-2*pad),pad+r()*(200-2*pad)]);return out}
+function bgRBC(n,seed){return pos(n||16,seed||7,18).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="13" fill="#f3c1b6" opacity=".75"/><circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="6" fill="#f8ddd4" opacity=".9"/>`).join("")}
+function dotsAt(list,r,fill){return list.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}"/>`).join("")}
+function rods(n,fill,seed,len){const r=rng(seed);return pos(n,seed,26).map(p=>{const a=Math.floor(r()*180);return `<rect x="${-len/2}" y="-5" width="${len}" height="10" rx="5" fill="${fill}" transform="translate(${p[0].toFixed(0)} ${p[1].toFixed(0)}) rotate(${a})"/>`}).join("")}
+function cell(cx,cy,r,cyto,nucleus){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cyto}" stroke="#c9a0b8" stroke-width="2"/>${nucleus}`}
+function shapes(key){
+ const P="#5e2a84",Pk="#e5638c";
+ switch(key){
+ case "gram-racimo":return dotsAt([[70,66],[94,58],[116,68],[80,90],[104,90],[126,92],[90,114],[114,116],[64,94],[134,72],[100,134],[74,126]],13,P);
+ case "gram-cadena":return `<path d="M28 140 Q70 70 105 105 T178 55" fill="none" stroke="none"/>`+[[30,142],[52,118],[72,94],[94,96],[114,110],[136,96],[156,74],[176,56],[44,158],[86,128],[128,124]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${P}"/>`).join("");
+ case "gram-diplococo":return cell(100,102,58,"#f6e3ee",`<path d="M72 78 q28-22 52 2 q20 20 6 44 q-16 26-46 20 q-30-6-30-36 q0-18 18-30z" fill="${P}" opacity=".85"/>`)+[[78,92],[94,92],[112,120],[128,120],[92,132],[108,132]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="8" ry="6" fill="${Pk}" stroke="#b03060"/>`).join("");
+ case "gram-bacilo-pos":return rods(9,P,31,52)+dotsAt(pos(4,33,40),5,"#fdf6e3");
+ case "gram-bacilo-neg":return rods(14,Pk,41,34);
+ case "ascaris":return `<ellipse cx="100" cy="100" rx="58" ry="46" fill="#c98a2d"/><ellipse cx="100" cy="100" rx="46" ry="35" fill="#e8b45a"/>`+pos(26,51,42).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="6" fill="#a86e1c" opacity=".65"/>`).join("")+`<ellipse cx="100" cy="100" rx="28" ry="21" fill="#f6dc9e"/>`;
+ case "trichuris":return `<ellipse cx="100" cy="100" rx="52" ry="34" fill="#d9a441" stroke="#8a5a12" stroke-width="4"/><ellipse cx="100" cy="100" rx="34" ry="20" fill="#f2d492"/><circle cx="46" cy="100" r="11" fill="#fdf6e3" stroke="#8a5a12" stroke-width="3"/><circle cx="154" cy="100" r="11" fill="#fdf6e3" stroke="#8a5a12" stroke-width="3"/>`;
+ case "enterobius":return `<path d="M52 58 Q140 34 152 92 Q160 146 96 152 Q48 150 46 104 Q45 72 52 58z" fill="#e8d9b8" stroke="#a98c4f" stroke-width="4"/><path d="M70 100 q22-26 46-8 q20 16 2 34 q-20 18-40 2 q-16-12-8-28z" fill="none" stroke="#a98c4f" stroke-width="6" stroke-linecap="round"/>`;
+ case "giardia-quiste":return `<ellipse cx="100" cy="100" rx="44" ry="58" fill="#dfe8c8" stroke="#7a8c4f" stroke-width="4"/>`+[[84,66],[116,66],[84,92],[116,92]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${P}"/>`).join("")+`<path d="M100 58 V146 M78 118 q22 14 44 0" stroke="#7a8c4f" stroke-width="4" fill="none"/>`;
+ case "giardia-trofo":return `<path d="M100 34 Q150 60 142 112 Q136 158 100 170 Q64 158 58 112 Q50 60 100 34z" fill="#dfe8c8" stroke="#7a8c4f" stroke-width="4"/><circle cx="82" cy="84" r="13" fill="${P}"/><circle cx="118" cy="84" r="13" fill="${P}"/><path d="M64 140 q-26 16-34 38 M136 140 q26 16 34 38 M100 168 v22" stroke="#7a8c4f" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ case "ehistolytica":return `<path d="M58 66 Q104 30 142 62 Q176 92 150 134 Q124 172 78 156 Q34 140 42 100 Q46 78 58 66z" fill="#f2d7c9" stroke="#b87a5a" stroke-width="4"/><path d="M142 62 q34-8 40 14 q-18 12-34 2z" fill="#f2d7c9" stroke="#b87a5a" stroke-width="4"/><circle cx="86" cy="96" r="15" fill="#d64541"/><circle cx="118" cy="122" r="14" fill="#d64541"/><circle cx="112" cy="78" r="10" fill="${P}"/>`;
+ case "ehistolytica-quiste":return `<circle cx="100" cy="100" r="54" fill="#e9dfc8" stroke="#a98c4f" stroke-width="4"/>`+[[78,78],[122,78],[78,122],[122,122]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${P}"/>`).join("")+`<rect x="88" y="94" width="24" height="12" rx="6" fill="#c9a86a"/>`;
+ case "ecoli-quiste":return `<circle cx="100" cy="100" r="60" fill="#e6ddc4" stroke="#a98c4f" stroke-width="4"/>`+[[72,72],[104,64],[132,84],[66,108],[98,100],[130,120],[84,136],[116,140]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${P}"/>`).join("");
+ case "strongyloides":return `<path d="M36 150 Q60 60 104 84 Q150 108 164 44" fill="none" stroke="#c9a86a" stroke-width="13" stroke-linecap="round"/><path d="M36 150 Q60 60 104 84 Q150 108 164 44" fill="none" stroke="#8a6a2f" stroke-width="3" stroke-dasharray="5 7"/><polygon points="164,44 176,24 156,30" fill="#c9a86a"/>`;
+ case "plasmodium":return bgRBC(10,61)+`<circle cx="100" cy="100" r="34" fill="#f3c1b6" stroke="#d98a7a" stroke-width="3"/><circle cx="100" cy="100" r="17" fill="none" stroke="#7a3b8c" stroke-width="5"/><circle cx="114" cy="86" r="7" fill="#7a3b8c"/>`;
+ case "neutrofilo":return bgRBC(12,71)+cell(100,100,52,"#f6e8f2",[[76,84],[104,72],[126,94],[92,120],[122,126]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="19" fill="${P}"/>`).join(""))+dotsAt(pos(20,73,58),2.4,"#d8a0c0");
+ case "linfocito":return bgRBC(12,81)+cell(100,100,46,"#a8c8ec",`<circle cx="100" cy="100" r="37" fill="#3b2a6e"/>`);
+ case "monocito":return bgRBC(10,91)+cell(100,100,60,"#cfd8dc",`<path d="M70 62 q44-18 62 18 q14 30-10 52 q-26 22-54 6 q14-22 4-42 q-10-20-2-34z" fill="#6a4a8c"/>`)+dotsAt(pos(8,93,60),5,"#fff");
+ case "eosinofilo":return bgRBC(12,101)+cell(100,100,52,"#fde8d8",`<circle cx="80" cy="96" r="22" fill="${P}"/><circle cx="122" cy="96" r="22" fill="${P}"/>`)+dotsAt(pos(46,103,56),5,"#e86a2a");
+ case "basofilo":return bgRBC(12,111)+cell(100,100,50,"#e8ddf2",`<circle cx="100" cy="102" r="30" fill="#8c6ab8"/>`)+dotsAt(pos(40,113,54),7,"#3b1a5e");
+ case "plaquetas":return bgRBC(18,121)+dotsAt(pos(26,123,24),5,"#7a3b8c")+dotsAt([[150,150],[162,142],[156,160],[168,154],[146,138]],6,"#7a3b8c");
+ case "esquistocitos":return bgRBC(10,131)+[[64,70],[118,58],[150,108],[82,132],[128,148]].map(p=>`<path d="M${p[0]-22} ${p[1]} q22-20 44 0 q-10 22-26 20 q-16-2-18-20z" fill="#e88a7a" stroke="#b84a3a" stroke-width="3"/>`).join("");
+ case "drepanocitos":return bgRBC(8,141)+[[70,66],[126,86],[84,140]].map(p=>`<path d="M${p[0]-34} ${p[1]+16} Q${p[0]} ${p[1]-30} ${p[0]+36} ${p[1]+10} Q${p[0]} ${p[1]-6} ${p[0]-34} ${p[1]+16}z" fill="#d64541" stroke="#a02828" stroke-width="3"/>`).join("");
+ case "orina-eritrocitos":return pos(22,151,26).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="12" fill="#f6d9c8" stroke="#d98a5a" stroke-width="2.5"/><circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5" fill="#fdf0e4"/>`).join("");
+ case "orina-leucocitos":return pos(9,161,36).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="19" fill="#eef2e4" stroke="#9aa87a" stroke-width="2.5"/><circle cx="${(p[0]-5).toFixed(0)}" cy="${p[1].toFixed(0)}" r="7" fill="#6a7a4a"/><circle cx="${(p[0]+7).toFixed(0)}" cy="${(p[1]+4).toFixed(0)}" r="6" fill="#6a7a4a"/>`).join("");
+ case "cilindro-hialino":return `<rect x="38" y="76" width="128" height="48" rx="24" fill="#eef4f8" fill-opacity=".65" stroke="#a8c0d0" stroke-width="3" transform="rotate(-14 100 100)"/>`+dotsAt(pos(8,171,30),4,"#d8c8a8");
+ case "cilindro-granuloso":return `<rect x="34" y="72" width="134" height="54" rx="26" fill="#c9b490" transform="rotate(-14 100 100)"/><rect x="34" y="72" width="134" height="54" rx="26" fill="#c9b490" stroke="#8a744a" stroke-width="3" transform="rotate(-14 100 100)"/>`+pos(42,181,44).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${(70+p[1]/3.4).toFixed(0)}" r="4" fill="#6e5636"/>`).join("");
+ case "cristal-oxalato":return [[62,64],[132,56],[96,124],[152,136],[48,148]].map(p=>`<g transform="translate(${p[0]} ${p[1]})"><rect x="-20" y="-20" width="40" height="40" fill="#f4ecd8" stroke="#a98c4f" stroke-width="3"/><path d="M-20-20 L20 20 M20-20 L-20 20" stroke="#a98c4f" stroke-width="3"/></g>`).join("");
+ case "cristal-urico":return [[66,70],[134,62],[100,132],[156,140]].map(p=>`<polygon points="${p[0]},${p[1]-30} ${p[0]+24},${p[1]} ${p[0]},${p[1]+30} ${p[0]-24},${p[1]}" fill="#e8a33d" fill-opacity=".8" stroke="#a86e1c" stroke-width="3"/>`).join("");
+ case "orina-bacterias":return shapes("orina-leucocitos")+rods(22,"#8c6a3a",191,20)+dotsAt(pos(16,193,24),4,"#8c6a3a");
+ case "orina-levaduras":return pos(10,201,34).map(p=>`<ellipse cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" rx="14" ry="18" fill="#f2e4c8" stroke="#a98c4f" stroke-width="3"/><circle cx="${(p[0]+13).toFixed(0)}" cy="${(p[1]-14).toFixed(0)}" r="8" fill="#f2e4c8" stroke="#a98c4f" stroke-width="3"/>`).join("");
+ case "lcr-bacteriano":return pos(7,211,42).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="24" fill="#f6e3ee" stroke="#c9a0b8" stroke-width="2"/><circle cx="${(p[0]-7).toFixed(0)}" cy="${p[1].toFixed(0)}" r="10" fill="${P}"/><circle cx="${(p[0]+9).toFixed(0)}" cy="${(p[1]+5).toFixed(0)}" r="9" fill="${P}"/>`).join("")+pos(14,213,26).map(p=>`<ellipse cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" rx="8" ry="6" fill="${Pk}" stroke="#b03060"/><ellipse cx="${(p[0]+13).toFixed(0)}" cy="${p[1].toFixed(0)}" rx="8" ry="6" fill="${Pk}" stroke="#b03060"/>`).join("");
+ case "levaduras":return pos(12,221,32).map(p=>`<ellipse cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" rx="16" ry="20" fill="#e8ddf2" stroke="#7a5aa8" stroke-width="3"/><circle cx="${(p[0]+15).toFixed(0)}" cy="${(p[1]-16).toFixed(0)}" r="9" fill="#e8ddf2" stroke="#7a5aa8" stroke-width="3"/>`).join("");
+ case "pseudohifas":return `<path d="M34 158 Q74 96 112 104 Q150 112 168 48" fill="none" stroke="#b89ad8" stroke-width="20" stroke-linecap="round"/>`+[[48,138],[72,112],[98,104],[126,104],[150,82]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="17" ry="12" fill="#e8ddf2" stroke="#7a5aa8" stroke-width="3" transform="rotate(-32 ${p[0]} ${p[1]})"/>`).join("")+dotsAt([[60,150],[140,128]],8,"#e8ddf2");
+ case "hifas":return `<path d="M30 170 Q70 90 130 70 L176 34 M96 84 Q120 120 112 166 M66 118 Q40 128 26 108" fill="none" stroke="#9ab87a" stroke-width="13" stroke-linecap="round"/><path d="M52 128 l14 10 M84 96 l14 10 M118 76 l12 12 M104 118 l16 4" stroke="#5a7a3a" stroke-width="4"/>`;
+ default:return dotsAt(pos(12,9,30),10,P);
+ }
+}
+function fieldSVG(key,labeled){
+ const s=SLIDES[key];const label=labeled&&s?s[0]+". "+s[2]:"Campo microscópico esquemático sin etiquetar, para identificar con zoom y enfoque.";
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="${label.replace(/"/g,"")}"><rect width="200" height="200" fill="#fdf6e3"/>${shapes(key)}</svg>`;
+}
+window.__fieldSVG=fieldSVG;window.__SLIDES=SLIDES;
+
+/* ---------- Diagramas (no microscopio) ---------- */
+function tubeSVG(x,color,label,sub){return `<g><rect x="${x}" y="34" width="46" height="20" rx="6" fill="${color}"/><path d="M${x+4} 54 h38 v86 a19 19 0 0 1-38 0z" fill="#fff" stroke="#8e8e93" stroke-width="3"/><path d="M${x+7} 92 h32 v48 a16 16 0 0 1-32 0z" fill="#b3122e" opacity=".85"/><text x="${x+23}" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${label}</text><text x="${x+23}" y="190" text-anchor="middle" font-size="11" fill="currentColor">${sub||""}</text></g>`}
+function diagSVG(key){
+ const T=(inner,label)=>`<svg class="vsvg" viewBox="0 0 420 210" role="img" aria-label="${label}">${inner}</svg>`;
+ switch(key){
+ case "tubos":return T(tubeSVG(18,"#64d2ff","Azul","citrato")+tubeSVG(88,"#d70015","Rojo/dorado","suero")+tubeSVG(158,"#248a3d","Verde","heparina")+tubeSVG(228,"#5e5ce6","Lila","EDTA")+tubeSVG(298,"#8e8e93","Gris","fluoruro")+tubeSVG(362,"#ff8fb2","Rosa","banco"),"Tubos de extracción por color de tapón: azul citrato, rojo suero, verde heparina, lila EDTA, gris fluoruro, rosa banco de sangre.");
+ case "orden":return T(`<text x="210" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Orden de extracción CLSI</text>`+tubeSVG(8,"#30b0c7","1 Frasco","hemocultivo")+tubeSVG(78,"#64d2ff","2 Azul","citrato")+tubeSVG(148,"#d70015","3 Rojo","suero")+tubeSVG(218,"#248a3d","4 Verde","heparina")+tubeSVG(288,"#5e5ce6","5 Lila","EDTA")+tubeSVG(356,"#8e8e93","6 Gris","fluoruro"),"Orden de extracción: hemocultivos, citrato, suero, heparina, EDTA y fluoruro.");
+ case "rpbi":return T([[30,"#d70015","Bolsa roja","no anatómicos"],["150","#f7b731","Bolsa amarilla","patológicos"],["270","#d70015","Rígido rojo","punzocortantes"]].map(b=>`<g><path d="M${b[0]} 60 h90 l-10 100 h-70z" fill="${b[1]}" opacity=".9"/><rect x="${+b[0]+8}" y="42" width="74" height="20" rx="8" fill="${b[1]}"/><text x="${+b[0]+45}" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${b[2]}</text><text x="${+b[0]+45}" y="203" text-anchor="middle" font-size="11" fill="currentColor">${b[3]}</text><text x="${+b[0]+45}" y="118" text-anchor="middle" font-size="30">☣</text></g>`).join(""),"Envases RPBI: bolsa roja para no anatómicos, amarilla para patológicos, contenedor rígido rojo para punzocortantes.");
+ case "sueros":return T([[40,"#f6c453","Ictérico","bilirrubina"],["170","#e5638c","Hemolizado","rosa-rojo"],["300","#f2ead8","Lipémico","lechoso"]].map(b=>`<g><rect x="${b[0]}" y="30" width="70" height="18" rx="6" fill="#8e8e93"/><path d="M${+b[0]+6} 48 h58 v104 a29 29 0 0 1-58 0z" fill="#fff" stroke="#8e8e93" stroke-width="3"/><path d="M${+b[0]+10} 78 h50 v74 a25 25 0 0 1-50 0z" fill="${b[1]}"/><text x="${+b[0]+35}" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${b[2]}</text><text x="${+b[0]+35}" y="202" text-anchor="middle" font-size="11" fill="currentColor">${b[3]}</text></g>`).join(""),"Sueros ictérico amarillo, hemolizado rosa rojizo y lipémico lechoso.");
+ case "elisa":return T(Array.from({length:24},(_,i)=>{const x=52+(i%6)*56,y=42+Math.floor(i/6)*42;const c=["#fff7d6","#ffe98a","#ffd60a","#f5a623","#e86a2a"][Math.min(4,Math.floor(i/5))];return `<circle cx="${x}" cy="${y}" r="19" fill="${c}" stroke="#8e8e93" stroke-width="2.5"/>`}).join("")+`<text x="210" y="202" text-anchor="middle" font-size="13" fill="currentColor">Color más intenso = más señal (en ELISA sándwich)</text>`,"Placa ELISA de 24 pocillos con color creciente de amarillo pálido a naranja intenso.");
+ case "abo":return T([["Anti-A",true],["Anti-B",false],["Anti-D",true]].map((w,i)=>{const x=80+i*130;return `<circle cx="${x}" cy="92" r="52" fill="#fdf0ec" stroke="#8e8e93" stroke-width="3"/>`+(w[1]?dotsAt(pos(26,300+i,0).map(p=>[x-38+p[0]/2.6,54+p[1]/2.6]),6,"#c0272d"):`<circle cx="${x}" cy="92" r="34" fill="#e88a7a" opacity=".55"/>`)+`<text x="${x}" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${w[0]}</text><text x="${x}" y="196" text-anchor="middle" font-size="12" fill="currentColor">${w[1]?"aglutina":"no aglutina"}</text>`}).join(""),"Tipificación: anti-A aglutina, anti-B no aglutina, anti-D aglutina.");
+ case "abo-matriz":return T(`<text x="210" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">¿Quién dona a quién? (concentrado eritrocitario)</text>`+[["O","#d70015",70],["A","#f5a623",160],["B","#248a3d",250],["AB","#5e5ce6",340]].map(g=>`<circle cx="${g[2]}" cy="78" r="34" fill="${g[1]}"/><text x="${g[2]}" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">${g[0]}</text>`).join("")+`<path d="M104 78 H306 M160 112 Q210 160 306 112 M250 112 Q290 140 306 112" stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6z" fill="currentColor"/></marker></defs><text x="210" y="198" text-anchor="middle" font-size="13" fill="currentColor">O dona a todos · AB recibe de todos (eritrocitos). En plasma es al revés.</text>`,"Matriz ABO de eritrocitos: O donador universal, AB receptor universal.");
+ case "antibiograma":return T(`<circle cx="210" cy="104" r="96" fill="#fff3d6" stroke="#d8c8a8" stroke-width="8"/>`+[[140,66,34],[262,58,16],[150,148,22],[268,142,40]].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" fill="#fff" opacity=".9"/><circle cx="${d[0]}" cy="${d[1]}" r="9" fill="#fff" stroke="#8e8e93" stroke-width="2"/>`).join("")+`<text x="210" y="206" text-anchor="middle" font-size="12" fill="currentColor">Halo amplio vs halo pequeño: se lee contra puntos de corte CLSI/EUCAST</text>`,"Caja de Petri de antibiograma por difusión con halos de inhibición de distinto tamaño.");
+ case "tira":return T([["LEU","#c9a0d8"],["NIT","#f2a7c3"],["pH","#f7b731"],["PRO","#a8d8a8"],["GLU","#7ac74f"],["CET","#c98ad8"],["SAN","#7ab8d8"],["BIL","#e8c87a"]].map((p,i)=>`<g><rect x="${26+i*47}" y="52" width="38" height="86" rx="7" fill="${p[1]}" stroke="#8e8e93" stroke-width="2"/><text x="${45+i*47}" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${p[0]}</text></g>`).join("")+`<rect x="18" y="42" width="386" height="12" rx="6" fill="#fff" stroke="#8e8e93"/><text x="210" y="196" text-anchor="middle" font-size="13" fill="currentColor">Tira reactiva: cada almohadilla cambia de color según el analito</text>`,"Tira reactiva de orina con almohadillas de colores para leucocitos, nitritos, pH, proteínas, glucosa, cetonas, sangre y bilirrubina.");
+ case "calibracion":return T(`<line x1="60" y1="176" x2="380" y2="176" stroke="currentColor" stroke-width="2.5"/><line x1="60" y1="176" x2="60" y2="24" stroke="currentColor" stroke-width="2.5"/><path d="M70 168 Q200 120 360 36" fill="none" stroke="#0071e3" stroke-width="4"/>`+[[92,158],[150,136],[212,108],[278,74],[344,42]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#0071e3"/>`).join("")+`<circle cx="212" cy="150" r="9" fill="#d70015"/><text x="212" y="196" text-anchor="middle" font-size="13" fill="currentColor">concentración →</text><text x="30" y="100" font-size="13" fill="currentColor" transform="rotate(-90 30 100)">señal</text>`,"Curva de calibración creciente con un punto rojo fuera de la curva.");
+ case "levey":return T(`<line x1="50" y1="52" x2="390" y2="52" stroke="#d70015" stroke-dasharray="6"/><line x1="50" y1="104" x2="390" y2="104" stroke="#248a3d" stroke-width="2.5"/><line x1="50" y1="156" x2="390" y2="156" stroke="#d70015" stroke-dasharray="6"/><text x="8" y="56" font-size="12" fill="currentColor">+2DE</text><text x="4" y="108" font-size="12" fill="currentColor">media</text><polyline points="80,108 130,100 180,92 230,84 280,74 330,64" fill="none" stroke="#0071e3" stroke-width="3.5"/>`+[[80,108],[130,100],[180,92],[230,84],[280,74],[330,64]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#0071e3"/>`).join(""),"Gráfica de Levey-Jennings con controles que suben en tendencia del mismo lado de la media.");
+ case "marcador":return T(`<line x1="60" y1="176" x2="380" y2="176" stroke="currentColor" stroke-width="2.5"/><line x1="60" y1="176" x2="60" y2="24" stroke="currentColor" stroke-width="2.5"/><polyline points="86,40 160,92 238,138 330,158" fill="none" stroke="#0071e3" stroke-width="4"/>`+[[86,40],[160,92],[238,138],[330,158]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#0071e3"/>`).join("")+`<text x="220" y="200" text-anchor="middle" font-size="13" fill="currentColor">meses tras la cirugía →</text>`,"Curva de marcador tumoral que cae mes a mes tras la cirugía.");
+ case "ventana":return T([["Sangre",70,"#d70015"],["Orina",170,"#f7b731"],["Cabello",300,"#5e5ce6"]].map((b,i)=>`<text x="16" y="${62+i*48}" font-size="15" font-weight="700" fill="currentColor">${b[0]}</text><rect x="104" y="${44+i*48}" width="${b[1]}" height="24" rx="12" fill="${b[2]}"/>`).join("")+`<text x="210" y="202" text-anchor="middle" font-size="13" fill="currentColor">tiempo de detección conceptual →</text>`,"Ventanas de detección: sangre corta, orina intermedia, cabello larga.");
+ case "dilucion":return T(`<g>${Array.from({length:10},(_,i)=>`<rect x="${46+i*34}" y="66" width="28" height="74" rx="6" fill="${i===0?"#d64541":"#a8d8f0"}" stroke="#8e8e93" stroke-width="2"/>`).join("")}</g><text x="210" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Dilución 1:10</text><text x="210" y="176" text-anchor="middle" font-size="14" fill="currentColor">1 parte de muestra (roja) + 9 de diluyente = 10 partes totales</text>`,"Dilución uno a diez: una parte de muestra y nueve de diluyente.");
+ case "centrifuga":return T(`<circle cx="210" cy="104" r="88" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="210" cy="104" r="16" fill="#8e8e93"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=210+62*Math.cos(a),y=104+62*Math.sin(a),on=[0,2,4,6].includes(i);return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="17" fill="${on?"#ffd60a":"var(--card)"}" stroke="#8e8e93" stroke-width="2.5"/><text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">${i+1}</text>`}).join("")+`<text x="210" y="206" text-anchor="middle" font-size="13" fill="currentColor">Tubos en posiciones opuestas: rotor equilibrado</text>`,"Rotor de centrífuga de ocho posiciones con tubos en posiciones opuestas.");
+ case "graham":return T(`<rect x="70" y="46" width="280" height="84" rx="10" fill="#f8f2dc" stroke="#c9b48a" stroke-width="3"/><rect x="70" y="46" width="280" height="26" fill="#e8d9ae"/>`+[[130,96],[210,104],[292,92]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="26" ry="17" fill="#e8d9b8" stroke="#a98c4f" stroke-width="3"/>`).join("")+`<text x="210" y="168" text-anchor="middle" font-size="14" fill="currentColor">Cinta adhesiva perianal matutina (prueba de Graham)</text><text x="210" y="192" text-anchor="middle" font-size="12" fill="currentColor">Huevos de Enterobius pegados a la cinta, antes del baño</text>`,"Prueba de Graham: cinta adhesiva con huevos ovalados de Enterobius.");
+ case "elisa-escala":return T(Array.from({length:6},(_,i)=>`<rect x="${36+i*60}" y="70" width="50" height="64" rx="10" fill="${["#fff7d6","#ffe98a","#ffd60a","#f5a623","#e86a2a","#c44a12"][i]}" stroke="#8e8e93" stroke-width="2"/>`).join("")+`<text x="210" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Escala de color ELISA</text><text x="210" y="168" text-anchor="middle" font-size="13" fill="currentColor">pálido → intenso · en sándwich, más color = más analito</text>`,"Escala de color de ELISA de amarillo pálido a naranja intenso.");
+ default:return T(`<circle cx="210" cy="104" r="70" fill="#fdf6e3" stroke="#48484a" stroke-width="10"/>`,"Esquema de estudio.");
+ }
+}
+window.__diagSVG=diagSVG;
+
+/* ---------- Microscopio virtual reutilizable ---------- */
+const OBJ={4:.5,10:.78,40:1.2,100:1.95};
+function microHTML(id){return `<div class="mlab" id="${id}">
+ <div class="mstage">
+  <div class="mfield" tabindex="0" role="application" aria-label="Campo circular del microscopio. Arrastra con el dedo o el ratón para desplazar la preparación."><div class="minner"></div><div class="mreticle"></div></div>
+  <div class="mcontrols">
+   <div class="vbtns" role="group" aria-label="Objetivos" style="justify-content:center">${[4,10,40,100].map(o=>`<button class="objbtn" data-obj="${o}" aria-pressed="${o===10}">${o}×</button>`).join("")}</div>
+   <label>🔍 Enfoque <input type="range" class="mfocus" min="0" max="100" value="30" aria-label="Enfoque, de borroso a nítido"></label>
+   <label>💡 Luz / diafragma <input type="range" class="mlight" min="40" max="130" value="100" aria-label="Luz y diafragma"></label>
+   <div class="vbtns" style="justify-content:center" role="group" aria-label="Desplazar el campo">
+    <button class="panbtn" data-pan="-34,0" aria-label="Desplazar a la izquierda">←</button>
+    <button class="panbtn" data-pan="34,0" aria-label="Desplazar a la derecha">→</button>
+    <button class="panbtn" data-pan="0,-34" aria-label="Desplazar hacia arriba">↑</button>
+    <button class="panbtn" data-pan="0,34" aria-label="Desplazar hacia abajo">↓</button>
+    <button class="panbtn" data-reset="1" aria-label="Centrar y reiniciar" style="font-size:14px;font-weight:700">Centrar</button>
+   </div>
+   <div class="mread" aria-live="polite"></div>
+  </div>
+ </div></div>`}
+function initMicro(root,key,opts){
+ opts=opts||{};let slide=key,obj=opts.obj||10,panX=0,panY=0;
+ const inner=root.querySelector(".minner"),field=root.querySelector(".mfield"),
+ focus=root.querySelector(".mfocus"),light=root.querySelector(".mlight"),read=root.querySelector(".mread");
+ focus.value=opts.focus!=null?opts.focus:30;
+ function draw(){
+  inner.innerHTML=fieldSVG(slide,!!opts.labeled);
+  const blur=Math.max(0,(100-focus.value)/100*5.5);
+  inner.style.transform=`translate(${panX}px,${panY}px) scale(${OBJ[obj]})`;
+  inner.style.filter=`blur(${blur.toFixed(2)}px) brightness(${light.value}%) contrast(${92+ (light.value-40)/3}%)`;
+  read.textContent=`Objetivo ${obj}× · aumento total aprox. ${obj*10}× · enfoque ${focus.value}% · arrastra el campo para explorar`+(obj===100?" · en el real aquí va aceite de inmersión":"");
+  root.querySelectorAll("[data-obj]").forEach(b=>{const on=+b.dataset.obj===obj;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ }
+ root.querySelectorAll("[data-obj]").forEach(b=>b.onclick=()=>{obj=+b.dataset.obj;draw()});
+ focus.oninput=draw;light.oninput=draw;
+ root.querySelectorAll("[data-pan]").forEach(b=>b.onclick=()=>{const d=b.dataset.pan.split(",");panX=Math.max(-110,Math.min(110,panX+ +d[0]));panY=Math.max(-110,Math.min(110,panY+ +d[1]));draw()});
+ root.querySelector("[data-reset]").onclick=()=>{panX=0;panY=0;draw()};
+ let drag=null;
+ field.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,px:panX,py:panY};field.setPointerCapture&&e.pointerId!=null&&field.setPointerCapture(e.pointerId)});
+ field.addEventListener("pointermove",e=>{if(!drag)return;panX=Math.max(-130,Math.min(130,drag.px+e.clientX-drag.x));panY=Math.max(-130,Math.min(130,drag.py+e.clientY-drag.y));draw()});
+ ["pointerup","pointercancel"].forEach(ev=>field.addEventListener(ev,()=>drag=null));
+ field.addEventListener("keydown",e=>{const step=26;if(e.key==="ArrowLeft")panX-=step;else if(e.key==="ArrowRight")panX+=step;else if(e.key==="ArrowUp")panY-=step;else if(e.key==="ArrowDown")panY+=step;else return;e.preventDefault();panX=Math.max(-130,Math.min(130,panX));panY=Math.max(-130,Math.min(130,panY));draw()});
+ draw();
+ return {setSlide(k,o){slide=k;panX=0;panY=0;if(o&&o.focus!=null)focus.value=o.focus;if(o&&o.obj)obj=o.obj;if(o&&o.labeled!=null)opts.labeled=o.labeled;draw()},
+         getSlide(){return slide}};
+}
+window.__initMicro=initMicro;window.__microHTML=microHTML;
+
+/* ---------- Laboratorio de microscopios (página propia) ---------- */
+const slideKeys=Object.keys(SLIDES);
+const lab=document.createElement("section");lab.className="page";lab.id="microscopios";lab.dataset.title="Laboratorio de microscopios";
+lab.innerHTML=`<div class="hero"><div class="k">🔬 Apartado visual · ${slideKeys.length} láminas esquemáticas</div>
+<h2>Laboratorio de microscopios</h2>
+<p class="lead">Tu microscopio virtual: cambia de objetivo (4×, 10×, 40× y 100× con zoom real que agranda y recorta el campo), enfoca de borroso a nítido, arrastra la preparación con el dedo, ajusta la luz y aprende a identificar lo que ves. Son <b>esquemas de estudio dibujados</b>, no microfotografías diagnósticas: sirven para fijar las claves visuales antes de ver láminas reales en tu unidad.</p></div>
+<div class="vbtns">
+ <button class="btn" id="idStart">🎯 Modo identificación: ¿qué es esto?</button>
+ <button class="btn ghost" id="atlasJump">Ver el atlas completo ↓</button>
+ <button class="btn ghost" id="compJump">Comparar los que se confunden ↓</button>
+</div>
+<div id="labViewer"></div>
+<div class="keys" id="labInfo" aria-live="polite"></div>
+<div id="idBox"></div>
+<h3 id="atlasTitle">Atlas visual de láminas</h3>
+<p class="mut">Toca cualquier tarjeta para verla grande en el microscopio, con zoom y enfoque. Filtra por área:</p>
+<div class="vbtns" id="atlasFilters">${["todos",...Object.keys(AREAS)].map(a=>`<button class="chipbtn${a==="todos"?" on":""}" data-area="${a}">${a==="todos"?"Todas":AREAS[a]}</button>`).join("")}</div>
+<div class="atlasGrid" id="atlasGrid"></div>
+<h3 id="compTitle">Comparador: los que se confunden</h3>
+<p class="mut">Ponlos lado a lado y di en voz alta la diferencia antes de leer las claves.</p>
+<div class="vbtns" id="compPresets"></div>
+<div class="row"><label>Izquierda <select id="compA" aria-label="Lámina izquierda del comparador"></select></label>
+<label>Derecha <select id="compB" aria-label="Lámina derecha del comparador"></select></label></div>
+<div class="compGrid" id="compGrid"></div>
+<div class="keys" id="compDiff"></div>
+<div class="note"><b>Cómo estudiar aquí:</b> primero explora el atlas con nombre y claves; después entra al modo identificación, donde la lámina llega borrosa en 10× y tú decides objetivo, enfoque y desplazamiento antes de responder. Si fallas, vuelve al comparador con su pareja confusable.</div>`;
+$("#main")?null:null;
+document.querySelector("#main").appendChild(lab);
+lab.querySelector("#labViewer").innerHTML=microHTML("labMicro");
+const labMicro=initMicro(lab.querySelector("#labMicro"),"gram-racimo",{focus:82,obj:40,labeled:true});
+function showSlide(key,scroll){
+ labMicro.setSlide(key,{focus:82,obj:40,labeled:true});
+ const s=SLIDES[key];
+ lab.querySelector("#labInfo").innerHTML=`<b>${s[0]}</b> · ${AREAS[s[1]]}<br><b>Claves visuales:</b> ${s[2]}`;
+ lab.querySelectorAll(".atlasCard").forEach(c=>c.classList.toggle("on",c.dataset.slide===key));
+ if(scroll)lab.querySelector("#labViewer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.__showSlide=showSlide;
+function drawAtlas(area){
+ const keys=slideKeys.filter(k=>area==="todos"||SLIDES[k][1]===area);
+ lab.querySelector("#atlasGrid").innerHTML=keys.map(k=>`<button class="atlasCard" data-slide="${k}" aria-label="Ver en el microscopio: ${SLIDES[k][0]}"><span class="thumb">${fieldSVG(k,true)}</span><b>${SLIDES[k][0]}</b><span>${AREAS[SLIDES[k][1]]}</span></button>`).join("");
+ lab.querySelectorAll(".atlasCard").forEach(c=>c.onclick=()=>showSlide(c.dataset.slide,true));
+}
+drawAtlas("todos");showSlide("gram-racimo",false);
+lab.querySelector("#atlasFilters").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(!b)return;
+ lab.querySelectorAll("#atlasFilters .chipbtn").forEach(x=>x.classList.toggle("on",x===b));drawAtlas(b.dataset.area);});
+lab.querySelector("#atlasJump").onclick=()=>lab.querySelector("#atlasTitle").scrollIntoView({behavior:"smooth"});
+lab.querySelector("#compJump").onclick=()=>lab.querySelector("#compTitle").scrollIntoView({behavior:"smooth"});
+
+/* Comparador */
+const PAIRS=[
+ ["ehistolytica-quiste","ecoli-quiste","Quiste E. histolytica vs E. coli","Cuenta los núcleos: histolytica/dispar hasta 4, coli hasta 8. Y ojo: el quiste de 4 núcleos no distingue histolytica de dispar; eso lo resuelve antígeno o PCR. El trofozoíto con eritrocitos ingeridos sí apoya histolytica (míralo en el atlas)."],
+ ["gram-racimo","gram-cadena","Racimo vs cadena","Racimo de uvas = estafilococos (catalasa +). Collar en fila = estreptococos (catalasa −). La agrupación es la primera clave, la bioquímica confirma."],
+ ["cilindro-hialino","cilindro-granuloso","Cilindro hialino vs granuloso","Hialino: transparente, casi invisible, puede ser fisiológico en orina concentrada. Granuloso: lleno de gránulos oscuros, indica daño tubular."],
+ ["neutrofilo","eosinofilo","Neutrófilo vs eosinófilo","Neutrófilo: núcleo multilobulado y gránulos finos pálidos. Eosinófilo: núcleo bilobulado tapado por gránulos grandes naranja."],
+ ["cristal-oxalato","cristal-urico","Oxalato vs ácido úrico","Oxalato de calcio: sobre de carta con diagonales. Ácido úrico: rombos y barriles ámbar. El pH urinario ayuda a separarlos."],
+ ["levaduras","pseudohifas","Levaduras vs pseudohifas","Levadura: célula ovalada que gema. Pseudohifa: cadena de células alargadas con constricciones, como salchichas; sugiere forma invasora de Candida según la muestra."],
+ ["ascaris","trichuris","Ascaris vs Trichuris","Ascaris: huevo grande de cubierta gruesa y rugosa. Trichuris: barril con tapón claro en cada polo."],
+ ["linfocito","monocito","Linfocito vs monocito","Linfocito: pequeño, núcleo redondo que llena la célula. Monocito: el más grande, núcleo arriñonado y citoplasma gris con vacuolas."]
+];
+const compA=lab.querySelector("#compA"),compB=lab.querySelector("#compB");
+const optsHTML=slideKeys.map(k=>`<option value="${k}">${SLIDES[k][0]}</option>`).join("");
+compA.innerHTML=optsHTML;compB.innerHTML=optsHTML;
+function drawComp(diff){
+ lab.querySelector("#compGrid").innerHTML=[compA.value,compB.value].map(k=>`<div class="compCard"><div class="thumb">${fieldSVG(k,true)}</div><h4 style="text-align:center">${SLIDES[k][0]}</h4><p class="mut">${SLIDES[k][2]}</p><div class="vbtns" style="justify-content:center"><button class="btn ghost" data-openslide="${k}">Ver con zoom 🔬</button></div></div>`).join("");
+ lab.querySelector("#compDiff").innerHTML=diff?`<b>La diferencia que importa:</b> ${diff}`:`<b>Compara:</b> forma, tamaño, color, núcleo o cubierta. Di la diferencia en voz alta y luego contrasta con las claves de cada tarjeta.`;
+ lab.querySelectorAll("[data-openslide]").forEach(b=>b.onclick=()=>showSlide(b.dataset.openslide,true));
+}
+lab.querySelector("#compPresets").innerHTML=PAIRS.map((p,i)=>`<button class="chipbtn" data-pair="${i}">${p[2]}</button>`).join("");
+lab.querySelector("#compPresets").addEventListener("click",e=>{const b=e.target.closest("[data-pair]");if(!b)return;
+ const p=PAIRS[+b.dataset.pair];compA.value=p[0];compB.value=p[1];drawComp(p[3]);});
+compA.onchange=()=>drawComp("");compB.onchange=()=>drawComp("");
+compA.value=PAIRS[0][0];compB.value=PAIRS[0][1];drawComp(PAIRS[0][3]);
+
+/* Modo identificación */
+let idScore=0,idTotal=0,idCurrent=null;
+function shuffleV(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function idRound(){
+ const box=lab.querySelector("#idBox");
+ idCurrent=slideKeys[Math.floor(Math.random()*slideKeys.length)];
+ const area=SLIDES[idCurrent][1];
+ let distract=shuffleV(slideKeys.filter(k=>k!==idCurrent&&SLIDES[k][1]===area)).slice(0,3);
+ if(distract.length<3)distract=distract.concat(shuffleV(slideKeys.filter(k=>k!==idCurrent&&!distract.includes(k))).slice(0,3-distract.length));
+ const options=shuffleV([idCurrent,...distract]);
+ labMicro.setSlide(idCurrent,{focus:22,obj:10,labeled:false});
+ lab.querySelector("#labInfo").innerHTML=`<b>Modo identificación</b> · puntaje ${idScore} de ${idTotal}. La lámina llegó borrosa en 10×: enfoca, sube de objetivo y desplaza el campo antes de responder.`;
+ box.innerHTML=`<div class="card"><p><b>¿Qué estás viendo en el campo?</b></p><div id="idOpts"></div><div id="idFeed"></div></div>`;
+ const opts=box.querySelector("#idOpts");let done=false;
+ options.forEach(k=>{const b=document.createElement("button");b.className="opt";b.textContent=SLIDES[k][0];
+  b.onclick=()=>{if(done)return;done=true;idTotal++;const ok=k===idCurrent;if(ok)idScore++;
+   [...opts.children].forEach((c,j)=>{c.classList.toggle("right",options[j]===idCurrent);c.classList.toggle("wrong",options[j]===k&&!ok)});
+   labMicro.setSlide(idCurrent,{focus:90,labeled:true});
+   box.querySelector("#idFeed").innerHTML=`<div class="feedback">${ok?"✅ <b>Correcto.</b>":"❌ <b>No.</b> Era: <b>"+SLIDES[idCurrent][0]+"</b>."}<br><b>Claves visuales:</b> ${SLIDES[idCurrent][2]}<br><span class="mut">Puntaje: ${idScore} de ${idTotal}</span></div><button class="btn" id="idNext">Otra lámina →</button> <button class="btn ghost" id="idExit">Salir del modo identificación</button>`;
+   box.querySelector("#idNext").onclick=idRound;
+   box.querySelector("#idExit").onclick=()=>{box.innerHTML="";showSlide(idCurrent,false)};};
+  opts.appendChild(b);});
+ lab.querySelector("#labViewer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+lab.querySelector("#idStart").onclick=idRound;
+
+/* ---------- Preguntas visuales ---------- */
+const VQ=[
+["Bacteriología","micro","gram-racimo","Enfoca y sube a 40×. Cocos morados agrupados así orientan a…",["Estreptococos","Estafilococos","Diplococos gramnegativos","Levaduras"],1,"Racimo de uvas + grampositivo = estafilococos. La cadena sería estreptococos; confirma con catalasa y coagulasa."],
+["Bacteriología","micro","gram-cadena","La agrupación en fila, como collar, sugiere…",["Estafilococos","Bacilos gramnegativos","Estreptococos","Hongos"],2,"Cadena + grampositivo = estreptococos, catalasa negativos."],
+["Bacteriología","micro","gram-diplococo","LCR turbio y este campo: pares rosas dentro de neutrófilos. ¿Sospecha y conducta?",["Contaminación, repetir mañana","Meningococo: aviso urgente y algoritmo de meningitis","Candida","Artefacto sin importancia"],1,"Diplococos gramnegativos intracelulares en LCR obligan a pensar en meningococo y avisar de inmediato."],
+["Bacteriología","micro","gram-bacilo-pos","Bastones morados grandes, algunos con zona clara interna. Orienta a…",["Enterobacterias","Bacillus/Clostridium según contexto","Neisseria","Giardia"],1,"Bacilo grampositivo grande con posible espora: piensa Bacillus o Clostridium; el contexto y la anaerobiosis deciden."],
+["Bacteriología","micro","gram-bacilo-neg","Bastones rosas en urocultivo. ¿Medio que los selecciona y diferencia por lactosa?",["Agar chocolate","Manitol salado","MacConkey","Thayer-Martin"],2,"Gramnegativos rosas: MacConkey los selecciona y separa fermentadores de lactosa (rosas) de no fermentadores."],
+["Parasitología","micro","ascaris","Huevo grande de cubierta gruesa y rugosa en heces. Es…",["Trichuris","Ascaris lumbricoides","Enterobius","Taenia"],1,"La cubierta mamelonada gruesa es la firma de Ascaris."],
+["Parasitología","micro","trichuris","Forma de barril con tapón en cada polo:",["Ascaris","Giardia","Trichuris trichiura","Strongyloides"],2,"Dos tapones polares claros = Trichuris."],
+["Parasitología","micro","enterobius","Niño con prurito anal nocturno. Este huevo aplanado de un lado se busca mejor con…",["Coproparasitoscópico único","Prueba de Graham perianal matutina","Gota gruesa","Urocultivo"],1,"Enterobius pone huevos perianales en forma de D: cinta adhesiva al despertar, antes del baño."],
+["Parasitología","micro","giardia-quiste","Quiste ovalado con cuatro núcleos en un polo:",["Entamoeba coli","Giardia duodenalis","Cryptosporidium","Ascaris"],1,"Cuatro núcleos + fibrillas internas = quiste de Giardia."],
+["Parasitología","micro","ehistolytica","Trofozoíto con círculos rojos ingeridos dentro. Apoya…",["Entamoeba coli","Entamoeba histolytica","Giardia","Balantidium"],1,"Eritrocitos dentro del trofozoíto apoyan E. histolytica; antígeno o PCR lo confirma y lo separa de E. dispar."],
+["Parasitología","micro","ecoli-quiste","Quiste redondo con ocho núcleos. Interpretación:",["E. histolytica invasora","Entamoeba coli, comensal no patógeno","Giardia","Huevo de helminto"],1,"Ocho núcleos = E. coli. No trates un comensal ni lo reportes como patógeno."],
+["Parasitología","micro","strongyloides","Estructura larga y filiforme en heces frescas:",["Huevo de Ascaris","Larva de Strongyloides","Fibra vegetal siempre","Trofozoíto de Giardia"],1,"Strongyloides suele diagnosticarse por la larva en heces, no por el huevo."],
+["Parasitología","micro","plasmodium","Anillo con punto de cromatina dentro del eritrocito, paciente febril. Falta en el reporte…",["Solo decir positivo","Especie probable y parasitemia, con aviso urgente","Nada más","El grupo sanguíneo"],1,"Gota gruesa detecta; frotis fino da especie y densidad. Malaria es vigilancia epidemiológica."],
+["Hematología","micro","neutrofilo","Núcleo multilobulado y gránulos finos pálidos:",["Linfocito","Monocito","Neutrófilo","Basófilo"],2,"3-5 lóbulos unidos por filamentos = neutrófilo, la célula antibacteriana."],
+["Hematología","micro","linfocito","Célula pequeña, núcleo redondo oscuro y borde fino azul:",["Linfocito","Eosinófilo","Monocito","Plaqueta gigante"],0,"Núcleo que llena la célula con escaso citoplasma azul = linfocito."],
+["Hematología","micro","monocito","La célula más grande, núcleo arriñonado y vacuolas:",["Neutrófilo","Monocito","Linfocito","Basófilo"],1,"Tamaño grande + núcleo en herradura + citoplasma gris = monocito."],
+["Hematología","micro","eosinofilo","Gránulos grandes naranja que llenan la célula. Sube típicamente en…",["Infección bacteriana aguda","Parásitos y alergia","Anemia ferropénica","Trombosis"],1,"Eosinófilo: gránulos naranja y núcleo bilobulado; eosinofilia orienta a parásitos, alergia o fármacos."],
+["Hematología","micro","basofilo","Gránulos morados gruesos que tapan el núcleo:",["Basófilo","Neutrófilo","Monocito","Linfocito"],0,"El granulocito más escaso: basófilo."],
+["Hematología","micro","esquistocitos","Fragmentos eritrocitarios afilados con trombocitopenia. Piensa…",["Deficiencia de hierro","Microangiopatía: urgencia, aviso inmediato","Muestra normal","Deshidratación"],1,"Esquistocitos = fragmentación por microangiopatía (p. ej., PTT/SHU, CID): no esperes."],
+["Hematología","micro","drepanocitos","Eritrocitos en forma de hoz:",["Esferocitos","Drepanocitos de enfermedad falciforme","Dacriocitos","Equinocitos"],1,"Media luna u hoz = drepanocito."],
+["Hematología","micro","plaquetas","Plaquetas de 40 000 sin sangrado y este frotis con agregados en la cola. ¿Diagnóstico probable?",["PTI segura","Pseudotrombocitopenia por EDTA: repetir en citrato","Leucemia","CID"],1,"Agregados plaquetarios en el tubo lila engañan al analizador; el frotis lo desenmascara."],
+["Citoquímicos","micro","cilindro-hialino","Molde tubular transparente, casi invisible, en orina concentrada tras ejercicio:",["Cilindro granuloso","Cilindro hialino, puede ser fisiológico","Cristal de oxalato","Hifa"],1,"Hialino transparente: en poca cantidad y contexto de concentración/ejercicio puede ser normal."],
+["Citoquímicos","micro","cilindro-granuloso","Molde tubular lleno de gránulos oscuros:",["Cilindro hialino","Cilindro granuloso: daño tubular","Levadura","Eritrocito dismórfico"],1,"Granuloso oscuro = daño y estasis tubular; localiza el problema en el riñón."],
+["Citoquímicos","micro","cristal-oxalato","Cristales en forma de sobre de carta:",["Ácido úrico","Oxalato de calcio","Cistina","Colesterol"],1,"Sobre con diagonales cruzadas = oxalato de calcio."],
+["Citoquímicos","micro","cristal-urico","Rombos ámbar en orina ácida:",["Oxalato","Ácido úrico","Fosfato triple","Tirosina"],1,"Rombo/barril ámbar = ácido úrico."],
+["Citoquímicos","micro","orina-bacterias","Sedimento con leucocitos y bacterias, paciente con disuria. Patrón de…",["Contaminación segura","Infección urinaria: correlacionar y cultivar","Daño glomerular","Cetoacidosis"],1,"Piuria + bacteriuria + síntomas apoyan infección urinaria; muchas células epiteliales hablarían de contaminación."],
+["Hongos y LCR","micro","pseudohifas","Cadenas de células alargadas con constricciones, como salchichas:",["Hifas de Aspergillus","Pseudohifas de Candida","Bacilos grampositivos","Larva"],1,"Pseudohifa con constricciones en las uniones = Candida en su forma filamentosa."],
+["Hongos y LCR","micro","hifas","Filamentos con tabiques y ramificación en esputo:",["Levaduras","Hifas septadas de hongo filamentoso","Pseudohifas","Fibras de algodón siempre"],1,"Hifa verdadera septada y ramificada orienta a hongos filamentosos; el contexto y cultivo definen género."],
+["Toma de muestras","diag","tubos","¿Qué tubo lleva EDTA y sirve para biometría hemática?",["Azul citrato","Lila EDTA","Gris fluoruro","Verde heparina"],1,"Lila = EDTA: biometría, HbA1c y grupo. Azul es citrato para coagulación; gris fluoruro para glucosa."],
+["Toma de muestras","diag","orden","Ya tomaste hemocultivos y el tubo azul de citrato. ¿Qué sigue en el orden CLSI?",["Lila EDTA","Rojo/dorado de suero","Gris fluoruro","Otro hemocultivo"],1,"Orden: hemocultivos → citrato → suero → heparina → EDTA → fluoruro. Así evitas arrastre de aditivos."],
+["Operaciones básicas","diag","rpbi","Tejido patológico de quirófano. ¿Envase RPBI según NOM-087?",["Bolsa roja","Bolsa amarilla","Contenedor rígido","Basura común"],1,"Patológicos van en bolsa amarilla; no anatómicos y cultivos en roja; punzocortantes en rígido rojo."],
+["Operaciones básicas","diag","rpbi","Aguja usada tras la toma, sin reencapuchar. ¿Dónde va?",["Bolsa amarilla","Bolsa roja","Contenedor rígido rojo de punzocortantes","Drenaje"],2,"Punzocortantes: contenedor rígido rojo, máximo 80 % de llenado."],
+["Toma de muestras","diag","sueros","Potasio alto en el suero rosa-rojo del centro, paciente estable. ¿Conducta?",["Reportar sin comentario","Sospechar falso por hemólisis y repetir sin hemólisis","Corregir con fórmula","Diluir la muestra"],1,"El suero hemolizado libera potasio intracelular. Ictérico es amarillo; lipémico, lechoso."],
+["Inmunología","diag","elisa","En esta placa ELISA sándwich, los pocillos naranja intenso indican…",["Menos analito","Más señal y más analito","Error seguro","Control negativo"],1,"En ELISA sándwich el color crece con el analito; en formatos competitivos la lógica se invierte, por eso importa conocer el formato."],
+["Transfusionales","diag","abo","Anti-A aglutina, anti-B no, anti-D aglutina. Grupo:",["B positivo","A positivo","AB negativo","O positivo"],1,"Aglutinación con anti-A y anti-D, sin anti-B = A positivo."],
+["Transfusionales","diag","abo-matriz","Según el esquema de eritrocitos, ¿y para plasma quién es el donador universal?",["O","AB","A","Rh negativo"],1,"En eritrocitos manda el antígeno (O universal); en plasma mandan los anticuerpos y el universal es AB. Regla inversa."],
+["Bacteriología","diag","antibiograma","Halo amplio alrededor de un disco. ¿Cómo se decide si es sensible?",["Halo grande siempre es sensible","Comparando el diámetro con puntos de corte CLSI/EUCAST vigentes","Por el color del agar","De memoria"],1,"El halo se mide y se interpreta contra tablas vigentes adoptadas por tu laboratorio; no se adivina."],
+["Citoquímicos","diag","tira","Tira con leucocito esterasa y nitritos positivos. Apoya…",["Daño glomerular","Infección urinaria por bacterias reductoras de nitratos","Cetoacidosis","Contaminación segura"],1,"Nitritos positivos indican bacterias que reducen nitratos; su ausencia no descarta infección."],
+["Química clínica","diag","calibracion","Un punto rojo queda lejos de la curva de calibración. ¿Qué haces?",["Ignorarlo y reportar","Detener, investigar causa y recalibrar según procedimiento","Borrar el punto","Cambiar la curva a mano"],1,"Un calibrador fuera de curva invalida la corrida: se investiga antes de reportar pacientes."],
+["Operaciones básicas","diag","levey","Seis controles subiendo del mismo lado de la media sin pasar 2 DE. Es…",["Todo normal","Tendencia/desplazamiento sistemático en desarrollo","Error aleatorio R-4s","Control perfecto"],1,"La repetición del mismo lado (4-1s/10x) detecta sesgo antes del rechazo franco."],
+["Toxicología y marcadores","diag","marcador","Marcador que cae mes a mes tras extirpar el tumor, mismo método. Lectura:",["Recaída segura","Caída compatible con respuesta; seguir vigilancia","Error de laboratorio","Curación garantizada de por vida"],1,"La cinética descendente según vida media apoya respuesta; el marcador acompaña a clínica e imagen."],
+["Toxicología","diag","ventana","¿Qué matriz refleja la exposición más reciente y se relaciona mejor con el efecto?",["Cabello","Orina","Sangre","Uñas"],2,"Sangre: reciente y efecto. Orina: metabolitos por días. Cabello: meses sin momento exacto."],
+["Operaciones básicas","diag","dilucion","La imagen muestra la dilución correcta 1:10. Es…",["1 parte + 10 de diluyente","1 parte de muestra + 9 de diluyente","10 partes de muestra","Mitad y mitad"],1,"1:10 significa 1 parte en 10 totales: 1 + 9."],
+["Operaciones básicas","diag","centrifuga","Rotor con tubos en posiciones opuestas. ¿Por qué así?",["Por estética","Equilibrio por peso: sin vibración ni rotura de tubos","Para centrifugar más rápido","Da igual la posición"],1,"Tubos opuestos equilibran el rotor; el desbalance daña equipo y muestras."]
+];
+function vqVisualHTML(item,uid){
+ if(item[1]==="micro")return `<div class="vqVisual">${microHTML(uid)}<p class="mut" style="margin:8px 0 0">Microscopio de la pregunta: enfoca, cambia de objetivo y arrastra el campo antes de responder. Esquema de estudio, no microfotografía diagnóstica.</p></div>`;
+ return `<div class="vqVisual">${diagSVG(item[2])}</div>`;
+}
+let vqList=[],vqIdx=0,vqScore=0,vqAnswered=false;
+function startVQ(){
+ const mode=document.querySelector("#vqMode").value;
+ vqList=shuffleV(VQ.filter(q=>mode==="todas"||q[1]===mode));
+ vqIdx=0;vqScore=0;drawVQ();
+}
+function drawVQ(){
+ const box=document.querySelector("#vqBox");
+ if(vqIdx>=vqList.length){
+  box.innerHTML=`<div class="feedback"><b>Preguntas visuales terminadas.</b> Aciertos: ${vqScore} de ${vqList.length}. ${vqScore/vqList.length>=.8?"Ojo entrenado: sigue con el modo identificación del laboratorio de microscopios.":"Vuelve al atlas y al comparador con las que fallaste, y repite mañana."}</div><button class="btn" id="vqAgain">Otra ronda visual</button>`;
+  box.querySelector("#vqAgain").onclick=startVQ;
+  document.querySelector("#vqScore").textContent="";return;
+ }
+ const item=vqList[vqIdx];vqAnswered=false;
+ document.querySelector("#vqScore").textContent=`Pregunta visual ${vqIdx+1} de ${vqList.length} · Aciertos ${vqScore}`;
+ box.innerHTML=`<div class="card"><div class="mut">${item[0]} · ${item[1]==="micro"?"🔬 con microscopio":"🖼 con esquema"}</div><p><b>${item[3]}</b></p>${vqVisualHTML(item,"vqMicro")}<div id="vqOpts"></div><div id="vqFeed"></div></div>`;
+ if(item[1]==="micro")initMicro(box.querySelector("#vqMicro"),item[2],{focus:24,obj:10,labeled:false});
+ const opts=box.querySelector("#vqOpts");
+ item[4].forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=()=>{if(vqAnswered)return;vqAnswered=true;const ok=k===item[5];if(ok)vqScore++;
+   [...opts.children].forEach((c,j)=>{c.classList.toggle("right",j===item[5]);c.classList.toggle("wrong",j===k&&!ok)});
+   box.querySelector("#vqFeed").innerHTML=`<div class="feedback">${ok?"✅ <b>Correcto.</b>":"❌ <b>No.</b>"} <b>Claves visuales:</b> ${item[6]}</div><button class="btn" id="vqNext">${vqIdx===vqList.length-1?"Ver resultado":"Siguiente visual →"}</button>`;
+   box.querySelector("#vqNext").onclick=()=>{vqIdx++;drawVQ()};};
+  opts.appendChild(b);});
+}
+/* Insertar el modo visual en el banco de ejercicios */
+const ej=document.querySelector("#ejercicios");
+const vqBlock=document.createElement("div");
+vqBlock.id="preguntasVisuales";
+vqBlock.innerHTML=`<h3>🔬 Preguntas visuales (${VQ.length})</h3>
+<p>El banco ya no es solo texto: aquí cada reactivo trae su campo de microscopio con zoom y enfoque, o su esquema (tubos por color, placa ELISA, aglutinación ABO/Rh, antibiograma, tira reactiva, calibración, RPBI, orden de extracción). Mira primero, responde después: cada retroalimentación te dice las claves visuales que debiste ver.</p>
+<div class="row"><label>Tipo <select id="vqMode" aria-label="Tipo de pregunta visual"><option value="todas">Todas (${VQ.length})</option><option value="micro">Solo microscopio (${VQ.filter(q=>q[1]==="micro").length})</option><option value="diag">Solo esquemas (${VQ.filter(q=>q[1]==="diag").length})</option></select></label>
+<button class="btn" id="vqStart">Empezar preguntas visuales</button><span class="mut" id="vqScore"></span></div>
+<div id="vqBox"></div>`;
+const modoPractica=[...ej.querySelectorAll("h3")].find(h=>h.textContent.includes("Modo práctica"));
+ej.insertBefore(vqBlock,modoPractica);
+vqBlock.querySelector("#vqStart").onclick=startVQ;
+window.__startVQ=startVQ;window.__VQ=VQ;
+
+/* ---------- Esquema grande al abrir cada capítulo ---------- */
+function flowSVG(nodes,label){
+ const w=420,h=nodes.length>4?210:150,perRow=nodes.length>4?3:nodes.length;
+ const rows=Math.ceil(nodes.length/perRow),bw=perRow===3?124:92,bh=54;
+ let inner="";
+ nodes.forEach((n,i)=>{const r=Math.floor(i/perRow),c=i%perRow;
+  const x=perRow===3?14+c*138:10+c*104,y=16+r*(bh+34);
+  inner+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="14" fill="${n[1]}"/><text x="${x+bw/2}" y="${y+24}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${n[0]}</text><text x="${x+bw/2}" y="${y+42}" text-anchor="middle" font-size="10.5" fill="#fff">${n[2]||""}</text>`;
+  if(i<nodes.length-1){const lastInRow=c===perRow-1;
+   if(!lastInRow)inner+=`<text x="${x+bw+7}" y="${y+34}" font-size="18" font-weight="800" fill="currentColor">→</text>`;
+   else inner+=`<text x="${x+bw/2}" y="${y+bh+26}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">↓</text>`;}});
+ return `<svg class="vsvg" viewBox="0 0 ${w} ${16+rows*(bh+34)}" role="img" aria-label="${label}">${inner}</svg>`;
+}
+const CHAPTER_VISUAL={
+cap1:{title:"El proceso total, de un vistazo",svg:()=>flowSVG([["Preanalítica","#5e5ce6","solicitud · toma"],["Analítica","#0071e3","medición · control"],["Postanalítica","#248a3d","validación · informe"],["Calibrar","#b25000","ajusta"],["Controlar","#30b0c7","verifica"],["Avisar","#d70015","valor crítico"]],"Tres fases del examen: preanalítica, analítica y postanalítica, con calibrar, controlar y avisar valores críticos."),
+ cap:"La mayoría de los errores nace en la fase preanalítica. Calibrar ajusta; controlar verifica; el valor crítico se avisa activamente.",slides:["gram-racimo","neutrofilo"]},
+cap2:{title:"Tubos por color y orden de extracción",svg:()=>diagSVG("orden"),
+ cap:"Hemocultivos → citrato (azul) → suero (rojo/dorado) → heparina (verde) → EDTA (lila) → fluoruro (gris). El color manda según la etiqueta del fabricante y tu manual de toma.",slides:[]},
+cap3:{title:"El proceso bacteriológico completo",svg:()=>flowSVG([["Muestra","#248a3d","bien tomada"],["Gram","#5e2a84","primera respuesta"],["Siembra","#b25000","cuadrantes"],["Incubación","#f5a623","atmósfera · tiempo"],["Identificación","#0071e3","bioquímica · MALDI"],["Antibiograma","#d70015","S · I · R"]],"Flujo bacteriológico: muestra, Gram, siembra por cuadrantes, incubación, identificación y antibiograma."),
+ cap:"Sin colonia pura no hay identificación ni antibiograma confiables. Toca una morfología para verla con zoom en el microscopio.",slides:["gram-racimo","gram-cadena","gram-diplococo","gram-bacilo-neg"]},
+cap4:{title:"El ciclo manda: ¿qué estadio sale y por dónde?",svg:()=>flowSVG([["Ambiente","#b25000","huevo · quiste"],["Ingestión","#f5a623","agua · alimentos"],["Intestino/tejido","#248a3d","desarrollo"],["Forma diagnóstica","#0071e3","la que sale"],["Muestra correcta","#5e5ce6","heces · sangre · Graham"]],"Ciclo parasitario: del ambiente a la ingestión, desarrollo, forma diagnóstica y muestra correcta."),
+ cap:"Huevos y quistes en heces, plasmodios en sangre, Enterobius en la región perianal. Toca un huevo para ampliarlo.",slides:["ascaris","trichuris","enterobius","giardia-quiste","ehistolytica","strongyloides"]},
+cap5:{title:"ELISA sándwich y su escala de color",svg:()=>diagSVG("elisa-escala"),
+ cap:"Anticuerpo de captura + antígeno + anticuerpo con enzima: en formato sándwich, más color = más analito. En formato competitivo, al revés.",slides:["lcr-bacteriano","levaduras"]},
+cap6:{title:"Hematopoyesis: dos ramas, tres preguntas",svg:()=>flowSVG([["Célula madre","#5e5ce6","médula ósea"],["Mieloide","#d70015","eritrocitos · granulocitos"],["Linfoide","#0071e3","linfocitos B · T · NK"],["¿No se produce?","#b25000","reticulocitos bajos"],["¿Se destruye?","#f5a623","hemólisis"],["¿Se pierde?","#248a3d","sangrado"]],"Hematopoyesis mieloide y linfoide, y las tres preguntas: no se produce, se destruye o se pierde."),
+ cap:"Ante cualquier línea que falla: ¿no se produce, se destruye o se pierde? Toca una célula para verla con zoom.",slides:["neutrofilo","linfocito","monocito","eosinofilo","basofilo","esquistocitos"]},
+cap7:{title:"EGO: tres miradas, una muestra",svg:()=>diagSVG("tira"),
+ cap:"Físico + tira reactiva + sedimento al microscopio. La tira dice «sangre»; el sedimento dice si hay eritrocitos y si son dismórficos.",slides:["cilindro-hialino","cilindro-granuloso","cristal-oxalato","cristal-urico","orina-bacterias"]},
+cap8:{title:"Compatibilidad ABO: eritrocitos vs plasma",svg:()=>diagSVG("abo-matriz"),
+ cap:"Eritrocitos: O dona a todos, AB recibe de todos. Plasma: exactamente al revés, AB es el universal. Confundir ambas reglas es grave.",slides:["plaquetas"]},
+cap9:{title:"Del analito al órgano: patrones, no números sueltos",svg:()=>flowSVG([["Glucosa/HbA1c","#248a3d","diabetes ADA"],["Riñón","#0071e3","TFG · albuminuria"],["Hígado","#b25000","hepatocelular/colestásico"],["Electrolitos","#5e5ce6","brecha aniónica"],["Ácido-base","#30b0c7","pH · PaCO2 · HCO3"],["Tiroides","#bf5af2","TSH ↔ T4 libre"]],"Mapa de química clínica: glucosa, riñón, hígado, electrolitos, ácido-base y tiroides por patrones."),
+ cap:"Un resultado se interpreta por patrón y contexto, con la preanalítica en mente: hemólisis, ayuno, hora de la muestra.",slides:["orina-eritrocitos"]},
+cap10:{title:"Ventanas de detección y cinética",svg:()=>diagSVG("ventana"),
+ cap:"Sangre refleja efecto reciente; orina, metabolitos por días; cabello, meses. Y un marcador se lee por su tendencia con el mismo método.",slides:["levaduras","pseudohifas"]}
+};
+CH.forEach(c=>{
+ const sec=document.getElementById(c.id);if(!sec)return;
+ const v=CHAPTER_VISUAL[c.id];if(!v)return;
+ const fig=document.createElement("figure");fig.className="vfig";
+ fig.innerHTML=`<h3>🖼 ${v.title}</h3>${v.svg()}<figcaption>${v.cap}</figcaption>`+
+ (v.slides.length?`<div class="stripMini">${v.slides.map(k=>`<button data-goslide="${k}" aria-label="Ver con zoom: ${SLIDES[k][0]}"><span class="thumb">${fieldSVG(k,true)}</span><span>${SLIDES[k][0]}</span></button>`).join("")}</div><p class="mut">Toca cualquier lámina para abrirla en el laboratorio de microscopios con zoom y enfoque.</p>`:"");
+ const objectives=sec.querySelector(".card");
+ if(objectives&&objectives.nextSibling)sec.insertBefore(fig,objectives.nextSibling);else sec.appendChild(fig);
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-goslide]");if(!b)return;
+ go("microscopios");showSlide(b.dataset.goslide,true);
+});
+
+/* ---------- Inicio: microscopio protagonista ---------- */
+const inicio=document.querySelector("#inicio");
+const vhome=document.createElement("div");vhome.className="vhome";
+vhome.innerHTML=`<div class="card" style="margin:0"><b>🔬 Nuevo: laboratorio de microscopios</b>
+<p>${slideKeys.length} láminas para identificar con objetivos 4×/10×/40×/100×, enfoque, desplazamiento y luz; atlas visual, comparador de los que se confunden y modo identificación. Y en el banco, <b>${VQ.length} preguntas visuales</b> con microscopio y esquemas: ya ninguna pregunta va «sin imagen».</p>
+<div class="vbtns"><button class="btn" id="homeLab">Entrar al microscopio</button>
+<button class="btn ghost" id="homeVQ">Preguntas visuales</button></div></div>
+<div>${microHTML("homeMicro")}<p class="mut" style="text-align:center">Pruébalo aquí mismo: sube a 40× o 100×, enfoca y arrastra el campo.</p></div>`;
+const hero=inicio.querySelector(".hero");
+hero.parentNode.insertBefore(vhome,hero.nextSibling);
+initMicro(vhome.querySelector("#homeMicro"),"gram-racimo",{focus:26,obj:10,labeled:false});
+vhome.querySelector("#homeLab").onclick=()=>go("microscopios");
+vhome.querySelector("#homeVQ").onclick=()=>{go("ejercicios");setTimeout(()=>document.querySelector("#preguntasVisuales").scrollIntoView({behavior:"smooth"}),60)};
+
+/* ---------- Navegación destacada ---------- */
+const sideEl=document.querySelector("#sidebar");
+function navBtn(id,ic,col,label,afterId){
+ const b=document.createElement("button");b.className="navbtn";b.dataset.go=id;
+ b.innerHTML=`<span class="ic" style="background:${col}">${ic}</span>${label}`;
+ const after=sideEl.querySelector(`[data-go="${afterId}"]`);
+ if(after)after.after(b);else sideEl.appendChild(b);return b;
+}
+navBtn("microscopios","🔬","#ff375f","Laboratorio de microscopios","ags");
+const vqNav=navBtn("ejercicios","🖼","#f5a623","Preguntas visuales ("+VQ.length+")","ejercicios");
+vqNav.addEventListener("click",()=>setTimeout(()=>document.querySelector("#preguntasVisuales").scrollIntoView({behavior:"smooth"}),80));
+
+/* ---------- Visual en NOM, métodos, simuladores y flashcards ---------- */
+const nom=document.querySelector("#nom");
+const rpbiFig=document.createElement("figure");rpbiFig.className="vfig";
+rpbiFig.innerHTML=`<h3>🖼 RPBI por color (NOM-087)</h3>${diagSVG("rpbi")}<figcaption>Bolsa roja: no anatómicos y cultivos. Bolsa amarilla: patológicos. Contenedor rígido rojo: punzocortantes, sin reencapuchar y máximo al 80 %.</figcaption>`;
+nom.appendChild(rpbiFig);
+const met=document.querySelector("#metodos");
+const metFig=document.createElement("figure");metFig.className="vfig";
+metFig.innerHTML=`<h3>🖼 Aprende mirando: el ciclo visual de esta guía</h3>${flowSVG([["Mira","#0071e3","esquema del capítulo"],["Amplía","#ff375f","zoom y enfoque"],["Identifica","#248a3d","di qué es y por qué"],["Compara","#b25000","los que se confunden"],["Responde","#5e5ce6","pregunta visual"],["Explica","#30b0c7","Feynman en voz alta"]],"Ciclo visual de estudio: mirar, ampliar, identificar, comparar, responder y explicar.")}<figcaption>Como eres visual: cada capítulo abre con esquema, cada lámina se amplía en el microscopio y cada pregunta visual te obliga a decir las claves que viste.</figcaption>`;
+met.appendChild(metFig);
+const simPageEl=document.querySelector("#simuladores");
+const simLead=simPageEl.querySelector(".lead");
+const simBanner=document.createElement("div");simBanner.className="vfig";
+simBanner.innerHTML=`<h3>🔬 ¿Y el microscopio?</h3><p>Además de los diez simuladores por módulo, tienes el <b>laboratorio de microscopios</b> con ${slideKeys.length} láminas, atlas, comparador y modo identificación, y <b>${VQ.length} preguntas visuales</b> en el banco de ejercicios.</p><div class="vbtns"><button class="btn" id="simToLab">Abrir microscopios</button><button class="btn ghost" id="simToVQ">Preguntas visuales</button></div>`;
+simLead.after(simBanner);
+simBanner.querySelector("#simToLab").onclick=()=>go("microscopios");
+simBanner.querySelector("#simToVQ").onclick=()=>{go("ejercicios");setTimeout(()=>document.querySelector("#preguntasVisuales").scrollIntoView({behavior:"smooth"}),60)};
+const flashSec=document.querySelector("#flashcards");
+const flashNote=document.createElement("div");flashNote.className="vfig";
+flashNote.innerHTML=`<h3>🖼 Flashcards con frente visual</h3><p>Las tarjetas de identificación traen su lámina esquemática en el frente: mira la forma antes de leer la pregunta. Toca una para verla con zoom:</p><div class="stripMini">${["gram-racimo","ascaris","neutrofilo","cilindro-granuloso","pseudohifas"].map(k=>`<button data-goslide="${k}" aria-label="Ver con zoom: ${SLIDES[k][0]}"><span class="thumb">${fieldSVG(k,true)}</span><span>${SLIDES[k][0]}</span></button>`).join("")}</div>`;
+flashSec.querySelector(".lead").after(flashNote);
+
+/* ---------- Ilustrar banco actual, casos y flashcards por palabras clave ---------- */
+const KEYWORD_VISUAL=[
+ [/racimo|estafilococo/i,"micro","gram-racimo"],[/cadena|catalasa −|estreptococo/i,"micro","gram-cadena"],
+ [/diplococo|meningococo/i,"micro","gram-diplococo"],[/bacilos gramneg|macconkey/i,"micro","gram-bacilo-neg"],
+ [/ascaris/i,"micro","ascaris"],[/trichuris/i,"micro","trichuris"],[/enterobius|graham/i,"micro","enterobius"],
+ [/giardia/i,"micro","giardia-quiste"],[/histolytica/i,"micro","ehistolytica"],[/strongyloides/i,"micro","strongyloides"],
+ [/malaria|gota gruesa|plasmodium/i,"micro","plasmodium"],[/esquistocito/i,"micro","esquistocitos"],
+ [/pseudotrombocitopenia|agregados plaquetarios/i,"micro","plaquetas"],[/cilindro.*granuloso|gránulos/i,"micro","cilindro-granuloso"],
+ [/cilindro/i,"micro","cilindro-hialino"],[/oxalato/i,"micro","cristal-oxalato"],[/ácido úrico|urato/i,"micro","cristal-urico"],
+ [/eosinofil/i,"micro","eosinofilo"],[/basófilo/i,"micro","basofilo"],[/monocito/i,"micro","monocito"],[/linfocito/i,"micro","linfocito"],
+ [/neutrófilo/i,"micro","neutrofilo"],[/pseudohifa|candida/i,"micro","pseudohifas"],[/levadura/i,"micro","levaduras"],
+ [/orden de extracción|arrastre de edta/i,"diag","orden"],[/tubo lila|edta/i,"diag","tubos"],
+ [/rpbi|punzocortante|bolsa amarilla|bolsa roja/i,"diag","rpbi"],[/hemólisis|hemolizad/i,"diag","sueros"],
+ [/elisa/i,"diag","elisa"],[/coombs|grupo sanguíneo|grupo y rh|\babo\b|plasma universal|donador universal/i,"diag","abo-matriz"],
+ [/\bhalo\b|antibiograma|kirby/i,"diag","antibiograma"],[/\btira\b|nitritos|leucocito esterasa/i,"diag","tira"],
+ [/levey|westgard|control.*media|tendencia/i,"diag","levey"],[/calibra/i,"diag","calibracion"],
+ [/marcador|cea|ca 19|ca 125|psa/i,"diag","marcador"],[/ventana de detección|tamizaje de drogas|confirmación.*cromatograf/i,"diag","ventana"],
+ [/dilución 1:10/i,"diag","dilucion"],[/centrífuga|rotor/i,"diag","centrifuga"]
+];
+function keywordVisualHTML(text,caption){
+ for(const [re,type,key] of KEYWORD_VISUAL){
+  if(re.test(text)){
+   if(type==="micro")return `<figure class="miniFig"><span class="thumb">${fieldSVG(key,false)}</span><figcaption>${caption||"Esquema de estudio relacionado: obsérvalo antes de responder."}</figcaption></figure>`;
+   return `<div class="vqVisual">${diagSVG(key)}</div>`;
+  }
+ }
+ return "";
+}
+window.quizVisualHTML=function(q){return keywordVisualHTML(q[0]+" "+q[1].join(" "),"Esquema relacionado con la pregunta: míralo antes de elegir.")};
+window.flashVisualHTML=function(f){return keywordVisualHTML(f[0],"Mira la forma y di qué es antes de voltear.")};
+/* Casos: mini-esquema del dato clave */
+document.querySelectorAll("#cases details").forEach(d=>{
+ const html=keywordVisualHTML(d.textContent,"Dato clave en esquema: míralo antes de abrir la explicación.");
+ if(html){const wrap=document.createElement("div");wrap.innerHTML=html;d.insertBefore(wrap,d.querySelector("p"));}
+});
+/* Redibujar flashcards para que la primera ya traiga visual */
+if(typeof drawFlash==="function")drawFlash();
+})();
+
 </script>
 </body>
 </html>
