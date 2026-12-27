@@ -116,6 +116,17 @@ select{max-width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(-
  th,td{padding:8px 7px}
  table{font-size:13.5px}
 }
+
+/* Pulido 27 dic 2026 — referencias: godly/Recent, landdding, cta.gallery, motionin.design */
+html{scroll-behavior:smooth}
+::selection{background:rgba(88,101,242,.35)}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,opacity .18s ease}
+@media(hover:hover){button:hover{transform:translateY(-1px)}}
+button:active{transform:translateY(0) scale(.985)}
+:focus-visible{outline:2px solid #5865f2;outline-offset:2px;border-radius:6px}
+img{max-width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
