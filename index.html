@@ -116,17 +116,6 @@ select{max-width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(-
  th,td{padding:8px 7px}
  table{font-size:13.5px}
 }
-
-/* Pulido 27 dic 2026 — referencias: godly/Recent, landdding, cta.gallery, motionin.design */
-html{scroll-behavior:smooth}
-::selection{background:rgba(88,101,242,.35)}
-button,a,[role=button]{-webkit-tap-highlight-color:transparent}
-button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,opacity .18s ease}
-@media(hover:hover){button:hover{transform:translateY(-1px)}}
-button:active{transform:translateY(0) scale(.985)}
-:focus-visible{outline:2px solid #5865f2;outline-offset:2px;border-radius:6px}
-img{max-width:100%;height:auto}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -145,7 +134,7 @@ img{max-width:100%;height:auto}
 <section class="page on" id="inicio" data-title="Inicio y ruta de estudio">
 <div class="hero"><div class="k">Estudio propio · México · Fuentes verificadas el 18 de diciembre de 2026</div>
 <h2>Entender el laboratorio, no solo memorizarlo</h2>
-<p class="lead">Diez capítulos que van desde cómo se toma una muestra hasta cómo se interpreta un marcador tumoral, con normas oficiales mexicanas, lecturas confiables, 120 preguntas de razonamiento, casos, cálculos y 100 flashcards. Está pensada para estudiar con calma y volver a ella, no para un examen de mañana.</p></div>
+<p class="lead">Diez capítulos que van desde cómo se toma una muestra hasta cómo se interpreta un marcador tumoral, con normas oficiales mexicanas, lecturas confiables, 120 preguntas de razonamiento, casos, cálculos, 100 flashcards y el <b>Atlas Visual de Análisis Clínicos</b> completo: 170 mapas interactivos en 14 módulos. Está pensada para estudiar con calma y volver a ella, no para un examen de mañana.</p></div>
 <div class="note warn"><b>Antes de empezar:</b> esto es material de estudio. No sustituye los procedimientos de tu institución, las instrucciones del fabricante de cada reactivo o equipo, ni el juicio clínico. Los intervalos de referencia dependen del método, la edad, el sexo y la población: aquí los valores se presentan como conceptos generales y siempre debes contrastarlos con el reporte y el método de tu laboratorio.</div>
 <h3>Cómo usar cada sesión (45–70 minutos)</h3>
 <div class="flow"><span>1 · Lee activamente</span><em>→</em><span>2 · Dibuja un mapa</span><em>→</em><span>3 · Resuelve ejercicios</span><em>→</em><span>4 · Flashcards</span><em>→</em><span>5 · Explica en voz alta</span></div>
@@ -1738,6 +1727,490 @@ document.querySelectorAll("#cases details").forEach(d=>{
 });
 /* Redibujar flashcards para que la primera ya traiga visual */
 if(typeof drawFlash==="function")drawFlash();
+})();
+
+</script>
+<script>
+const ATLAS_MODULES=["Toma de muestras", "Tubos de recolección", "Hematología", "Coagulación", "Uroanálisis", "Bioquímica clínica", "Microbiología", "Parasitología", "Inmunología", "Bioseguridad", "Control de calidad", "Endocrinología", "Líquidos biológicos", "Banco de sangre"];
+const ATLAS_COVERS=[4, 12, 16, 39, 49, 61, 103, 118, 127, 148, 150, 161, 178, 183];
+const ATLAS_MAPS=[[5,"Preparación del paciente",1],[6,"Selección de la vena",1],[7,"Tipos de muestras biológicas",1],[8,"Sangre total vs plasma vs suero",1],[9,"Hemólisis vs Lipemia vs Ictericia",1],[10,"Muestra adecuada vs muestra rechazada",1],[11,"Punción capilar vs punción venosa",1],[13,"Orden de los tubos",2],[14,"Aditivos de los tubos",2],[15,"Anticoagulantes",2],[17,"Hematología: visión general",3],[18,"Hemograma: visión general",3],[19,"Índices hematimétricos",3],[20,"Eritrocitos",3],[21,"Morfología eritrocitaria",3],[22,"Reticulocitos",3],[23,"Leucocitos",3],[24,"Granulocitos vs agranulocitos",3],[25,"¿Monocito o linfocito?",3],[26,"Conteo diferencial de leucocitos",3],[27,"Alteraciones del leucograma",3],[28,"Plaquetas",3],[29,"Frotis de sangre periférica",3],[30,"Anemias",3],[31,"Velocidad de sedimentación globular (VSG)",3],[32,"Ferritina, transferrina y saturación",3],[33,"Hierro sérico vs Ferritina vs TIBC",3],[34,"Ferritina sérica",3],[35,"Transferrina y saturación de transferrina",3],[36,"Vitamina B12 vs Ácido fólico",3],[37,"Carboxihemoglobina vs Metahemoglobina",3],[38,"Talasemias vs anemia falciforme",3],[40,"Hemostasia: visión general",4],[41,"Cascada de la coagulación",4],[42,"TTPa",4],[43,"TP e INR",4],[44,"TP vs TTPa",4],[45,"Dímero D",4],[46,"Prueba de mezcla 1:1",4],[47,"Perfil de von Willebrand",4],[48,"Tiempo de trombina vs Tiempo de reptilasa",4],[50,"Recolección de orina",5],[51,"Sedimento urinario",5],[52,"Tipos de Muestras de Orina",5],[53,"Examen Físico y Químico de la Orina",5],[54,"Proteínas en Orina",5],[55,"Glucosa y Cetonas en Orina",5],[56,"Cilindros Urinarios: Visión General",5],[57,"Cristales Urinarios: Visión General",5],[58,"Tira Reactiva de Orina",5],[59,"Microalbuminuria y relación albúmina/creatinina",5],[60,"Proteinuria de 24 horas vs RAC",5],[62,"Bioquímica clínica: visión general",6],[63,"Glucosa",6],[64,"Función renal: urea y creatinina",6],[65,"Perfil hepático",6],[66,"Perfil lipídico",6],[67,"Electrolitos: visión general",6],[68,"Sodio vs potasio",6],[69,"Proteínas totales y albúmina",6],[70,"Bilirrubina",6],[71,"Enzimas clínicas",6],[72,"Marcadores cardíacos",6],[73,"ALT/TGP vs AST/TGO",6],[74,"Bilirrubina Total, Directa e Indirecta",6],[75,"Función Renal: Urea y Creatinina",6],[76,"Glucosa: Interpretación Básica",6],[77,"Hemoglobina Glicada (HbA1c)",6],[78,"Electrolitos: Sodio, Potasio y Cloro",6],[79,"Equilibrio Ácido-Base: Visión General",6],[80,"Electroforesis de proteínas séricas",6],[81,"Gasometría arterial",6],[82,"Perfil renal",6],[83,"CK-MB vs Troponina",6],[84,"Amilasa vs Lipasa",6],[85,"Sodio, potasio y cloro",6],[86,"Fósforo sérico",6],[87,"Cistatina C vs Creatinina",6],[88,"BNP vs NT-proBNP",6],[89,"Osmolalidad sérica vs osmolalidad urinaria",6],[90,"Depuración de creatinina",6],[91,"Calcio total vs calcio ionizado",6],[92,"Magnesio sérico",6],[93,"Ácido úrico sérico",6],[94,"Fosfatasa alcalina vs GGT",6],[95,"Albúmina sérica",6],[96,"Proteínas totales y relación A/G",6],[97,"LDH",6],[98,"CK total",6],[99,"Calcio vs Fósforo",6],[100,"Urea vs Creatinina",6],[101,"Troponina I vs Troponina T",6],[102,"Calprotectina fecal",6],[104,"Microbiología: visión general",7],[105,"Cultivo Microbiológico",7],[106,"Medios de Cultivo",7],[107,"Antibiograma: Visión General",7],[108,"Cocos Gram Positivos vs Gram Negativos",7],[109,"Bacilos Gram Positivos vs Gram Negativos",7],[110,"Bacterias Gram Positivas: Pared Celular",7],[111,"Bacterias Gram Negativas: Pared Celular",7],[112,"Hemólisis en Agar Sangre",7],[113,"Hemocultivo",7],[114,"Urocultivo",7],[115,"Coprocultivo",7],[116,"Puntaje de Nugent",7],[117,"Baciloscopia y tinción de Ziehl-Neelsen",7],[119,"Parasitología: visión general",8],[120,"Parásitos Intestinales: Visión General",8],[121,"Protozoos Intestinales",8],[122,"Ciclo de Vida de los Parásitos",8],[123,"Nematodos vs Cestodos vs Trematodos",8],[124,"Examen general de heces",8],[125,"Gota gruesa vs Frotis delgado",8],[126,"Enfermedad de Chagas",8],[128,"Inmunología: visión general",9],[129,"Antígeno vs Anticuerpo",9],[130,"Inmunidad Innata vs Adaptativa",9],[131,"Inmunoglobulinas: Visión General",9],[132,"IgG vs IgM",9],[133,"Serología: Visión General",9],[134,"ELISA: Visión General",9],[135,"Pruebas Rápidas: Inmunocromatografía",9],[136,"Sistema del Complemento",9],[137,"Hipersensibilidad: Tipos I, II, III y IV",9],[138,"Autoanticuerpos: Visión General",9],[139,"Proteína C reactiva vs Procalcitonina",9],[140,"VDRL vs pruebas treponémicas",9],[141,"Hepatitis B: marcadores serológicos",9],[142,"VIH: tamizaje y confirmación",9],[143,"Factor reumatoide vs Anti-CCP",9],[144,"Látex vs ELISA vs Quimioluminiscencia",9],[145,"CA-125",9],[146,"Complemento C3 vs C4",9],[147,"ASO vs Anti-DNasa B",9],[149,"Residuos laboratoriales",10],[151,"Control de calidad en el laboratorio",11],[152,"Precisión vs exactitud",11],[153,"Error aleatorio vs error sistemático",11],[154,"Control Interno vs Control Externo de Calidad",11],[155,"Curva de Levey-Jennings",11],[156,"Calibración vs Control de calidad",11],[157,"Reglas de Westgard",11],[158,"Intervalo de referencia vs Punto de corte",11],[159,"VPP vs VPN",11],[160,"Sensibilidad vs Especificidad",11],[162,"Hemoglobina glicosilada (HbA1c)",12],[163,"Perfil tiroideo",12],[164,"hCG cualitativa vs cuantitativa",12],[165,"Curva de tolerancia oral a la glucosa",12],[166,"Cortisol sérico",12],[167,"Prolactina",12],[168,"Vitamina D (25-OH vitamina D)",12],[169,"Hormona paratiroidea (PTH)",12],[170,"ACTH",12],[171,"Renina vs Aldosterona",12],[172,"FSH vs LH",12],[173,"Testosterona total vs libre",12],[174,"Estradiol vs Progesterona",12],[175,"Calcitonina",12],[176,"Insulina vs Péptido C",12],[177,"HOMA-IR",12],[179,"Líquido cefalorraquídeo (LCR)",13],[180,"Líquido pleural",13],[181,"Espermograma: visión general",13],[182,"Líquido sinovial",13],[184,"Sistema ABO y factor Rh",14],[185,"Coombs directo vs Coombs indirecto",14],[186,"Hemocomponentes",14],[187,"Pruebas cruzadas",14]];
+/* ===== Atlas Visual de Análisis Clínicos: 170 mapas interactivos ===== */
+(function(){
+"use strict";
+const $a=s=>document.querySelector(s), $$a=s=>[...document.querySelectorAll(s)];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const escA=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MOD_COL=["#0071e3","#d70015","#bf5af2","#ff375f","#64d2ff","#30b0c7","#248a3d","#b25000","#5e5ce6","#f5a623","#0a84ff","#e84393","#00a8a8","#c0392b"];
+const MOD_IC=["🩸","🧪","🔴","🩹","💧","⚗️","🦠","🪱","🛡️","☣️","📈","🧬","🧫","❤️"];
+const maps=ATLAS_MAPS.map(m=>({page:m[0],title:m[1],mod:m[2]}));
+const byPage={}; maps.forEach((m,i)=>{m.idx=i;byPage[m.page]=m;});
+const modMaps=n=>maps.filter(m=>m.mod===n);
+
+/* ---------- Carga perezosa de imágenes por módulo ---------- */
+const ATLAS_BASE=(location.hostname.endsWith("github.io")?"atlas/":"https://enriquemarco077-svg.github.io/guia-laboratorio-clinico/atlas/");
+const modFiles=n=>n===6?["modulo-06-1.js","modulo-06-2.js","modulo-06-3.js"]:["modulo-"+String(n).padStart(2,"0")+".js"];
+const modVar=(n,f)=>n===6?"ATLAS_MOD_6_"+f.slice(-4,-3):"ATLAS_MOD_"+n;
+const modPromises={}, modData={}, blobCache={};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.async=true;
+ s.onload=()=>res();s.onerror=()=>{s.remove();rej(new Error("No se pudo cargar "+src));};document.head.appendChild(s);});}
+function loadModule(n){
+ if(modData[n])return Promise.resolve(modData[n]);
+ if(modPromises[n])return modPromises[n];
+ modPromises[n]=Promise.all(modFiles(n).map(f=>loadScript(ATLAS_BASE+f).then(()=>window[modVar(n,f)]||{})))
+  .then(parts=>{const merged={};parts.forEach(p=>Object.assign(merged,p));modData[n]=merged;return merged;})
+  .catch(e=>{delete modPromises[n];throw e;});
+ return modPromises[n];
+}
+function pageModule(page){const m=byPage[page];if(m)return m.mod;
+ const ci=ATLAS_COVERS.indexOf(page);return ci>=0?ci+1:null;}
+function imageURL(page){
+ if(blobCache[page])return Promise.resolve(blobCache[page]);
+ const n=pageModule(page);if(!n)return Promise.reject(new Error("Página fuera del atlas"));
+ return loadModule(n).then(data=>{
+  const b64=data[String(page)];if(!b64)throw new Error("Imagen no encontrada (pág. "+page+")");
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
+  blobCache[page]=url;return url;});
+}
+
+/* ---------- Avance guardado ---------- */
+const LS_ATLAS="guia-lab-clinico:atlas-estudiados:v1";
+let studied=new Set();
+try{const raw=localStorage.getItem(LS_ATLAS);if(raw)studied=new Set(JSON.parse(raw));}catch(e){}
+function saveStudied(){try{localStorage.setItem(LS_ATLAS,JSON.stringify([...studied]));}catch(e){}}
+function toggleStudied(page){studied.has(page)?studied.delete(page):studied.add(page);saveStudied();refreshProgress();syncStudiedUI();}
+
+/* ---------- Estilos ---------- */
+const st=document.createElement("style");
+st.textContent=`
+.atlasHero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0}
+@media(min-width:700px){.atlasHero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}}
+.atlasCover{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:180px;display:grid;place-items:center}
+.atlasCover img{width:100%;height:auto;display:block}
+.atlasBar{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;margin:8px 0}
+.atlasBar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));border-radius:999px;transition:width .3s}
+.atlasTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.atlasTools input[type=search]{flex:1 1 220px;min-width:0;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;font-size:16px}
+.atlasChips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.atlasGrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr));gap:12px;margin:14px 0;align-items:start}
+@media(max-width:460px){.atlasGrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.mapCard{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:9px;min-width:0}
+.mapCard.done{border-color:var(--ok)}
+.mapThumb{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.mapPh{aspect-ratio:4/3;border-radius:11px;display:grid;place-items:center;text-align:center;padding:12px;color:#fff;font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:break-word}
+.mapThumb img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:11px;display:block;background:var(--chip)}
+.mapCard b{display:block;margin-top:8px;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
+.mapCard .meta{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+.mapDoneBtn{margin-top:8px;width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:650;font-size:13.5px}
+.mapDoneBtn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.modHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px}
+.modHead .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+.modHead h3{margin:0;font-size:19px;flex:1 1 auto;min-width:0}
+.modHead .mut{flex:1 1 100%}
+.modCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:11px;margin:14px 0}
+@media(max-width:460px){.modCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modCard{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);min-width:0;min-height:44px}
+.modCard:hover{border-color:var(--acc)}
+.modCard .dot{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:8px}
+.modCard b{display:block;font-size:15.5px;line-height:1.3;overflow-wrap:break-word}
+.modCard span{color:var(--mut);font-size:13px}
+.viewer{position:fixed;inset:0;z-index:90;background:#08080c;color:#f5f5f7;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.viewerTop{display:flex;gap:8px;align-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 12px 8px;flex-wrap:wrap}
+.viewerTop .vt{flex:1 1 180px;min-width:0}
+.viewerTop .vt b{display:block;font-size:16.5px;line-height:1.3;overflow-wrap:break-word}
+.viewerTop .vt span{color:#c7c7cc;font-size:13px}
+.vbtn{min-height:44px;min-width:44px;border-radius:11px;border:1.5px solid #48484a;background:#2c2c2e;color:#f5f5f7;font-weight:750;padding:8px 12px;font-size:15px}
+.vbtn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.viewerStage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+.viewerStage:active{cursor:grabbing}
+.viewerStage img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+.viewerMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#e5e5ea}
+.viewerBottom{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-wrap:wrap}
+.viewerBottom .mut{color:#c7c7cc}
+.retoWrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:220px;display:grid;place-items:center}
+.retoWrap img{width:100%;height:auto;display:block}
+.retoHide{position:absolute;top:0;left:0;right:0;height:15%;min-height:52px;background:linear-gradient(180deg,#1c1c2e 78%,transparent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;padding:8px;text-align:center}
+.compGrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0}
+@media(min-width:760px){.compGrid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.compPane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.compPane select{width:100%;margin-bottom:10px}
+.compStage{position:relative;overflow:hidden;border-radius:12px;background:var(--chip);aspect-ratio:4/3;touch-action:none;cursor:grab}
+.compStage img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+.compStage .viewerMsg{color:var(--mut)}
+.chapAtlas{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.chapAtlas h3{margin-top:0}
+.mapChips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.mapChips button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 13px;font-weight:600;font-size:13.5px;text-align:left}
+.mapChips button.done{border-color:var(--ok)}
+`;
+document.head.appendChild(st);
+
+/* ---------- Sección Atlas ---------- */
+const sec=document.createElement("section");
+sec.className="page";sec.id="atlas";sec.dataset.title="Atlas visual de análisis clínicos";
+sec.innerHTML=`
+<div class="hero"><div class="k">Atlas Visual de Análisis Clínicos · 14 módulos · 170 mapas</div>
+<h2>Atlas visual: todos los mapas, interactivos</h2>
+<p class="lead">Cada mapa del manual en una página: búscalo por tema, ábrelo a pantalla completa con zoom, compáralo con el que se confunde, márcalo como estudiado y ponte a prueba en el modo reto.</p></div>
+<div class="card" style="margin:0">
+<b>Tu avance en el atlas</b> <span class="mut" id="atlasProgTxt"></span>
+<div class="atlasBar"><i id="atlasProgBar" style="width:0%"></i></div>
+<div class="vbtns">
+<button class="btn" id="atlasRetoBtn">🎯 Modo reto visual</button>
+<button class="btn ghost" id="atlasCompBtn">⚖️ Comparador de mapas</button>
+<button class="btn ghost" id="atlasRandomBtn">🎲 Mapa al azar</button>
+</div>
+<p class="mut" style="margin:0">Atlas Visual de Análisis Clínicos — mapas del manual de Kike, integrados a su guía.</p>
+</div>
+<div class="atlasTools">
+<input type="search" id="atlasSearch" placeholder="Buscar mapa: anticoagulantes, TP vs TTPa, cilindros…" aria-label="Buscar mapa del atlas">
+</div>
+<div class="atlasChips" id="atlasStatusChips" role="group" aria-label="Filtrar por avance">
+<button class="chipbtn on" data-status="all">Todos</button>
+<button class="chipbtn" data-status="pending">Solo no estudiados</button>
+<button class="chipbtn" data-status="done">Solo estudiados</button>
+</div>
+<div class="atlasChips" id="atlasModChips" role="group" aria-label="Filtrar por módulo"></div>
+<p class="mut" id="atlasCount" aria-live="polite"></p>
+<div id="atlasBody"></div>
+<h3>🎯 Modo reto visual</h3>
+<p>Te muestro un mapa con el título tapado. Mira la estructura, las comparaciones y los datos: ¿de qué tema es? Razonar la imagen vale más que memorizar el título.</p>
+<div class="row"><label>Módulo del reto <select id="retoMod"><option value="0">Todos los módulos</option></select></label>
+<button class="btn" id="retoStart">Empezar reto</button><span class="mut" id="retoScore"></span></div>
+<div id="retoBox"></div>
+<h3>⚖️ Comparador de mapas</h3>
+<p>Elige dos mapas y míralos lado a lado (en el teléfono, uno bajo el otro). Ideal para los «vs» y para contrastar pruebas que se confunden. Cada uno tiene su zoom: botones, doble toque y arrastre.</p>
+<div class="vbtns" id="compPresets"></div>
+<div class="compGrid2">
+<div class="compPane"><label><b>Mapa A</b><select id="compSelA" aria-label="Primer mapa a comparar"></select></label>
+<div class="compStage" id="compStageA"><div class="viewerMsg">Elige un mapa para cargarlo.</div></div>
+<div class="vbtns"><button class="btn ghost" data-compzoom="A:-1" aria-label="Alejar mapa A">−</button><button class="btn ghost" data-compzoom="A:1">＋ Zoom</button><button class="btn ghost" data-compopen="A">Pantalla completa</button></div></div>
+<div class="compPane"><label><b>Mapa B</b><select id="compSelB" aria-label="Segundo mapa a comparar"></select></label>
+<div class="compStage" id="compStageB"><div class="viewerMsg">Elige un mapa para cargarlo.</div></div>
+<div class="vbtns"><button class="btn ghost" data-compzoom="B:-1" aria-label="Alejar mapa B">−</button><button class="btn ghost" data-compzoom="B:1">＋ Zoom</button><button class="btn ghost" data-compopen="B">Pantalla completa</button></div></div>
+</div>
+<div class="note">Los mapas son material de estudio: los valores de referencia dependen del método y de tu laboratorio. Contrasta siempre con el procedimiento de tu institución y las normas vigentes en México.</div>`;
+document.querySelector("#main").appendChild(sec);
+
+/* ---------- Estado y render de la galería ---------- */
+let fMod=0,fQuery="",fStatus="all";
+const body=$a("#atlasBody"),countEl=$a("#atlasCount");
+function filtered(){const q=norm(fQuery.trim());
+ return maps.filter(m=>(!fMod||m.mod===fMod)
+  &&(fStatus==="all"||(fStatus==="done")===studied.has(m.page))
+  &&(!q||norm(m.title).includes(q)||norm(ATLAS_MODULES[m.mod-1]).includes(q)));}
+function cardHTML(m){const done=studied.has(m.page);
+ return `<div class="mapCard${done?" done":""}" data-card="${m.page}">
+ <button class="mapThumb" data-openmap="${m.page}" aria-label="Abrir mapa: ${escA(m.title)}">
+ <span class="mapPh" data-ph="${m.page}" style="background:linear-gradient(150deg,${MOD_COL[m.mod-1]},#1c1c2e)">${MOD_IC[m.mod-1]}<br>${escA(m.title)}</span>
+ <b>${escA(m.title)}</b><span class="meta">${escA(ATLAS_MODULES[m.mod-1])} · pág. ${m.page}</span></button>
+ <button class="mapDoneBtn${done?" on":""}" data-done="${m.page}" aria-pressed="${done}">${done?"✓ Estudiado":"Marcar estudiado"}</button></div>`;}
+function hydrateThumbs(list){
+ const mods=[...new Set(list.map(m=>m.mod))];
+ if(mods.length>2)return; /* no descargar medio atlas: miniaturas al filtrar/buscar */
+ mods.forEach(n=>loadModule(n).then(()=>{
+  list.filter(m=>m.mod===n).forEach(m=>{const ph=body.querySelector(`[data-ph="${m.page}"]`);if(!ph)return;
+   imageURL(m.page).then(url=>{const img=document.createElement("img");img.src=url;img.alt="Mapa visual: "+m.title;img.loading="lazy";ph.replaceWith(img);}).catch(()=>{});});
+ }).catch(()=>showLoadError(n)));}
+function showLoadError(n){
+ if(body.querySelector(`[data-loaderr="${n}"]`))return;
+ const d=document.createElement("div");d.className="feedback";d.dataset.loaderr=n;
+ d.innerHTML=`No se pudo cargar el módulo ${n} (${escA(ATLAS_MODULES[n-1])}). Revisa tu conexión. <button class="btn" data-retry="${n}">Reintentar</button>`;
+ body.prepend(d);}
+function renderAtlas(){
+ const list=filtered();
+ countEl.textContent=list.length+" de 170 mapas"+(fMod?" · "+ATLAS_MODULES[fMod-1]:"")+(fQuery?" · «"+fQuery+"»":"");
+ if(!list.length){body.innerHTML=`<div class="feedback">Ningún mapa coincide. Prueba con otra palabra o quita filtros.</div>`;return;}
+ let html="";
+ if(fMod){
+  const n=fMod,done=modMaps(n).filter(m=>studied.has(m.page)).length,total=modMaps(n).length;
+  html+=`<div class="atlasHero"><div class="atlasCover" id="atlasCoverBox"><div class="viewerMsg" style="position:static;color:var(--mut)">Cargando portada de ${escA(ATLAS_MODULES[n-1])}…</div></div>
+  <div><h3 style="margin-top:0">${MOD_IC[n-1]} Módulo ${n}: ${escA(ATLAS_MODULES[n-1])}</h3>
+  <p class="mut">${total} mapas · ${done} estudiados</p>
+  <div class="atlasBar"><i style="width:${total?done/total*100:0}%"></i></div>
+  <div class="vbtns"><button class="btn" data-openmap="${ATLAS_COVERS[n-1]}">Ver portada completa</button>
+  <button class="btn ghost" id="atlasAllMods">← Todos los módulos</button></div></div></div>`;
+  html+=`<div class="atlasGrid2">${list.map(cardHTML).join("")}</div>`;
+ }else if(fQuery||fStatus!=="all"){
+  html+=`<div class="atlasGrid2">${list.map(cardHTML).join("")}</div>`;
+ }else{
+  html+=`<h3>Los 14 módulos</h3><div class="modCards">`+ATLAS_MODULES.map((name,i)=>{const n=i+1,total=modMaps(n).length,done=modMaps(n).filter(m=>studied.has(m.page)).length;
+   return `<button class="modCard" data-gomod="${n}"><span class="dot" style="background:${MOD_COL[i]}">${MOD_IC[i]}</span><b>${n}. ${escA(name)}</b><span>${total} mapas · ${done} estudiados</span><span class="atlasBar" style="display:block"><i style="width:${total?done/total*100:0}%"></i></span></button>`;}).join("")+`</div>`;
+  let lastMod=0;
+  list.forEach(m=>{if(m.mod!==lastMod){lastMod=m.mod;
+    if(lastMod>1)html+=`</div>`;
+    const total=modMaps(m.mod).length,done=modMaps(m.mod).filter(x=>studied.has(x.page)).length;
+    html+=`<div class="modHead"><span class="dot" style="background:${MOD_COL[m.mod-1]}">${MOD_IC[m.mod-1]}</span><h3>Módulo ${m.mod}: ${escA(ATLAS_MODULES[m.mod-1])}</h3>
+    <button class="btn ghost" data-openmap="${ATLAS_COVERS[m.mod-1]}">Portada</button>
+    <span class="mut">${total} mapas · ${done} estudiados · toca un mapa para verlo con zoom</span></div><div class="atlasGrid2">`;}
+   html+=cardHTML(m);});
+  html+=`</div>`;
+ }
+ body.innerHTML=html;
+ const allBtn=$a("#atlasAllMods");if(allBtn)allBtn.onclick=()=>setMod(0);
+ if(fMod){const n=fMod;imageURL(ATLAS_COVERS[n-1]).then(url=>{const box=$a("#atlasCoverBox");
+   if(box)box.innerHTML=`<img src="${url}" alt="Portada del módulo ${escA(ATLAS_MODULES[n-1])}">`;})
+  .catch(()=>{const box=$a("#atlasCoverBox");if(box)box.innerHTML=`<div class="feedback">No se pudo cargar la portada. <button class="btn" data-retry="${n}">Reintentar</button></div>`;});}
+ hydrateThumbs(list);
+}
+function setMod(n){fMod=n;fQuery="";const si=$a("#atlasSearch");if(si)si.value="";
+ $$a("#atlasModChips .chipbtn").forEach(b=>b.classList.toggle("on",+b.dataset.mod===n));
+ renderAtlas();}
+const chipsBox=$a("#atlasModChips");
+chipsBox.innerHTML=`<button class="chipbtn on" data-mod="0">Todos (170)</button>`+
+ ATLAS_MODULES.map((name,i)=>`<button class="chipbtn" data-mod="${i+1}">${MOD_IC[i]} ${escA(name)} (${modMaps(i+1).length})</button>`).join("");
+chipsBox.addEventListener("click",e=>{const b=e.target.closest("[data-mod]");if(b)setMod(+b.dataset.mod);});
+$a("#atlasStatusChips").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;
+ fStatus=b.dataset.status;$$a("#atlasStatusChips .chipbtn").forEach(x=>x.classList.toggle("on",x===b));renderAtlas();});
+let searchTimer=null;
+$a("#atlasSearch").addEventListener("input",e=>{clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>{fQuery=e.target.value;renderAtlas();},160);});
+body.addEventListener("click",e=>{
+ const g=e.target.closest("[data-gomod]");if(g){setMod(+g.dataset.gomod);sec.scrollIntoView({behavior:"smooth"});return;}
+ const r=e.target.closest("[data-retry]");if(r){delete modPromises[+r.dataset.retry];renderAtlas();return;}
+ const d=e.target.closest("[data-done]");if(d){toggleStudied(+d.dataset.done);return;}
+ const o=e.target.closest("[data-openmap]");if(o)openViewer(+o.dataset.openmap);});
+function refreshProgress(){
+ const done=maps.filter(m=>studied.has(m.page)).length;
+ $a("#atlasProgTxt").textContent="· "+done+" de 170 mapas estudiados ("+Math.round(done/170*100)+" %)";
+ $a("#atlasProgBar").style.width=(done/170*100)+"%";}
+function syncStudiedUI(){
+ $$a("[data-card]").forEach(c=>{const page=+c.dataset.card,done=studied.has(page);
+  c.classList.toggle("done",done);
+  const b=c.querySelector("[data-done]");if(b){b.classList.toggle("on",done);b.setAttribute("aria-pressed",done);b.textContent=done?"✓ Estudiado":"Marcar estudiado";}});
+ $$a(".mapChips button[data-openmap]").forEach(b=>b.classList.toggle("done",studied.has(+b.dataset.openmap)));
+ if(viewerPage&&byPage[viewerPage])syncViewerDone();
+ if(fStatus!=="all")renderAtlas();}
+
+/* ---------- Visor a pantalla completa con zoom ---------- */
+const viewer=document.createElement("div");viewer.className="viewer";viewer.setAttribute("role","dialog");
+viewer.setAttribute("aria-modal","true");viewer.setAttribute("aria-label","Visor de mapa del atlas");
+viewer.innerHTML=`
+<div class="viewerTop"><div class="vt"><b id="vTitle"></b><span id="vMeta"></span></div>
+<button class="vbtn" id="vDone">Marcar estudiado</button>
+<button class="vbtn" id="vZoomOut" aria-label="Alejar">−</button>
+<button class="vbtn" id="vZoomIn" aria-label="Acercar">＋</button>
+<button class="vbtn" id="vReset">Ajustar</button>
+<button class="vbtn" id="vClose" aria-label="Cerrar visor">✕ Cerrar</button></div>
+<div class="viewerStage" id="vStage"><div class="viewerMsg" id="vMsg">Cargando mapa…</div><img id="vImg" alt="" draggable="false" hidden></div>
+<div class="viewerBottom"><button class="vbtn" id="vPrev">← Anterior</button>
+<span class="mut" id="vCount"></span>
+<button class="vbtn" id="vNext">Siguiente →</button></div>`;
+document.body.appendChild(viewer);
+let viewerPage=null,view={s:1,x:0,y:0,base:1};
+const vStage=$a("#vStage"),vImg=$a("#vImg"),vMsg=$a("#vMsg");
+function applyView(){vImg.style.transform=`translate(-50%,-50%) translate(${view.x}px,${view.y}px) scale(${view.base*view.s})`;}
+function fitView(){if(!vImg.naturalWidth)return;
+ view.base=Math.min(vStage.clientWidth/vImg.naturalWidth,vStage.clientHeight/vImg.naturalHeight);
+ view.s=1;view.x=0;view.y=0;applyView();}
+function clampView(){const w=vImg.naturalWidth*view.base*view.s,h=vImg.naturalHeight*view.base*view.s;
+ const mx=Math.max(0,(w-vStage.clientWidth)/2+40),my=Math.max(0,(h-vStage.clientHeight)/2+40);
+ view.x=Math.max(-mx,Math.min(mx,view.x));view.y=Math.max(-my,Math.min(my,view.y));}
+function zoomBy(f,cx,cy){const ns=Math.max(1,Math.min(6,view.s*f));if(ns===view.s)return;
+ const r=vStage.getBoundingClientRect(),px=(cx==null?r.width/2:cx-r.left)-r.width/2,py=(cy==null?r.height/2:cy-r.top)-r.height/2;
+ view.x=px-(px-view.x)*(ns/view.s);view.y=py-(py-view.y)*(ns/view.s);view.s=ns;clampView();applyView();}
+function syncViewerDone(){const b=$a("#vDone"),done=studied.has(viewerPage);
+ b.classList.toggle("on",done);b.textContent=done?"✓ Estudiado":"Marcar estudiado";
+ b.style.display=byPage[viewerPage]?"":"none";}
+function showInViewer(page){
+ viewerPage=page;const m=byPage[page],ci=ATLAS_COVERS.indexOf(page);
+ if(m){$a("#vTitle").textContent=m.title;
+  $a("#vMeta").textContent="Módulo "+m.mod+": "+ATLAS_MODULES[m.mod-1]+" · pág. "+m.page;
+  $a("#vCount").textContent="Mapa "+(m.idx+1)+" de 170";}
+ else{$a("#vTitle").textContent="Portada · "+ATLAS_MODULES[ci];
+  $a("#vMeta").textContent="Módulo "+(ci+1)+" de 14 · pág. "+page;
+  $a("#vCount").textContent="Portada de módulo";}
+ syncViewerDone();
+ vImg.hidden=true;vMsg.hidden=false;vMsg.textContent="Cargando mapa…";
+ imageURL(page).then(url=>{if(viewerPage!==page)return;
+  vImg.onload=()=>{vMsg.hidden=true;vImg.hidden=false;fitView();};
+  vImg.alt=m?("Mapa visual: "+m.title):("Portada del módulo "+ATLAS_MODULES[ci]);
+  vImg.src=url;if(vImg.complete&&vImg.naturalWidth)vImg.onload();})
+ .catch(()=>{if(viewerPage!==page)return;
+  vMsg.innerHTML=`No se pudo cargar este mapa. Revisa tu conexión.<br><br><button class="vbtn" id="vRetry">Reintentar</button>`;
+  const r=$a("#vRetry");if(r)r.onclick=()=>showInViewer(page);});}
+function openViewer(page){viewer.classList.add("open");document.body.style.overflow="hidden";
+ showInViewer(page);$a("#vClose").focus();}
+function closeViewer(){viewer.classList.remove("open");document.body.style.overflow="";viewerPage=null;}
+function stepViewer(dir){const m=byPage[viewerPage];
+ if(!m){const ci=ATLAS_COVERS.indexOf(viewerPage);
+  if(dir>0&&ci>=0){const first=modMaps(ci+1)[0];if(first)showInViewer(first.page);}return;}
+ const next=maps[m.idx+dir];if(next)showInViewer(next.page);}
+$a("#vClose").onclick=closeViewer;
+$a("#vPrev").onclick=()=>stepViewer(-1);
+$a("#vNext").onclick=()=>stepViewer(1);
+$a("#vZoomIn").onclick=()=>zoomBy(1.4);
+$a("#vZoomOut").onclick=()=>zoomBy(1/1.4);
+$a("#vReset").onclick=fitView;
+$a("#vDone").onclick=()=>{if(byPage[viewerPage])toggleStudied(viewerPage);};
+vStage.addEventListener("wheel",e=>{e.preventDefault();zoomBy(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
+vStage.addEventListener("dblclick",e=>zoomBy(view.s>1.4?1/view.s:2.2,e.clientX,e.clientY));
+const pointers=new Map();let pinchD=0,lastTap=0;
+vStage.addEventListener("pointerdown",e=>{vStage.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2){const p=[...pointers.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+ const now=Date.now();
+ if(pointers.size===1&&now-lastTap<320){zoomBy(view.s>1.4?1/view.s:2.2,e.clientX,e.clientY);lastTap=0;}
+ else lastTap=now;});
+vStage.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
+ const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===1){view.x+=e.clientX-prev.x;view.y+=e.clientY-prev.y;clampView();applyView();}
+ else if(pointers.size===2){const p=[...pointers.values()];
+  const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+  if(pinchD>0)zoomBy(d/pinchD,(p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2);
+  pinchD=d;}});
+const endPointer=e=>{pointers.delete(e.pointerId);pinchD=0;};
+vStage.addEventListener("pointerup",endPointer);
+vStage.addEventListener("pointercancel",endPointer);
+document.addEventListener("keydown",e=>{
+ if(!viewer.classList.contains("open"))return;
+ if(e.key==="Escape")closeViewer();
+ else if(e.key==="ArrowRight")stepViewer(1);
+ else if(e.key==="ArrowLeft")stepViewer(-1);
+ else if(e.key==="+"||e.key==="=")zoomBy(1.3);
+ else if(e.key==="-")zoomBy(1/1.3);
+ else if(e.key==="0")fitView();});
+window.addEventListener("resize",()=>{if(viewer.classList.contains("open")&&!vImg.hidden)fitView();});
+
+/* ---------- Modo reto visual ---------- */
+const retoMod=$a("#retoMod");
+ATLAS_MODULES.forEach((name,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+". "+name;retoMod.appendChild(o);});
+let reto={score:0,total:0,streak:0,current:null,answered:false};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function retoNext(){
+ const pool=+retoMod.value?modMaps(+retoMod.value):maps;
+ const m=pool[Math.floor(Math.random()*pool.length)];
+ reto.current=m;reto.answered=false;
+ let distract=shuffle(modMaps(m.mod).filter(x=>x.page!==m.page)).slice(0,3);
+ if(distract.length<3)distract=distract.concat(shuffle(maps.filter(x=>x.mod!==m.mod&&x.page!==m.page)).slice(0,3-distract.length));
+ const opts=shuffle([m,...distract]);
+ const box=$a("#retoBox");
+ box.innerHTML=`<div class="retoWrap" id="retoWrap"><div class="viewerMsg" style="position:static;color:var(--mut)">Cargando mapa del reto…</div></div>
+ <p><b>¿Qué tema es este mapa?</b> Fíjate en qué compara, qué valores trae y qué errores advierte antes de elegir.</p>
+ <div id="retoOpts">${opts.map(o=>`<button class="opt" data-reto="${o.page}">${escA(o.title)}</button>`).join("")}</div>
+ <div id="retoFeed"></div>`;
+ imageURL(m.page).then(url=>{if(reto.current!==m)return;
+  $a("#retoWrap").innerHTML=`<img src="${url}" alt="Mapa visual con el título oculto para el reto"><div class="retoHide">🎯 ¿Qué tema es este mapa?</div>`;})
+ .catch(()=>{const w=$a("#retoWrap");if(w)w.innerHTML=`<div class="feedback">No se pudo cargar el mapa del reto. <button class="btn" id="retoRetry">Reintentar</button></div>`;
+  const r=$a("#retoRetry");if(r)r.onclick=retoNext;});
+ box.querySelectorAll("[data-reto]").forEach(b=>b.onclick=()=>{
+  if(reto.answered)return;reto.answered=true;reto.total++;
+  const ok=+b.dataset.reto===m.page;
+  if(ok){reto.score++;reto.streak++;}else reto.streak=0;
+  box.querySelectorAll("[data-reto]").forEach(x=>{x.disabled=true;
+   if(+x.dataset.reto===m.page)x.classList.add("right");
+   else if(x===b)x.classList.add("wrong");});
+  const hide=box.querySelector(".retoHide");if(hide)hide.remove();
+  $a("#retoScore").textContent="Aciertos: "+reto.score+" de "+reto.total+" · racha: "+reto.streak;
+  $a("#retoFeed").innerHTML=`<div class="feedback">${ok?"<b>¡Correcto!</b>":"<b>No era ese.</b>"} Era <b>«${escA(m.title)}»</b>, del módulo ${m.mod} (${escA(ATLAS_MODULES[m.mod-1])}), pág. ${m.page}. Ábrelo completo y busca la comparación o el dato que lo delataba: así se entrena el ojo.</div>
+  <div class="vbtns"><button class="btn" id="retoOpen">Ver el mapa completo</button>
+  <button class="btn ghost" id="retoDone">${studied.has(m.page)?"✓ Ya estudiado":"Marcar estudiado"}</button>
+  <button class="btn ghost" id="retoAgain">Siguiente reto →</button></div>`;
+  $a("#retoOpen").onclick=()=>openViewer(m.page);
+  $a("#retoAgain").onclick=retoNext;
+  $a("#retoDone").onclick=e=>{if(!studied.has(m.page))toggleStudied(m.page);e.target.textContent="✓ Ya estudiado";};});
+}
+$a("#retoStart").onclick=retoNext;
+
+/* ---------- Comparador ---------- */
+function fillCompSelect(sel,defPage){
+ sel.innerHTML=ATLAS_MODULES.map((name,i)=>`<optgroup label="${i+1}. ${escA(name)}">`+
+  modMaps(i+1).map(m=>`<option value="${m.page}">${escA(m.title)} (pág. ${m.page})</option>`).join("")+"</optgroup>").join("");
+ sel.value=defPage;}
+const comp={A:{page:42,s:1,x:0,y:0,base:1},B:{page:43,s:1,x:0,y:0,base:1}};
+fillCompSelect($a("#compSelA"),42);fillCompSelect($a("#compSelB"),43);
+function compApply(k){const c=comp[k],img=$a("#compStage"+k+" img");if(!img)return;
+ img.style.transform=`translate(-50%,-50%) translate(${c.x}px,${c.y}px) scale(${c.base*c.s})`;}
+function compFit(k){const c=comp[k],stage=$a("#compStage"+k),img=stage.querySelector("img");
+ if(!img||!img.naturalWidth)return;
+ c.base=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);
+ c.s=1;c.x=0;c.y=0;compApply(k);}
+function compLoad(k){
+ const c=comp[k],stage=$a("#compStage"+k),m=byPage[c.page];
+ stage.innerHTML=`<div class="viewerMsg">Cargando «${escA(m.title)}»…</div>`;
+ imageURL(c.page).then(url=>{if(comp[k].page!==c.page)return;
+  stage.innerHTML=`<img src="${url}" alt="Mapa visual: ${escA(m.title)}" draggable="false">`;
+  const img=stage.querySelector("img");
+  img.onload=()=>compFit(k);if(img.complete&&img.naturalWidth)compFit(k);})
+ .catch(()=>{stage.innerHTML=`<div class="viewerMsg">No se pudo cargar. <button class="btn" data-compretry="${k}">Reintentar</button></div>`;});}
+["A","B"].forEach(k=>{
+ $a("#compSel"+k).addEventListener("change",e=>{comp[k].page=+e.target.value;compLoad(k);});
+ const stage=$a("#compStage"+k);let drag=null,lastTap=0;
+ stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};
+  const now=Date.now();if(now-lastTap<320){comp[k].s=comp[k].s>1.4?1:2.2;compApply(k);lastTap=0;}else lastTap=now;});
+ stage.addEventListener("pointermove",e=>{if(!drag)return;
+  comp[k].x+=e.clientX-drag.x;comp[k].y+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};compApply(k);});
+ stage.addEventListener("pointerup",()=>drag=null);
+ stage.addEventListener("pointercancel",()=>drag=null);});
+sec.addEventListener("click",e=>{
+ const z=e.target.closest("[data-compzoom]");
+ if(z){const[k,d]=z.dataset.compzoom.split(":");
+  comp[k].s=Math.max(1,Math.min(6,comp[k].s*(+d>0?1.4:1/1.4)));compApply(k);return;}
+ const o=e.target.closest("[data-compopen]");
+ if(o){openViewer(comp[o.dataset.compopen].page);return;}
+ const r=e.target.closest("[data-compretry]");
+ if(r)compLoad(r.dataset.compretry);});
+const PRESETS=[[42,43,"TTPa vs TP/INR"],[63,77,"Glucosa vs HbA1c"],[184,185,"ABO/Rh vs Coombs"],[20,28,"Eritrocitos vs plaquetas"],[134,135,"ELISA vs prueba rápida"]];
+$a("#compPresets").innerHTML=PRESETS.map((p,i)=>`<button class="chipbtn" data-preset="${i}">${p[2]}</button>`).join("");
+$a("#compPresets").addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(!b)return;
+ const p=PRESETS[+b.dataset.preset];
+ comp.A.page=p[0];comp.B.page=p[1];
+ $a("#compSelA").value=p[0];$a("#compSelB").value=p[1];
+ compLoad("A");compLoad("B");});
+
+/* ---------- Botones principales ---------- */
+$a("#atlasRandomBtn").onclick=()=>openViewer(maps[Math.floor(Math.random()*maps.length)].page);
+$a("#atlasRetoBtn").onclick=()=>{$a("#retoBox").scrollIntoView({behavior:"smooth"});if(!reto.current)retoNext();};
+$a("#atlasCompBtn").onclick=()=>{compLoad("A");compLoad("B");
+ $a("#compPresets").scrollIntoView({behavior:"smooth"});};
+
+/* ---------- Navegación e inicio ---------- */
+const sideEl=document.querySelector("#sidebar");
+const navB=document.createElement("button");navB.className="navbtn";navB.dataset.go="atlas";
+navB.innerHTML=`<span class="ic" style="background:#0a84ff">🗺️</span>Atlas visual (170 mapas)`;
+const microBtn=sideEl.querySelector('[data-go="microscopios"]');
+if(microBtn)microBtn.after(navB);else sideEl.appendChild(navB);
+const inicio=document.querySelector("#inicio");
+if(inicio){const card=document.createElement("div");card.className="card";
+ card.innerHTML=`<b>🗺️ Nuevo: Atlas Visual de Análisis Clínicos</b>
+ <p>Los <b>170 mapas</b> de tu manual, integrados a la guía: buscador por tema, 14 módulos con portada, visor a pantalla completa con zoom y pinza, comparador para los «vs», modo reto visual y avance guardado por mapa.</p>
+ <div class="vbtns"><button class="btn" id="homeAtlas">Abrir el atlas</button>
+ <button class="btn ghost" id="homeAtlasReto">🎯 Reto visual</button></div>
+ <p class="mut" id="homeAtlasProg"></p>`;
+ const vhome=inicio.querySelector(".vhome");
+ if(vhome)vhome.after(card);else inicio.querySelector(".hero").after(card);
+ card.querySelector("#homeAtlas").onclick=()=>go("atlas");
+ card.querySelector("#homeAtlasReto").onclick=()=>{go("atlas");setTimeout(()=>{if(!reto.current)retoNext();
+  $a("#retoBox").scrollIntoView({behavior:"smooth"});},80);};}
+
+/* ---------- Integración con cada capítulo ---------- */
+const CHAP_MODS={cap1:[11,10],cap2:[1,2],cap3:[7],cap4:[8],cap5:[9],cap6:[3,4],cap7:[5,13],cap8:[14],cap9:[6,12],cap10:[6,9]};
+Object.entries(CHAP_MODS).forEach(([capId,mods])=>{
+ const capSec=document.getElementById(capId);if(!capSec)return;
+ const block=document.createElement("div");block.className="chapAtlas";
+ const total=mods.reduce((a,n)=>a+modMaps(n).length,0);
+ block.innerHTML=`<h3>🗺️ Mapas del atlas de este tema</h3>
+ <p class="mut">${total} mapas del Atlas Visual de Análisis Clínicos para este capítulo. Toca un título para abrirlo a pantalla completa con zoom, o entra al módulo completo.</p>`+
+ mods.map(n=>`<h4>${MOD_IC[n-1]} Módulo ${n}: ${escA(ATLAS_MODULES[n-1])} <span class="mut">(${modMaps(n).length} mapas)</span></h4>
+ <div class="mapChips">${modMaps(n).slice(0,8).map(m=>`<button data-openmap="${m.page}" class="${studied.has(m.page)?"done":""}">${studied.has(m.page)?"✓ ":""}${escA(m.title)}</button>`).join("")}</div>
+ <div class="vbtns"><button class="btn ghost" data-gomodatlas="${n}">Ver los ${modMaps(n).length} mapas de ${escA(ATLAS_MODULES[n-1])}</button></div>`).join("");
+ const errH=[...capSec.querySelectorAll("h3")].find(h=>h.textContent.includes("Errores frecuentes"));
+ if(errH)capSec.insertBefore(block,errH);else capSec.appendChild(block);
+ block.addEventListener("click",e=>{
+  const o=e.target.closest("[data-openmap]");if(o){openViewer(+o.dataset.openmap);return;}
+  const g=e.target.closest("[data-gomodatlas]");if(g){go("atlas");setMod(+g.dataset.gomodatlas);
+   setTimeout(()=>sec.scrollIntoView({behavior:"smooth"}),60);}});});
+
+/* ---------- Arranque ---------- */
+refreshProgress();renderAtlas();
+const homeProg=$a("#homeAtlasProg");
+if(homeProg)homeProg.textContent="Avance del atlas: "+maps.filter(m=>studied.has(m.page)).length+" de 170 mapas estudiados.";
+const _origToggle=toggleStudied;
+toggleStudied=function(page){_origToggle(page);
+ const hp=$a("#homeAtlasProg");
+ if(hp)hp.textContent="Avance del atlas: "+maps.filter(m=>studied.has(m.page)).length+" de 170 mapas estudiados.";};
 })();
 
 </script>
