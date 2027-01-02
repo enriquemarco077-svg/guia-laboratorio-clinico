@@ -41,9 +41,20 @@ section{margin-top:44px;scroll-margin-top:16px}
 .hero p{font-size:1.05rem;opacity:.96}
 .hero img{height:100%;width:100%;object-fit:cover;min-height:280px}
 .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-weight:800;font-size:.85rem;margin:0 6px 8px 0}
-nav.toc{margin-top:18px;padding:2px 0 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
-nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;background:var(--chip);color:var(--plum);border-radius:999px;text-decoration:none;font-size:.92rem}
+.tocbox{margin-top:18px;padding:4px 16px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(109,46,90,.12)}
+@media(prefers-color-scheme:dark){.tocbox{background:rgba(58,40,60,.55);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35)}}
+.tocbox>summary{list-style:none;justify-content:space-between;gap:12px;min-height:52px;font-size:1rem}
+.tocbox>summary::-webkit-details-marker{display:none}
+.tocbox>summary .tocmeta{font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.tocchev{display:inline-block;transition:transform .25s ease}
+.tocbox[open] .tocchev{transform:rotate(180deg)}
+nav.toc{padding:12px 0 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;background:var(--chip);color:var(--plum);border-radius:999px;text-decoration:none;font-size:.92rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s ease}
+nav.toc a:active{transform:scale(.96)}
+nav.toc a:focus-visible,.tocbox>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:12px}
+@media(hover:hover) and (pointer:fine){nav.toc a:hover{transform:translateY(-2px)}}
 @media(max-width:640px){nav.toc{gap:6px}nav.toc a{min-height:38px;padding:7px 12px;font-size:.88rem}}
+#pr-cima{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
 .btn,button{min-height:44px;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--plum);color:#fff}
 @media(prefers-color-scheme:dark){.btn,button{color:#2a1224;background:var(--plum)}}
 .btn.alt{background:var(--teal);color:#fff}.btn.soft{background:var(--chip);color:var(--plum)}
@@ -87,7 +98,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:p
 .warn{background:var(--amberbg);border-radius:16px;padding:14px 16px}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{nav.toc,.no-print{display:none}body{background:#fff}}
+@media print{.tocbox,.no-print{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -106,9 +117,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
  </div>
 </header>
 
-<nav class="toc" aria-label="Contenido">
- <a href="#alarma">🚨 Signos de alarma</a><a href="#calculadora">Mi fecha probable</a><a href="#calendario">Calendario por semana</a><a href="#trimestres">Trimestres</a><a href="#controles">Controles y vacunas</a><a href="#cuidarte">Comer, moverte, descansar</a><a href="#parto">Parto</a><a href="#cuarentena">Cuarentena</a><a href="#lactancia">Lactancia exclusiva</a><a href="#bebe">Tu bebé · 1000 días</a><a href="#trabajo">Trabajo y derechos</a><a href="#mitos">Mitos vs verdades</a><a href="#tramites">Trámites</a><a href="#fuentes">Fuentes</a>
-</nav>
+<details class="tocbox">
+ <summary><span>☰ Contenido del manual</span><span class="tocmeta">14 secciones <span class="tocchev" aria-hidden="true">▾</span></span></summary>
+ <nav class="toc" aria-label="Contenido">
+  <a href="#alarma">🚨 Signos de alarma</a><a href="#calculadora">Mi fecha probable</a><a href="#calendario">Calendario por semana</a><a href="#trimestres">Trimestres</a><a href="#controles">Controles y vacunas</a><a href="#cuidarte">Comer, moverte, descansar</a><a href="#parto">Parto</a><a href="#cuarentena">Cuarentena</a><a href="#lactancia">Lactancia exclusiva</a><a href="#bebe">Tu bebé · 1000 días</a><a href="#trabajo">Trabajo y derechos</a><a href="#mitos">Mitos vs verdades</a><a href="#tramites">Trámites</a><a href="#fuentes">Fuentes</a>
+ </nav>
+</details>
 
 <section id="alarma">
  <h2>🚨 Signos de alarma: actúa sin esperar</h2>
@@ -746,5 +760,7 @@ $('quiz').addEventListener('click',function(e){
  $('quizScore').textContent='Vas '+score+' de '+answered+' correctas'+(answered===quiz.length?(score===quiz.length?' · ¡Perfecto! 🎉':' · Repasa las secciones y vuelve a intentarlo recargando.'):'');
 });
 </script>
+<script>if(window.matchMedia('(min-width:760px)').matches){var t=document.querySelector('.tocbox');if(t)t.open=true;}</script>
+<script src="pulido-reel.js" defer></script>
 </body>
 </html>
